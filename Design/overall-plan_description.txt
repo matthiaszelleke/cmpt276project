@@ -3,3 +3,6 @@ This is the file where we will provide the plan and description for our game.
 I am writing this to test the editing feature of this txt file on GitHub.
 
 This is an editing test by Jimmy.
+
+Here is an idea for the enemy:
+The enemy should have 100HP.
