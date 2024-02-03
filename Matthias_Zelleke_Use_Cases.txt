@@ -2,6 +2,10 @@ Matthias' file for his proposed use cases.
 
 Use Case 1: Beat the game (be a winning player) and try to obtain the highest score possible in the process
 
-  Iteration: 1, last modification: February 3 by Matthias Zelleke
+  Iteration: 1, last modification: February 3 by Matthias Zelleke.
   
-  Primary actor: Player
+  Primary actor: Player.
+
+  Goal in context: To complete the game as a winning player while earning the largest possible score by picking up rewards and avoiding punishments.
+  
+  Preconditions: The game application is configured, the computer used to play the game is able to open and run the application as intended, the computer's keyboard is functioning, and the device has a quick response time to provided user input through the keyboard.
