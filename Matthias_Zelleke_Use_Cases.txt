@@ -1,11 +1,47 @@
 Matthias' file for his proposed use cases.
 
-Use Case 1: Beat the game (be a winning player) and try to obtain the highest score possible in the process
+Use Case 1: Beat the game (be a winning player) and aiming to do so in a shorter time than their friends.
 
   Iteration: 1, last modification: February 3 by Matthias Zelleke.
   
   Primary actor: Player.
 
-  Goal in context: To complete the game as a winning player while earning the largest possible score by picking up rewards and avoiding punishments.
+  Goal in context: To complete the game as a winning player and beat the best times set by their friends. To be accomplished by any collecting regular rewards.
   
-  Preconditions: The game application is configured, the computer used to play the game is able to open and run the application as intended, the computer's keyboard is functioning, and the device has a quick response time to provided user input through the keyboard.
+  Preconditions: The game application is configured, the computer used to play the game is able to open and run the application as intended, the computer's keyboard is functioning, and the device has a quick response time (an input lag < 20 milliseconds) to provided user input through the keyboard.
+  
+  Trigger: The player decides to play the game.
+  
+  Scenario:
+1. The player opens the game's application on the computer.
+2. The player clicks the “Play” or “Start Game” button
+3. The game board is loaded onto the screen
+4. The player navigates the main character around the map, collecting all the regular rewards.
+5. The player avoids any moving enemies during the game.
+6. The player goes on the quickest path, (that avoids moving enemies), to the end cell.
+7. The player reaches the end cell, and their time and score are displayed on the screen.
+
+  Exceptions:
+1. The game’s application fails to open or crashes.
+2. Walls/barriers are incorrectly placed on the game board upon loading, trapping the moving character in a corner/edge of the map.
+3. The player exits out of/closes the application shortly after loading the game board.
+4. The input lag between the keyboard and monitor is large (input lag > 70 milliseconds), making it hard for to quickly respond to in-game entities like moving enemies.
+5. Bonus rewards appear near the main character, and cause the player to pursue them instead, increasing the time taken to reach the end cell.
+6. The player’s total score becomes negative, or the main character is caught by a moving enemy, causing the player to lose.
+
+  Priority: High priority, as it is a basic function.
+
+  When available: First increment.
+
+  Frequency of use: Frequent, possibly multiple times a day.
+
+  Channel to actor: Downloaded game application.
+
+  Secondary actors: Scorebaord, keybaord
+
+  Channels to secondary actors:
+1. Scoreboard: The game application
+2. Keyboard: USB cables
+
+  Open Issues:
+1. Is the game easy to hack? A player hacking the game could allow them to change the behaviour of entities or the final time displayed for a winning player.
