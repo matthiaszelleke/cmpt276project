@@ -1,1 +1,7 @@
 Matthias' file for his proposed use cases.
+
+Use Case 1: Beat the game (be a winning player) and try to obtain the highest score possible in the process
+
+  Iteration: 1, last modification: February 3 by Matthias Zelleke
+  
+  Primary actor: Player
