@@ -45,3 +45,21 @@ Use Case 1: Beat the game (be a winning player) and aiming to do so in a shorter
 
   Open Issues:
 1. Is the game easy to hack? A player hacking the game could allow them to change the behaviour of entities or the final time displayed for a winning player.
+
+
+Use Case 2: Achieve the highest final score among the player’s friends
+
+	Iteration: 1, last modification February 5 by Matthias Zelleke.
+
+	Primary actor: Player.
+
+	Goal in context: To achieve the highest final score among the player’s friends by purposefully picking up several bonus rewards before deciding to head towards the end cell.
+
+	Preconditions: Bonus rewards spawn randomly and disappear after a few ticks, the game application is configured, the computer used to play the game is able to open and run the application as intended, the computer's keyboard is functioning, and the device has a quick response time (an input lag < 20 milliseconds) to provided user input through the keyboard
+
+	Trigger: The player decides to try and beat their friends’ scores
+
+	Scenario:
+1. The player opens the game's application on the computer.
+2. The player clicks the “Play” or “Start Game” button
+3. The game board is loaded onto the screen
