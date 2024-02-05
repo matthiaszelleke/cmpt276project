@@ -4,6 +4,15 @@ Iteration: 1, last modification: February 4 by Jimmy Chui.
   
 Primary actor: Reward Objects (stars, coin, etc.).
 
-Goal in context: To create a regular and optional reward that can collect by the player while playing the game. Players must collect all regular rewards to beat the game.
+Goal in context: To create a regular and optional reward that can collect by the player while playing the game. Players must collect all regular rewards to beat the game. To achieve a score that is larger than the base score, players must collect optional rewards.
   
 Preconditions: Player can download and start the game. The regular rewards spawn right after the player started the game with fixed positions, while optional rewards spawn randomly, and will disappear in a few ticks.
+  
+Trigger: The player’s hitbox touches the reward
+
+
+Scenario 3A: Regular Reward
+1. The player opens the game's application on the computer.
+2. The player clicks the “Play” or “Start Game” button
+3. Regular reward spawn in a fixed position with the map.
+4. When the player’s hitbox touches the reward, increase certain amount of point on the score board.
