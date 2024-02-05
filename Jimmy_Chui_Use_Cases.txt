@@ -16,3 +16,10 @@ Scenario 3A: Regular Reward
 2. The player clicks the “Play” or “Start Game” button
 3. Regular reward spawn in a fixed position with the map.
 4. When the player’s hitbox touches the reward, increase certain amount of point on the score board.
+
+
+Scenario 3B: Optional Reward
+1. The player opens the game's application on the computer.
+2. The player clicks the “Play” or “Start Game” button
+3. Optional Reward spawn every few seconds and in a close distance to the enemy.
+4. When the player’s hitbox touches the reward, increase a amount of point that is higher than regular reward on the score board.
