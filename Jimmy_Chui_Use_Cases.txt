@@ -23,3 +23,7 @@ Scenario 3B: Optional Reward
 2. The player clicks the “Play” or “Start Game” button
 3. Optional Reward spawn every few seconds and in a close distance to the enemy.
 4. When the player’s hitbox touches the reward, increase a amount of point that is higher than regular reward on the score board.
+
+Open issue:
+1. The reward may spawn in a place that is out of touch by the player.
+2. The game shouldnt be too hard so the player wont lost motivation to play the game.
