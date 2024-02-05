@@ -1,4 +1,4 @@
-Use case 1: Player's interaction with moving enemies
+USE CASE 1: Player's interaction with moving enemies
 
     Primary actor: Player
 
@@ -34,3 +34,41 @@ Use case 1: Player's interaction with moving enemies
     When available: Second or Third increment
 
     Frequency of use: Frequent, multiple times in one game
+
+-----------------------------------------------------------------------------------------------------------
+
+USE CASE 2: Player's interaction with the punishment
+
+    Primary actor: Player
+
+    Goal in context: Define the case when player moves to the cell of punishment/fixed-position enemy
+
+    Preconditions:
+
+        1. The game application is running fine with no lags
+        2. There are several fixed cells at the start of the game that contain punishments (we can make punishments of different types, depending on the amount of penalty on the scores)
+        3. The score of the game is calculated and updated on the screen correctly and checked constantly
+
+    Trigger: Player enters the cell of punishment
+
+    Scenario:
+
+        1. The game has started
+        2. Player enters in a cell of punishment
+        3. The player's score is decremented by 5 points (or by 2, 5, or 10 depending on the amount of punishment)
+        4. The score is updated accordingly on the side or top of the screen
+        4. If the player's overall score is positive, the game continues and the punishment in that cell disappears
+        5. If the new overall score is negative, then the game overs and player loses
+
+    Exceptions:
+
+        1. The game application is running
+        2. The game ends/crashes when main character enters into the cell of punishment
+        3. The punishments don't appear in any cells of the game board on the start of game
+        4. The overall score is unaffected by the player's encounter to punishments
+
+    Priority: Moderate to High
+
+    When available: Second increment
+
+    Frequency of use: Infrequent, depending on the number of punishments on the game board and the player's ability to avoid punishments
