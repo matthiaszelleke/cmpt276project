@@ -1,19 +1,36 @@
 Use case 1: Player's interaction with moving enemies
 
-    Primary actor:
+    Primary actor: Player
 
-    Goal in context:
+    Goal in context: To define the rules on what happens when player is caught by one of the moving enemies
 
     Preconditions:
 
-    Trigger:
+        1. The game application is running
+        2. There is no lag in the response time
+        3. The player is alive with total of 3 lives on the start of the game
+        4. There are two enemies at two different defined positions at the start of the game, which start to move closer to the main character once the game starts
+
+    Trigger: The main character is caught by a moving enemy
 
     Scenario:
 
+        1. The player starts the game
+        2. The moving enemy catches the player by moving closer to it at every tick of the game
+        3. The player's life count decrements and the updated life count is visible on the side of screen
+        4. If the new life count is positive, the game continues.
+        5. If the new life count is negative, the game is over. The player loses as it was unable to make it the end cell.
+
     Exceptions:
 
-    Priority:
+        1. The game application crashes on encountering enemies
+        2. The game ends on the first encounter of moving enemy
+        3. The life count does not decrement when player is caught, thus game doesn't get affected even if player is caught multiple times by moving enemies
+        4. The enemies are not moving at all with regards to their initial position
+        5. The enemies are moving away from the player rather than closer to catch it
 
-    When available:
+    Priority: High, as it is one of the main deciding factors of player losing the game
 
-    Frequency of use:
+    When available: Second or Third increment
+
+    Frequency of use: Frequent, multiple times in one game
