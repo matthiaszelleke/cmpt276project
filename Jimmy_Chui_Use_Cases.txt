@@ -1,0 +1,9 @@
+Use Case 3: Create positive feedback for the player.
+
+Iteration: 1, last modification: February 4 by Jimmy Chui.
+  
+Primary actor: Reward Objects (stars, coin, etc.).
+
+Goal in context: To create a regular and optional reward that can collect by the player while playing the game. Players must collect all regular rewards to beat the game.
+  
+Preconditions: Player can download and start the game. The regular rewards spawn right after the player started the game with fixed positions, while optional rewards spawn randomly, and will disappear in a few ticks.
