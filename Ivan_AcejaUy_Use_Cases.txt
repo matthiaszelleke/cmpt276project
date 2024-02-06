@@ -1,0 +1,76 @@
+Use Case 4.1: Barriers
+
+Goal in Context: When the player attempts to exit the boundaries of the map they will be confined to their current cell. The same applies for enemies as well. 
+
+
+Primary Actor: Barriers
+
+Secondary Actor: User
+
+Preconditions: The application is running as intended, all barriers are loaded in correctly and only have two openings one to return to the previous stage and one to advance to the next one. Exception being the first stage of the game.
+
+Trigger: The players or enemies hitbox collides with the barrier
+
+Scenario 1: User collision with the barriers
+The user launches the game.
+The user starts a new run;.
+The player in an attempt to avoid a punishment or enemy runs into the barrier.
+The player does not move from their collision point and is blocked by the barrier.
+		
+Scenario 2: Enemy collision with the barriers.
+The user launches the game.
+The user starts a new run.
+The moving enemies, in an attempt to collide with the user, runs into the barrier.
+The moving enemy is blocked by the barrier.
+
+Exceptions:
+
+Incorrect loading of the barriers at the beginning of the game.
+Player hitboxes not loading in properly.
+
+Open Issue:
+
+If the game is not secure, movement or dissolution of the barriers could be possible.
+
+Priority: High, as it is a basic function of the map.
+
+When available: first increment.
+
+
+
+Use Case 4.2: Map
+
+Goal in Context: Design a map that the player must traverse in order to complete the game. This includes a start point, loading in of rewards, punishments, enemies, and barriers. The map also includes a score counter and a timer to allow the user to track their progress.
+
+Primary Actor: Map
+
+Secondary Actor: User
+
+Preconditions: The user has downloaded and installed the game with no problems.
+
+Trigger: The user starts a new run.
+
+Scenario 1:
+The user launches the game and starts a new run.
+
+When the user loads in all the regular rewards, enemies,barriers, and punishments for that stage load in as well. 
+
+The user collects all regular rewards by progressing through the map. User tracks their progress through the score counter and timer on the screen.
+
+The user finishes the game.
+
+Exceptions:
+
+Not all rewards spawn, could be impossible to beat in the case that the user can not obtain enough points to finish the game.
+
+Game crashes when loading to a new stage.
+
+Open Issue:
+
+Manipulation of the games base assets is a possibility if the core game files are vulnerable.
+
+Bad stage design could lead to requiring an inordinate amount of skill and precision from the user.
+
+Priority: High, as it is the foundation of the game, testing anything outside of basic main character movement would not be possible without the map.
+
+When available: first increment.
