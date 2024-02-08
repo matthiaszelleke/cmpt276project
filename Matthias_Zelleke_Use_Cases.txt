@@ -38,7 +38,7 @@ Use Case 1: Beat the game (be a winning player) and aiming to do so in a shorter
 
   Channel to actor: Downloaded game application.
 
-  Secondary actors: Scorebaord, keybaord
+  Secondary actors: Scoreboard, keyboard
 
   Channels to secondary actors:
 1. Scoreboard: The game application
@@ -50,17 +50,17 @@ Use Case 1: Beat the game (be a winning player) and aiming to do so in a shorter
 
 Use Case 2: Achieve the highest final number of points (highest final score) among the player’s friends
 
-	Iteration: 1, last modification February 7 by Matthias Zelleke.
+  Iteration: 1, last modification February 7 by Matthias Zelleke.
 
-	Primary actor: Player.
+  Primary actor: Player.
 
-	Goal in context: To achieve the highest final score among the player’s friends by purposefully picking up several bonus rewards, such as Big Treasure Chests or diamonds, before deciding to head towards the end cell.
+  Goal in context: To achieve the highest final score among the player’s friends by purposefully picking up several bonus rewards, such as Big Treasure Chests or diamonds, before deciding to head towards the end cell.
 
-	Preconditions: Bonus rewards (donuts, diamonds, buffet meals, and Big Treasure Chests) spawn randomly and disappear after a few ticks, the game application is configured, the computer used to play the game is able to open and run the application as intended, the computer's keyboard is functioning, and the device has a quick response time (an input lag < 20 milliseconds) to provided user input through the keyboard.
+  Preconditions: Bonus rewards (donuts, diamonds, buffet meals, and Big Treasure Chests) spawn randomly and disappear after a few ticks, the game application is configured, the computer used to play the game is able to open and run the application as intended, the computer's keyboard is functioning, and the device has a quick response time (an input lag < 20 milliseconds) to provided user input through the keyboard.
 
-	Trigger: The player decides to try to beat their friends’ scores
+  Trigger: The player decides to try to beat their friends’ scores
 
-	Scenario:
+  Scenario:
 1. The player opens the game's application on the computer.
 2. The player clicks the “Play” or “Start Game” button
 3. The game board is loaded onto the screen
@@ -68,3 +68,29 @@ Use Case 2: Achieve the highest final number of points (highest final score) amo
 5. The player collects more bonus rewards even after collecting all gold coins, while avoiding thieves.
 6. Once the player decides he/she has obtained a score high enough, the player goes on the quickest path, (that avoids thieves), to the end cell.
 7. The player reaches the end cell. Their time, points earned from regular rewards, points earned from bonus rewards, final number of points, and items won are displayed on the screen.
+
+  Exceptions:
+1. The game’s application fails to open or crashes.
+2. The player decides to click a different button on the main menu (such as "Settings", "Achievements", or "Statistics") instead of "Play".
+3. Walls/barriers are incorrectly placed on the game board upon loading, trapping the Starving Hero in a corner/edge of the map.
+4. The player exits out of/closes the application shortly after loading the game board.
+5. The input lag between the keyboard and monitor is large (input lag > 70 milliseconds), making it hard for to quickly respond to in-game entities like thieves.
+6. The player’s total score becomes negative by walking into red peppers and sticky oil (punishments), or the Starving Hero is caught by a thief, causing the player to lose.
+
+  Priority: High priority, as it is a basic function.
+	
+  When available: First increment.
+
+  Frequency of use: Frequent, possibly multiple times a day.
+
+  Channel to actor: Downloaded game application.
+	
+  Secondary actors: Scoreboard, keyboard
+
+  Channels to secondary actors:
+1. Scoreboard: The game application
+2. Keyboard: USB cables
+
+  Open Issues:
+1. Is the game easy to hack? A player hacking the game could allow them to change the behaviour of entities or the final time displayed for a winning player.
+2. Are there other game modes we will offer the player? If so, will certain game modes make it easier/harder for the player to obtain a higher final score?
