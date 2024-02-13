@@ -182,4 +182,4 @@ Use Case 5: Player interact with reward.
 
     When available: Second increment
 
-    Frequency of use: Infrequent, depending on the number of punishments on the game board and the player's ability to avoid punishments
+    Frequency of use: Frequent, as the player need the basic reward in order to beat the game
