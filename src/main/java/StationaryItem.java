@@ -1,6 +1,6 @@
 package main.java;
 
-public class StationaryItem {
+public abstract class StationaryItem {
     private String color;
     private int value = 0;
     private boolean isCollected = false;
