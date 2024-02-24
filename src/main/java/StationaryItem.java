@@ -20,7 +20,7 @@ public class StationaryItem {
         return value;
     }
 
-    public boolean collect() {
-        return isCollected;
+    public void collect() {
+        isCollected = true;
     }
 }
