@@ -5,6 +5,16 @@ public class Position {
     private int x_pos;
     private int y_pos;
 
+    public Position() {
+        x_pos = 0;
+        y_pos = 0;
+    }
+
+    public Position(int initialX, int initialY) {
+        x_pos = initialX;
+        y_pos = initialY;
+    }
+
     private Boolean isValid() {
         /* 
            Assuming that the possible

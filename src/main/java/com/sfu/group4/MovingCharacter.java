@@ -6,6 +6,10 @@ public abstract class MovingCharacter extends VisibleInGame {
 
     protected Direction d;
 
+    public Position getPosition() {
+        return super.getPosition();
+    }
+    
     protected abstract Boolean move(Direction d);
     protected abstract Boolean directionValid(Direction d);
 
