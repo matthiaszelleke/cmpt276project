@@ -1,4 +1,4 @@
-package main.java;
+package com.sfu.group4;
 
 public class BonusReward extends StationaryItem{
     private int duration;
