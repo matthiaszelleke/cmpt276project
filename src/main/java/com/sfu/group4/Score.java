@@ -1,4 +1,4 @@
-package main.java;
+package com.sfu.group4;
 
 public class Score {
 
@@ -11,14 +11,17 @@ public class Score {
         return from_time + from_coins + from_bonus + from_punishments;
     }
 
+    //modified name of parameter from what's on UML diagram
     private void raiseCoinsBy(int amount) {
         from_coins += amount;
     }
 
+    //modified name of parameter from what's on UML diagram
     private void raiseBonusBy(int amount) {
         from_bonus += amount;
     }
 
+    //modified name of parameter from what's on UML diagram
     private void raisePunishmentsBy(int amount) {
         from_punishments += amount;
     }
