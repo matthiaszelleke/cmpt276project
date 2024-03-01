@@ -71,8 +71,23 @@ public class Thief extends MovingCharacter{
 
     }
 
+    //pass the calculated new direction for the thief as an argument to this function,
+    // to update the thief's position on the game map
     private void updatePosition(Direction d){
-
+        switch (d){
+            case UP:
+                this.thief_position.setY(thief_position.getY() - 1);
+                break;
+            case DOWN:
+                this.thief_position.setY(this.thief_position.getY() + 1);
+                break;
+            case LEFT:
+                this.thief_position.setX(this.thief_position.getX() - 1);
+                break;
+            case RIGHT:
+                this.thief_position.setX(this.thief_position.getX() + 1);
+                break;
+        }
     }
 
     private Boolean encounterWall(){
