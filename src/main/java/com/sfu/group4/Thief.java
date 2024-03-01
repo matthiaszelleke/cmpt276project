@@ -58,7 +58,7 @@ public class Thief extends MovingCharacter{
 
 
         //return false if enemy moves through the walls or goes out of the game board boundaries
-        if(newY<0 || newX<0 || newX > gameWidth || newY > gameHeight || encounterWall(d)){
+        if(newY<0 || newX<0 || newX > gameWidth || newY > gameHeight || encounterWall(newX, newY)){
             //invalid direction, thief cannot move
             return false;
         }
@@ -72,5 +72,10 @@ public class Thief extends MovingCharacter{
 
     private void updatePosition(Direction d){
 
+    }
+
+    private Boolean encounterWall(int Xpos, int Ypos){
+        //check if this X and Y position of the thief has the same position as any of the walls
+        //iterate through the list of walls and verify
     }
 }
