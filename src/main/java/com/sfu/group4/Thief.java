@@ -12,9 +12,12 @@ public class Thief extends MovingCharacter{
 
     @Override
     protected Boolean move(Direction d){
-        if(directionValid(d)){
-            //calculateNewPosition w.r.t hero
+        //calculate the new direction towards the hero
+        Direction newDirection = calculateDirection();
+        //check if new direction is valid
+        if(directionValid(newDirection)){
             //update thief's position
+            updatePosition(newDirection);
             return true;
         }
         else{
@@ -24,10 +27,18 @@ public class Thief extends MovingCharacter{
 
     @Override
     protected Boolean directionValid(Direction d) {
-        //enemy can not move through the walls
+        //enemy can not move through the walls and cannot go out of the game board boundaries
 //        if (encounter_Wall()){
 //            return false;
 //        }
         return true;
+    }
+
+    private Direction calculateDirection(){
+
+    }
+
+    private void updatePosition(Direction d){
+
     }
 }
