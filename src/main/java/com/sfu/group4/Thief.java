@@ -27,10 +27,38 @@ public class Thief extends MovingCharacter{
 
     @Override
     protected Boolean directionValid(Direction d) {
-        //enemy can not move through the walls and cannot go out of the game board boundaries
-//        if (encounter_Wall()){
-//            return false;
-//        }
+        //check if the new calculated direction is valid for the thief
+
+        //get current x and y positions of the thief
+        int newX = this.position.getX();
+        int newY = this.position.getY();
+
+        //determine the new position based on the direction
+        switch(d){
+            case UP:
+                newY--;
+                break;
+
+            case DOWN:
+                newY++;
+                break;
+
+            case LEFT:
+                newX--;
+                break;
+
+            case RIGHT:
+                newX++;
+                break;
+        }
+
+
+        //return false if enemy moves through the walls or goes out of the game board boundaries
+        if(newY<0 || newX<0 || newX > gameWidth || newY > gameHeight || encounterWall(d)){
+            //invalid direction, thief cannot move
+            return false;
+        }
+
         return true;
     }
 
