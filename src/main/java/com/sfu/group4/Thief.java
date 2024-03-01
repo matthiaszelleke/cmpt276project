@@ -68,7 +68,38 @@ public class Thief extends MovingCharacter{
     }
 
     private Direction calculateDirection(){
+        //since we need to move thief closer to a position w.r.t hero's
+        Position heroPosition = hero.getPosition();
 
+        //find differences between current position of hero and thief
+        int dx = heroPosition.getX() - this.thief_position.getX();
+        int dy = heroPosition.getY() - this.thief_position.getY();
+
+        //Decide bw Left and Right
+        Direction horizontalDirection = dx > 0 ? Direction.RIGHT : Direction.LEFT;
+
+        //Decide bw Up and Down
+        Direction verticalDirection = dy > 0 ? Direction.DOWN : Direction.UP;
+
+        //If horizontal difference is greater, move right or left given that direction is valid
+        if(Math.abs(dx) > Math.abs(dy)){
+            if (directionValid(horizontalDirection)) {
+                return horizontalDirection;
+            } else if (directionValid(verticalDirection)) {
+                return verticalDirection;
+            }
+        }
+        //else prefer to move vertically up or down
+        else {
+            if (directionValid(verticalDirection)) {
+                return verticalDirection;
+            } else if (directionValid(horizontalDirection)) {
+                return horizontalDirection;
+            }
+        }
+
+        //if no valid direction is available
+        return null;
     }
 
     //pass the calculated new direction for the thief as an argument to this function,
