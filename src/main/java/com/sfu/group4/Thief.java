@@ -1,4 +1,5 @@
 package com.sfu.group4;
+<<<<<<< HEAD
 public class Thief extends MovingCharacter{
 
     //private StarvingHero hero;//reference to the Main Character object
@@ -77,5 +78,13 @@ public class Thief extends MovingCharacter{
     private Boolean encounterWall(int Xpos, int Ypos){
         //check if this X and Y position of the thief has the same position as any of the walls
         //iterate through the list of walls and verify
+    }
+
+    /*
+        Note: This method was not in the phase 1 UML diagram.
+              Mention this change in the report.
+    */
+    public Position getPosition() {
+        return super.getPosition();
     }
 }
