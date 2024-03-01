@@ -1,16 +1,16 @@
 package com.sfu.group4;
-<<<<<<< HEAD
 public class Thief extends MovingCharacter{
 
-    //private StarvingHero hero;//reference to the Main Character object
+    private StarvingHero hero;//reference to the Main Character object
     private final int gameWidth;
     private final int gameHeight;
+    private final Position thief_position;
 
     //constructor for thief
-    public Thief(Position startposition, String colour, int gameWidth, int gameHeight){//include Starving hero object instance as the argument
-        this.position = startposition;//defining start position of the thief
+    public Thief(int startX, int startY, String colour, int gameWidth, int gameHeight, StarvingHero hero){//include Starving hero object instance as the argument
+        this.thief_position = new Position(startX,startY);//defining start position of the thief
         this.colour = colour;
-        //this.hero = hero;
+        this.hero = hero;
         this.gameWidth = gameWidth;
         this.gameHeight = gameHeight;
     }
@@ -35,8 +35,8 @@ public class Thief extends MovingCharacter{
         //check if the new calculated direction is valid for the thief
 
         //get current x and y positions of the thief
-        int newX = this.position.getX();
-        int newY = this.position.getY();
+        int newX = this.thief_position.getX();
+        int newY = this.thief_position.getY();
 
         //determine the new position based on the direction
         switch(d){
