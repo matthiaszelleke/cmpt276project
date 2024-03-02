@@ -1,9 +1,12 @@
-public class Wall extends VisibleinGame{
+package com.sfu.group4.main;
+
+
+public class Wall extends VisibleInGame{
     protected String colour;
     Wall(String colour){
         this.colour = colour;
     }
-    setColour(String colour){
+    public void setColour(String colour){
         this.colour = colour;
     }
 }

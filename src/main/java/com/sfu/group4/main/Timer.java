@@ -1,3 +1,4 @@
+package com.sfu.group4.main;
 public class Timer extends GameMap {
     protected int time_remaining;
     protected int time_initial;

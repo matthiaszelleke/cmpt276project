@@ -1,3 +1,4 @@
+package com.sfu.group4.main;
 public class Button {
     protected String colour;
     protected String text;
@@ -5,7 +6,7 @@ public class Button {
     protected int width;
     protected int length;
 
-    public button(int width, int length, String colour){
+    public Button(int width, int length, String colour){
         this.width = width;
         this.length = length;
         this.colour = colour; 

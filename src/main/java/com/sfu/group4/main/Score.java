@@ -1,3 +1,4 @@
+package com.sfu.group4.main;
 public class Score extends StarvingHero {
     protected int from_time;
     protected int from_coins;
