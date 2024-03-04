@@ -2,6 +2,8 @@ package com.sfu.group4.tile;
 
 import java.awt.Graphics2D;
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -30,10 +32,10 @@ public class tilemanager {
     public void getTileImage(){
         try{
             tile[0] = new tile();
-            tile[0].image = ImageIO.read(getClass().getResourceAsStream("/res/tiles/grass.png"));
+            tile[0].image = ImageIO.read(new File("src/main/java/res/tiles/grass.png"));
 
             tile[1] = new tile();
-            tile[1].image = ImageIO.read(getClass().getResourceAsStream("/res/tiles/wall.png"));
+            tile[1].image = ImageIO.read(new File("src/main/java/res/tiles/wall.png"));
         }catch(IOException e){
             e.printStackTrace();
         }
@@ -41,8 +43,8 @@ public class tilemanager {
 
     public void loadMap(){
         try{
-            InputStream is = getClass().getResourceAsStream("/res/maps/map01.txt");
-            BufferedReader br = new BufferedReader(new InputStreamReader(is));
+            //InputStream is = getClass().getResourceAsStream("/res/maps/map01.txt");
+            BufferedReader br = new BufferedReader(new FileReader("src/main/java/res/maps/map01.txt"));
 
             int col = 0;
             int row = 0;

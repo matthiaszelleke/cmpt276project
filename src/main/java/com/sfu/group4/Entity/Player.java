@@ -3,6 +3,7 @@ package com.sfu.group4.Entity;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
+import java.io.File;
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
@@ -74,7 +75,7 @@ public class Player extends Entity{
 
     public void getPlayerImage(){
         try{
-            up1 = ImageIO.read(getClass().getResourceAsStream("/res/player/New Piskel.png"));
+            up1 = ImageIO.read(new File("src/main/java/res/player/New Piskel.png"));
 
         }catch(IOException e){
             e.printStackTrace();
