@@ -126,6 +126,12 @@ public class Thief extends MovingCharacter{
         //iterate through the list of walls and verify
     }
 
+    private Boolean heroCaught(){
+        Position heroPosition = hero.getPosition();
+        //check if the thief position matches with the hero
+        return this.thief_position.getX() == heroPosition.getX() && this.thief_position.getY() == heroPosition.getY();
+    }
+
     /*
         Note: This method was not in the phase 1 UML diagram.
               Mention this change in the report.
