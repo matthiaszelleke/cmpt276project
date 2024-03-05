@@ -1,4 +1,8 @@
 package com.sfu.group4;
+
+/**
+ * Represents a thief character in the game that tries to catch the hero
+ */
 public class Thief extends MovingCharacter{
 
     private StarvingHero hero;//reference to the Main Character object
@@ -6,7 +10,16 @@ public class Thief extends MovingCharacter{
     private final int gameHeight;
     private final Position thief_position;
 
-    //constructor for thief
+    /**
+     * Constructs a thief with a starting position, color, game board dimensions and a reference to the hero
+     *
+     * @param startX The starting X coordinate of the Thief
+     * @param startY The starting Y coordinate of the Thief
+     * @param colour The colour of the Thief
+     * @param gameWidth The width of the game board
+     * @param gameHeight The height of the game board
+     * @param hero A reference to the hero object in the game
+     */
     public Thief(int startX, int startY, String colour, int gameWidth, int gameHeight, StarvingHero hero){//include Starving hero object instance as the argument
         this.thief_position = new Position(startX,startY);//defining start position of the thief
         this.colour = colour;
@@ -15,6 +28,12 @@ public class Thief extends MovingCharacter{
         this.gameHeight = gameHeight;
     }
 
+    /**
+     * Moves the Thief to a new position closer to the hero if the calculated direction is valid
+     *
+     * @param d The desired direction to move (ignored in current implementation)
+     * @return True if movement is successful, false otherwise
+     */
     @Override
     protected Boolean move(Direction d){
         //calculate the new direction towards the hero
@@ -30,6 +49,12 @@ public class Thief extends MovingCharacter{
         }
     }
 
+    /**
+     * Checks if direction is valid for the Thief to move.
+     *
+     * @param d The direction to be checked.
+     * @return True if the specified direction is valid for the Thief to move, false otherwise.
+     */
     @Override
     protected Boolean directionValid(Direction d) {
         //check if the new calculated direction is valid for the thief
@@ -67,6 +92,12 @@ public class Thief extends MovingCharacter{
         return true;
     }
 
+    /**
+     * Calculates the optimal direction to move closer to the hero
+     *
+     * @return The calculated direction, or null of no direction is found
+     */
+
     private Direction calculateDirection(){
         //since we need to move thief closer to a position w.r.t hero's
         Position heroPosition = hero.getPosition();
@@ -102,8 +133,12 @@ public class Thief extends MovingCharacter{
         return null;
     }
 
-    //pass the calculated new direction for the thief as an argument to this function,
-    // to update the thief's position on the game map
+    /**
+     *
+     * Updates the thief's position based on the given direction.
+     *
+     * @param d The direction d to move the thief.
+     */
     private void updatePosition(Direction d){
         switch (d){
             case UP:
@@ -121,11 +156,21 @@ public class Thief extends MovingCharacter{
         }
     }
 
+    /**
+     *Check if thief's calculated position is same as wall's position
+     *
+     * @return True if the thief's position is same as wall's, false otherwise
+     */
     private Boolean encounterWall(){
         //check if this X and Y position of the thief has the same position as any of the walls
         //iterate through the list of walls and verify
     }
 
+    /**
+     *Checks if thief has caught the hero by comparing their positions
+     *
+     * @return True if the thief's position matches the hero's position, false otherwise
+     */
     private Boolean heroCaught(){
         Position heroPosition = hero.getPosition();
         //check if the thief position matches with the hero
@@ -136,6 +181,12 @@ public class Thief extends MovingCharacter{
         Note: This method was not in the phase 1 UML diagram.
               Mention this change in the report.
     */
+
+    /**
+     * Gets the current position of the thief.
+     *
+     * @return The current position of the thief.
+     */
     public Position getPosition() {
         return super.getPosition();
     }
