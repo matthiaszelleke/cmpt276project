@@ -5,6 +5,11 @@ public class Position {
     private int x_pos;
     private int y_pos;
 
+    public Position(int x, int y){
+        this.x_pos = x;
+        this.y_pos = y;
+    }
+
     private Boolean isValid() {
         /* 
            Assuming that the possible
