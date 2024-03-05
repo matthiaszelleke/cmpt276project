@@ -1,5 +1,6 @@
 package com.sfu.group4;
 
+
 /**
  * Represents a thief character in the game that tries to catch the hero
  *
@@ -177,12 +178,15 @@ public class Thief extends MovingCharacter{
         Position heroPosition = hero.getPosition();
         //check if the thief position matches with the hero
         return this.thief_position.getX() == heroPosition.getX() && this.thief_position.getY() == heroPosition.getY();
+
+
     }
 
     /*
         Note: This method was not in the phase 1 UML diagram.
               Mention this change in the report.
     */
+
 
     /**
      * Gets the current position of the thief.
@@ -192,4 +196,5 @@ public class Thief extends MovingCharacter{
     public Position getPosition() {
         return super.getPosition();
     }
+
 }
