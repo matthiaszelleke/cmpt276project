@@ -5,6 +5,22 @@ public class Position {
     private int x_pos;
     private int y_pos;
 
+
+
+    public Position() {
+        x_pos = 0;
+        y_pos = 0;
+    }
+
+    /*
+        Note: This method was not in the phase 1 UML diagram.
+              Mention this change in the report.
+    */
+    public Position(int initialX, int initialY) {
+        x_pos = initialX;
+        y_pos = initialY;
+    }
+    
     private Boolean isValid() {
         /* 
            Assuming that the possible
@@ -43,9 +59,21 @@ public class Position {
         return (x_valid && y_valid);
     }
 
+
+    /*
+        Note: This method was not in the phase 1 UML diagram.
+              Mention this change in the report.
+    */
+
     private Boolean isValidX(int x) {
         return x_pos >= 0;
     }
+
+
+
+    /*
+        Note: This method was not in the phase 1 UML diagram.
+              Mention this change in the report.
 
     private Boolean isValidY(int y) {
         return y_pos >= 0;

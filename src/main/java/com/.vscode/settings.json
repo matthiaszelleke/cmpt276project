@@ -1,0 +1,6 @@
+{
+    "java.project.sourcePaths": [
+        "com/sfu/group4/main",
+        "com/sfu/group4/Entity"
+    ]
+}
