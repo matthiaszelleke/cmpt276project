@@ -54,7 +54,7 @@
           <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.sfu.group4.App</mainClass>
+                            <mainClass>com.sfu.group4.main.App</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
