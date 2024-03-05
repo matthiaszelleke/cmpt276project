@@ -3,6 +3,8 @@ package com.sfu.group4;
 /**
  * Represents a Puddle in the game, which is a type of stationary item that acts as a trap.
  * Encountering a Puddle results in a score deduction for the hero.
+ *
+ * @author parneetkaur
  */
 public class Puddle extends StationaryItem{
 

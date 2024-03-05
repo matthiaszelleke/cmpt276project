@@ -2,6 +2,8 @@ package com.sfu.group4;
 
 /**
  * Represents a thief character in the game that tries to catch the hero
+ *
+ * @author parneetkaur
  */
 public class Thief extends MovingCharacter{
 
