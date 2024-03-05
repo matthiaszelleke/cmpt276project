@@ -42,6 +42,7 @@ public class StarvingHero extends MovingCharacter {
         //IMPORTANT: this can not be currently implemented
         //           because I can't check whether there is
         //           a wall in the direction d
+        return true;
     }
 
     protected Boolean directionBlocked(Direction d) {
