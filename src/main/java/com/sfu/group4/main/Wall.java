@@ -9,4 +9,8 @@ public class Wall extends VisibleInGame{
     public void setColour(String colour){
         this.colour = colour;
     }
+    @Override
+    public Position getPosition() {
+        return this.position;
+    }
 }
