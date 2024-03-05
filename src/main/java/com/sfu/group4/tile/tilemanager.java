@@ -48,7 +48,6 @@ public class tilemanager {
 
             int col = 0;
             int row = 0;
-
             while(col < gp.maxScreenCol && row < gp.maxScreenRow){
                 String line = br.readLine();
                 
@@ -66,9 +65,9 @@ public class tilemanager {
                     col = 0;
                     row++;
                 }
-                br.close();
-
             }
+
+            br.close();
         }catch(Exception e){
             e.printStackTrace();
         }
