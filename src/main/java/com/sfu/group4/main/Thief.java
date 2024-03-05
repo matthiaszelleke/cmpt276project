@@ -167,6 +167,7 @@ public class Thief extends MovingCharacter{
     private Boolean encounterWall(){
         //check if this X and Y position of the thief has the same position as any of the walls
         //iterate through the list of walls and verify
+        return true;
     }
 
     /**
