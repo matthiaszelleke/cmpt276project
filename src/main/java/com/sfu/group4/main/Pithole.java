@@ -1,4 +1,4 @@
-package com.sfu.group4;
+package com.sfu.group4.main;
 
 /**
  * Represents a PitHole in the game, which is a type of stationary item that acts as a trap.

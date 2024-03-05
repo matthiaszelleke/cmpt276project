@@ -1,4 +1,4 @@
-package com.sfu.group4;
+package com.sfu.group4.main;
 
 public class Donut extends BonusReward {
     private String secondaryColor;

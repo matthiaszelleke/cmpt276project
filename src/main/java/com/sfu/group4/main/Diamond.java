@@ -1,4 +1,4 @@
-package com.sfu.group4;
+package com.sfu.group4.main;
 
 public class Diamond extends BonusReward {
     public Diamond() {
