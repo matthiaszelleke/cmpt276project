@@ -54,7 +54,7 @@ public class StarvingHero extends MovingCharacter {
               the report.
      */
     public Boolean isAlive() {
-        return score.isValid();
+        return score.isvalid();
     }
 
     /*
