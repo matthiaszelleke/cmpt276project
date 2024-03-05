@@ -12,4 +12,8 @@ public abstract class MovingCharacter extends VisibleInGame {
     protected Boolean directionBlocked(Direction d) {
         return !directionValid(d);
     }
+
+    public Position getPosition(){
+        return this.position;
+    }
 }
