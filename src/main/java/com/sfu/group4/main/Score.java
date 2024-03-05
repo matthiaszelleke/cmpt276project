@@ -1,5 +1,5 @@
 package com.sfu.group4.main;
-public class Score extends StarvingHero {
+public class Score {
     protected int from_time;
     protected int from_coins;
     protected int from_bonus;
@@ -7,7 +7,7 @@ public class Score extends StarvingHero {
 
 
     int calculateTotal(){
-        int total;
+        int total = 0;
         total += from_time;
         total += from_coins;
         total += from_bonus;
