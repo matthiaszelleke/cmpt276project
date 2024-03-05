@@ -6,6 +6,9 @@ public abstract class MovingCharacter extends VisibleInGame {
 
     protected Direction d;
 
+
+   
+
     /*
         Note: This method was not in the phase 1 UML diagram.
               Mention this change in the report.
@@ -21,6 +24,7 @@ public abstract class MovingCharacter extends VisibleInGame {
         Note: This was an abstract method in the phase 1 UML diagram.
               Mention this change in the report.
     */
+
     protected Boolean directionBlocked(Direction d) {
         return !directionValid(d);
     }

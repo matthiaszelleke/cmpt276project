@@ -2,6 +2,7 @@ package com.sfu.group4;
 
 public abstract class VisibleInGame {
     
+
     private Position position;
 
     /*
@@ -11,4 +12,5 @@ public abstract class VisibleInGame {
     public Position getPosition() {
         return position;
     }
+
 }
