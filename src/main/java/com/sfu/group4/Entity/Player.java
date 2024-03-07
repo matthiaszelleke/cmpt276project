@@ -2,6 +2,7 @@ package com.sfu.group4.Entity;
 
 
 import java.awt.Graphics2D;
+import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -16,39 +17,73 @@ public class Player extends Entity{
     GamePanel gp;
     KeyHandler keyH;
 
+    public final int screenX;
+    public final int screenY;
+
     public Player(GamePanel gp, KeyHandler keyH){
         this.gp = gp;
         this.keyH = keyH;
 
+        solidArea = new Rectangle();
+        solidArea.x = 8;
+        solidArea.y = 16;
+        solidArea.width = 32;
+        solidArea.height = 32;
+        
+        screenX = gp.screenWidth/2 - gp.tileSize/2;
+        screenY = gp.screenHeight/2 - gp.tileSize/2;
+
         setDefaultValues();
+        getPlayerImage();
     }
 
     public void setDefaultValues(){
-        posX = 100;
-        posY = 100;
+        WorldPosX = 100;
+        WorldPosY = 100;
         speed = 4;
         direction = "down";
-        getPlayerImage();
+      
         
     }
 
     public void update(){
-        if(keyH.upPressed == true){
-            direction = "up";
-            posY -= speed;
+        if(keyH.upPressed == true || keyH.downPressed == true  || keyH.leftPressed == true  || keyH.rightPressed == true ){
+            if(keyH.upPressed == true){
+                direction = "up";
+            }
+            else if(keyH.downPressed == true){
+                direction = "down";
+            }
+            else if(keyH.leftPressed == true){
+                direction = "left";
+            }
+            else if(keyH.rightPressed == true){
+                direction = "right";   
+            }
+    
+
+        collisionOn = false;
+        gp.ck.checkTile(this);
+
+    
+        if(collisionOn == false){
+            switch(direction){
+                case "up":
+                    WorldPosY -= speed;
+                    break;
+                case "left":
+                    WorldPosX -= speed;
+                    break;
+                case "right":
+                    WorldPosX += speed;
+                    break;
+                case "down":
+                    WorldPosY += speed;
+                    break;    
+            }
         }
-        else if(keyH.downPressed == true){
-            direction = "down";
-            posY += speed;
-        }
-        else if(keyH.leftPressed == true){
-            direction = "left";
-            posX -= speed;
-        }
-        else if(keyH.rightPressed == true){
-            direction = "right";
-            posX += speed;
-        }
+
+    }
 
     }
 
@@ -70,7 +105,7 @@ public class Player extends Entity{
             break;
        }
 
-       g2.drawImage(image,posX,posY,gp.tileSize,gp.tileSize,null);
+       g2.drawImage(image,screenX,screenY,gp.tileSize,gp.tileSize,null);
     }
 
     public void getPlayerImage(){
