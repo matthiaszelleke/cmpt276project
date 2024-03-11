@@ -20,9 +20,12 @@ public class Player extends Entity{
     public final int screenX;
     public final int screenY;
 
+    public int score;
+
     public Player(GamePanel gp, KeyHandler keyH){
         this.gp = gp;
         this.keyH = keyH;
+        this.score = 0;
 
         solidArea = new Rectangle();
         solidArea.x = 8;

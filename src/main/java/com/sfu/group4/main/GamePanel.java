@@ -31,13 +31,22 @@ public class GamePanel extends JPanel implements Runnable{
 
     Thread gameThread;
 
-    KeyHandler keyH = new KeyHandler();
+    KeyHandler keyH = new KeyHandler(this);
 
     public Player  player = new Player(this,keyH);
 
     tilemanager tileM = new tilemanager(this);
 
     public CollisionChecker ck = new CollisionChecker(this);
+
+    public Screens screen = new Screens(this);
+
+    public Timer timer = new Timer(this);
+
+    
+    /// Tile screen = gamestate = 1, Playstate = gamestate = 2, Endstate = gamestate = 3, Pausestate = gamestate = 4
+    public int gameState = 2;
+  
 
 
     // FPS
@@ -57,6 +66,10 @@ public class GamePanel extends JPanel implements Runnable{
     public void startGameThread(){
         gameThread = new Thread(this);
         gameThread.start();
+    }
+
+    public void setupGame(){
+        gameState = 1;
     }
 
     @Override
@@ -93,20 +106,38 @@ public class GamePanel extends JPanel implements Runnable{
     }
 
     public void update(){
-        
-       player.update();
+        if(gameState == 2){
+            player.update();
+        }
+       
 
     }
     public void paintComponent(Graphics g){
+
         super.paintComponent(g);
 
         Graphics2D g2 = (Graphics2D)g;
 
+        if(gameState == 1){
+            screen.draw(g2);
+        }
+
+        else if(gameState == 4){
+            
+        }
+        else{
+        
         tileM.draw(g2);
 
         player.draw(g2);
+        
+        screen.draw(g2);
+
+        timer.draw(g2);
+    
 
         g2.dispose();
     }
 
+}
 }
