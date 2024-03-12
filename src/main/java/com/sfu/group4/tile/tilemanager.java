@@ -87,16 +87,17 @@ public class tilemanager {
             int worldY = worldRow * gp.tileSize;
             int screenPosX = worldX - gp.player.WorldPosX + gp.player.screenX;
             int screenPosY = worldY - gp.player.WorldPosY + gp.player.screenY;
-
-            /// Creates Boundary for loading tiles so not all tiles are loaded at once.
-
-            if(worldX + gp.tileSize > gp.player.WorldPosX - gp.player.screenX &&
-               worldX - gp.tileSize < gp.player.WorldPosX + gp.player.screenX &&
-               worldY + gp.tileSize > gp.player.WorldPosY - gp.player.screenY &&
-               worldY - gp.tileSize < gp.player.WorldPosY + gp.player.screenY){
-
-                g2.drawImage(tile[tileNum].image,screenPosX,screenPosY,gp.tileSize,gp.tileSize,null);
-               }
+//
+//            /// Creates Boundary for loading tiles so not all tiles are loaded at once.
+//
+////            if(worldX + gp.tileSize > gp.player.WorldPosX - gp.player.screenX &&
+////               worldX - gp.tileSize < gp.player.WorldPosX + gp.player.screenX &&
+////               worldY + gp.tileSize > gp.player.WorldPosY - gp.player.screenY &&
+////               worldY - gp.tileSize < gp.player.WorldPosY + gp.player.screenY){
+//
+//                g2.drawImage(tile[tileNum].image,screenPosX,screenPosY,gp.tileSize,gp.tileSize,null);
+//               }
+            g2.drawImage(tile[tileNum].image,screenPosX,screenPosY,gp.tileSize,gp.tileSize,null);
             worldCol++;
            
 

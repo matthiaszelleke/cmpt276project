@@ -36,8 +36,8 @@ public class GamePanel extends JPanel implements Runnable{
 
     public Player  player = new Player(this,keyH);
 
-    Thief thief1 = new Thief(this,player,650,450,1 );
-    Thief thief2 = new Thief(this,player, 650, 80, 1);
+    Thief thief1 = new Thief(this,player,300,300,1 );
+    //Thief thief2 = new Thief(this,player, 650, 80, 1);
 
     tilemanager tileM = new tilemanager(this);
 
@@ -113,7 +113,7 @@ public class GamePanel extends JPanel implements Runnable{
         if(gameState == 2){
             player.update();
             thief1.update();
-            thief2.update();
+            //thief2.update();
         }
     }
     public void paintComponent(Graphics g){
@@ -142,7 +142,7 @@ public class GamePanel extends JPanel implements Runnable{
 
         thief1.draw(g2);
 
-        thief2.draw(g2);
+        //thief2.draw(g2);
 
         g2.dispose();
     }

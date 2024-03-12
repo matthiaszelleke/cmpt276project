@@ -14,13 +14,15 @@ public class Thief extends Entity{
     GamePanel gp;
     Player player;
 
+    public  int screenX;
+    public  int screenY;
     //constructor
     public Thief(GamePanel gp, Player player, int startX, int startY, int speed){
         this.gp = gp;
         this.player = player;
-        this.posX = startX;
-        this.posY = startY;
-        this.d = com.sfu.group4.Entity.direction.DOWN;//default initial direction
+        this.WorldPosX = startX;
+        this.WorldPosY = startY;
+        this.d = direction.DOWN;//default initial direction
         this.speed = speed;
         //get image for the thief
         getThiefImage();
@@ -55,7 +57,11 @@ public class Thief extends Entity{
                 image = up1;
                 break;
         }
-        g2.drawImage(image, this.posX, this.posY, gp.tileSize, gp.tileSize, null);
+
+        // Calculate thief's position on the screen relative to the player
+        this.screenX = this.WorldPosX - player.WorldPosX + this.player.screenX;
+        this.screenY = this.WorldPosY - player.WorldPosY + this.player.screenY;
+        g2.drawImage(image, this.screenX, this.screenY, gp.tileSize, gp.tileSize, null);
     }
 
     public void update(){
@@ -63,8 +69,8 @@ public class Thief extends Entity{
         direction newDirection = calculateNewDirectionTowardsPlayer();
 
         if (newDirection!=null){
-            int originalX = this.posX;
-            int originalY = this.posY;
+            int originalX = this.WorldPosX;
+            int originalY = this.WorldPosY;
             applyDirectionToPosition(newDirection);
             //check that it is not colliding with any walls
             //checkTile(this);
@@ -78,8 +84,8 @@ public class Thief extends Entity{
 
     private direction calculateNewDirectionTowardsPlayer(){
 
-        int dx = player.posX - this.posX;
-        int dy = player.posY - this.posY;
+        int dx = player.WorldPosX - this.WorldPosX;
+        int dy = player.WorldPosY - this.WorldPosY;
 
         //decide bw right and left direction
         direction horizontalDirection = dx > 0 ? direction.RIGHT : direction.LEFT;
@@ -100,16 +106,16 @@ public class Thief extends Entity{
         this.d = d;
         switch(d){
             case UP:
-                this.posY -= this.speed;
+                this.WorldPosY -= this.speed;
                 break;
             case DOWN:
-                this.posY += this.speed;
+                this.WorldPosY += this.speed;
                 break;
             case LEFT:
-                this.posX -= this.speed;
+                this.WorldPosX -= this.speed;
                 break;
             case RIGHT:
-                this.posX += this.speed;
+                this.WorldPosX += this.speed;
                 break;
         }
 
