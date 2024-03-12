@@ -8,6 +8,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
+import com.sfu.group4.main.Direction;
 import com.sfu.group4.main.GamePanel;
 public class Thief extends Entity{
     GamePanel gp;
@@ -55,6 +56,42 @@ public class Thief extends Entity{
                 break;
         }
         g2.drawImage(image, this.posX, this.posY, gp.tileSize, gp.tileSize, null);
+    }
+
+    public void update(){
+        //calculate the thief new direction
+        Direction newDirection = calculateNewDirectionTowardsPlayer();
+
+        if (newDirection!=null){
+            applyDirectionToPosition(newDirection);
+            //check that it is not colliding with any walls
+            //checkTile(this);
+
+            if(){
+                //if valid, then move the thief to new position
+                //update the position and direction of thief
+                updatePositionAndDirection(newDirection);
+            }else{
+                revertPosition();
+            }
+
+        }
+    }
+
+    private Direction calculateNewDirectionTowardsPlayer(){
+        return null;
+    }
+
+    private void applyDirectionToPosition(Direction d){
+
+    }
+
+    private void updatePositionAndDirection(Direction d){
+
+    }
+
+    private void revertPosition(){
+
     }
 
 
