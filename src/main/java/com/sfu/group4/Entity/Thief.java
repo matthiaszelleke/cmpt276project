@@ -22,6 +22,39 @@ public class Thief extends Entity{
         this.direction = "down";//default initial direction
         this.speed = speed;
         //get image for the thief
+        getThiefImage();
+    }
+
+    //using one single image for now
+    public void getThiefImage(){
+        try{
+            up1 = ImageIO.read(new File("src/main/java/res/thief/thief.png"));
+            down1 = up1;
+            left1 = up1;
+            right1 = up1;
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    public void draw(Graphics2D g2){
+        BufferedImage image = null;
+
+        switch(this.direction){
+            case "up":
+                image = up1;
+                break;
+            case "left":
+                image = up1;
+                break;
+            case "right":
+                image = up1;
+                break;
+            case "down":
+                image = up1;
+                break;
+        }
+        g2.drawImage(image, this.posX, this.posY, gp.tileSize, gp.tileSize, null);
     }
 
 
