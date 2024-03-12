@@ -20,19 +20,37 @@ public class GamePanel extends JPanel implements Runnable{
     public final int tileSize = OriginalTileSize * scale;
     public final int maxScreenCol = 16;
     public final int maxScreenRow = 12;
-    final int screenWidth = tileSize * maxScreenCol;
-    final int screenHeight = tileSize * maxScreenRow;
+    public final int screenWidth = tileSize * maxScreenCol;
+    public final int screenHeight = tileSize * maxScreenRow;
+
+    // World Settings
+
+    public final int maxWorldCol = 50;
+    public final int maxWorldRow = 50;
+    public final int WorldWidth = tileSize * maxWorldCol;
+    public final int WorldHeight = tileSize * maxWorldRow; 
 
     Thread gameThread;
 
-    KeyHandler keyH = new KeyHandler();
+    KeyHandler keyH = new KeyHandler(this);
 
-    Player  player = new Player(this,keyH);
+    public Player  player = new Player(this,keyH);
 
     Thief thief1 = new Thief(this,player,650,450,1 );
     Thief thief2 = new Thief(this,player, 650, 80, 1);
 
     tilemanager tileM = new tilemanager(this);
+
+    public CollisionChecker ck = new CollisionChecker(this);
+
+    public Screens screen = new Screens(this);
+
+    public Timer timer = new Timer(this);
+
+    
+    /// Tile screen = gamestate = 1, Playstate = gamestate = 2, Endstate = gamestate = 3, Pausestate = gamestate = 4
+    public int gameState = 2;
+  
 
 
     // FPS
@@ -52,6 +70,10 @@ public class GamePanel extends JPanel implements Runnable{
     public void startGameThread(){
         gameThread = new Thread(this);
         gameThread.start();
+    }
+
+    public void setupGame(){
+        gameState = 1;
     }
 
     @Override
@@ -88,20 +110,35 @@ public class GamePanel extends JPanel implements Runnable{
     }
 
     public void update(){
-        
-       player.update();
-       thief1.update();
-       thief2.update();
-
+        if(gameState == 2){
+            player.update();
+            thief1.update();
+            thief2.update();
+        }
     }
     public void paintComponent(Graphics g){
+
         super.paintComponent(g);
 
         Graphics2D g2 = (Graphics2D)g;
 
+        if(gameState == 1){
+            screen.draw(g2);
+        }
+
+        else if(gameState == 4){
+            
+        }
+        else{
+        
         tileM.draw(g2);
 
         player.draw(g2);
+        
+        screen.draw(g2);
+
+        timer.draw(g2);
+    
 
         thief1.draw(g2);
 
@@ -110,4 +147,5 @@ public class GamePanel extends JPanel implements Runnable{
         g2.dispose();
     }
 
+}
 }
