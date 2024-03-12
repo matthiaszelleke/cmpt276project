@@ -7,6 +7,7 @@ import java.awt.Graphics2D;
 import javax.swing.JPanel;
 
 import com.sfu.group4.Entity.Player;
+import com.sfu.group4.Entity.Thief;
 import com.sfu.group4.tile.tilemanager;
 
 
@@ -27,6 +28,8 @@ public class GamePanel extends JPanel implements Runnable{
     KeyHandler keyH = new KeyHandler();
 
     Player  player = new Player(this,keyH);
+
+    Thief thief = new Thief(this,player,200,200,3 );
 
     tilemanager tileM = new tilemanager(this);
 
@@ -96,6 +99,8 @@ public class GamePanel extends JPanel implements Runnable{
         tileM.draw(g2);
 
         player.draw(g2);
+
+        thief.draw(g2);
 
         g2.dispose();
     }
