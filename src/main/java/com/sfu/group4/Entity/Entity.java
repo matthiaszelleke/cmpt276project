@@ -15,7 +15,7 @@ public class Entity {
     public Rectangle solidArea;
     public boolean collisionOn = false;
 
-    public com.sfu.group4.Entity.direction getDirection(){
+    public direction getDirection(){
         return this.d;
     }
 }

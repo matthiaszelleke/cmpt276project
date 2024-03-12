@@ -55,7 +55,7 @@ public class Player extends Entity{
     public void draw(Graphics2D g2){
     
        BufferedImage image = null;
-       switch(direction){
+       switch(this.d){
         case UP:
             image = up1;
             break;

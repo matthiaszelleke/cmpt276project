@@ -60,44 +60,72 @@ public class Thief extends Entity{
 
     public void update(){
         //calculate the thief new direction
-        Direction newDirection = calculateNewDirectionTowardsPlayer();
+        direction newDirection = calculateNewDirectionTowardsPlayer();
 
         if (newDirection!=null){
+            int originalX = this.posX;
+            int originalY = this.posY;
             applyDirectionToPosition(newDirection);
             //check that it is not colliding with any walls
             //checkTile(this);
 
-            if(newDirection!=null){
-                //if valid, then move the thief to new position
-                //update the position and direction of thief
-                updatePositionAndDirection(newDirection);
-            }else{
-                revertPosition();
-            }
+//            if(newDirection!=null){
+//                //if valid, then move the thief to new position
+//                //update the position and direction of thief
+//                updatePositionAndDirection(newDirection);
+//            }else{
+//                revertPosition();
+//            }
 
         }
     }
 
-    private Direction calculateNewDirectionTowardsPlayer(){
+    private direction calculateNewDirectionTowardsPlayer(){
 
         int dx = player.posX - this.posX;
         int dy = player.posY - this.posY;
 
-        direction horizontalDirection =
-        return null;
+        //decide bw right and left direction
+        direction horizontalDirection = dx > 0 ? direction.RIGHT : direction.LEFT;
+
+        //decide bw up and down direction
+        direction verticalDirection = dy > 0 ? direction.DOWN : direction.UP;
+
+        //if horizontal difference is greater than vertical - move horizontally left or right
+        if(Math.abs(dx) > Math.abs(dy)){
+            return horizontalDirection;
+        }
+        else{
+            return verticalDirection;
+        }
     }
 
-    private void applyDirectionToPosition(Direction d){
+    private void applyDirectionToPosition(direction d){
+        this.d = d;
+        switch(d){
+            case UP:
+                this.posY -= this.speed;
+                break;
+            case DOWN:
+                this.posY += this.speed;
+                break;
+            case LEFT:
+                this.posX -= this.speed;
+                break;
+            case RIGHT:
+                this.posX += this.speed;
+                break;
+        }
 
     }
 
-    private void updatePositionAndDirection(Direction d){
-
-    }
-
-    private void revertPosition(){
-
-    }
+//    private void updatePositionAndDirection(direction d){
+//
+//    }
+//
+//    private void revertPosition(){
+//
+//    }
 
 
 }
