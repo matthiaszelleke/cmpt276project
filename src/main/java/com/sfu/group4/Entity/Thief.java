@@ -69,11 +69,7 @@ public class Thief extends Entity{
             //check that it is not colliding with any walls
             //checkTile(this);
 
-//            if(newDirection!=null){
-//                //if valid, then move the thief to new position
-//                //update the position and direction of thief
-//                updatePositionAndDirection(newDirection);
-//            }else{
+            //if collides;
 //                revertPosition();
 //            }
 
@@ -119,10 +115,6 @@ public class Thief extends Entity{
 
     }
 
-//    private void updatePositionAndDirection(direction d){
-//
-//    }
-//
 //    private void revertPosition(){
 //
 //    }
