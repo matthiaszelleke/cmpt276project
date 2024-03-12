@@ -27,26 +27,26 @@ public class Player extends Entity{
         posX = 100;
         posY = 100;
         speed = 4;
-        this.direction = Direction.DOWN;
+        this.d = direction.DOWN;
         getPlayerImage();
         
     }
 
     public void update(){
         if(keyH.upPressed == true){
-            this.direction = Direction.UP;
+            this.d = direction.UP;
             posY -= speed;
         }
         else if(keyH.downPressed == true){
-            this.direction = Direction.DOWN;
+            this.d = direction.DOWN;
             posY += speed;
         }
         else if(keyH.leftPressed == true){
-            this.direction = Direction.LEFT;
+            this.d = direction.LEFT;
             posX -= speed;
         }
         else if(keyH.rightPressed == true){
-            this.direction = Direction.RIGHT;
+            this.d = direction.RIGHT;
             posX += speed;
         }
 

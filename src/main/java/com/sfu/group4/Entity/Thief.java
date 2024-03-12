@@ -20,7 +20,7 @@ public class Thief extends Entity{
         this.player = player;
         this.posX = startX;
         this.posY = startY;
-        this.direction = com.sfu.group4.Entity.Direction.DOWN;//default initial direction
+        this.d = com.sfu.group4.Entity.direction.DOWN;//default initial direction
         this.speed = speed;
         //get image for the thief
         getThiefImage();
@@ -41,7 +41,7 @@ public class Thief extends Entity{
     public void draw(Graphics2D g2){
         BufferedImage image = null;
 
-        switch(this.direction){
+        switch(this.d){
             case UP:
                 image = up1;
                 break;
@@ -79,6 +79,11 @@ public class Thief extends Entity{
     }
 
     private Direction calculateNewDirectionTowardsPlayer(){
+
+        int dx = player.posX - this.posX;
+        int dy = player.posY - this.posY;
+
+        direction horizontalDirection =
         return null;
     }
 

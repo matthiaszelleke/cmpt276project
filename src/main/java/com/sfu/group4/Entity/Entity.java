@@ -10,12 +10,12 @@ public class Entity {
     public int speed;
 
     public BufferedImage up1,up2,right1,right2,left1,left2,down1,down2;
-    protected Direction direction;
+    protected direction d;
 
     public Rectangle solidArea;
     public boolean collisionOn = false;
 
-    public Direction getDirection(){
-        return this.direction;
+    public com.sfu.group4.Entity.direction getDirection(){
+        return this.d;
     }
 }
