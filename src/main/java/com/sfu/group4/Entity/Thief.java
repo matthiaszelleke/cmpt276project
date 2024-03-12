@@ -20,7 +20,7 @@ public class Thief extends Entity{
         this.player = player;
         this.posX = startX;
         this.posY = startY;
-        this.direction = "down";//default initial direction
+        this.direction = com.sfu.group4.Entity.Direction.DOWN;//default initial direction
         this.speed = speed;
         //get image for the thief
         getThiefImage();
@@ -42,16 +42,16 @@ public class Thief extends Entity{
         BufferedImage image = null;
 
         switch(this.direction){
-            case "up":
+            case UP:
                 image = up1;
                 break;
-            case "left":
+            case LEFT:
                 image = up1;
                 break;
-            case "right":
+            case RIGHT:
                 image = up1;
                 break;
-            case "down":
+            case DOWN:
                 image = up1;
                 break;
         }
@@ -67,7 +67,7 @@ public class Thief extends Entity{
             //check that it is not colliding with any walls
             //checkTile(this);
 
-            if(){
+            if(newDirection!=null){
                 //if valid, then move the thief to new position
                 //update the position and direction of thief
                 updatePositionAndDirection(newDirection);

@@ -14,8 +14,8 @@ import com.sfu.group4.main.GamePanel;
 
 public class tilemanager {
     GamePanel gp;
-    tile[] tile;
-    int mapTileNumber[][];
+    public tile[] tile;
+    public int mapTileNumber[][];
 
     public tilemanager(GamePanel gp){
         this.gp = gp;

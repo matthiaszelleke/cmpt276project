@@ -23,8 +23,8 @@ public class CollisionChecker {
 
         int tileNum1,tileNum2;
 
-        switch(entity.direction){
-            case "up":
+        switch(entity.getDirection()){
+            case UP:
                 topWorldYRow = (topWorldY - entity.speed)/gp.tileSize;
                 tileNum1 = gp.tileM.mapTileNumber[leftWorldXCol][topWorldYRow];
                 tileNum2 = gp.tileM.mapTileNumber[rightWorldXCol][topWorldYRow];
@@ -32,7 +32,7 @@ public class CollisionChecker {
                     entity.collisionOn = true;
                 }
                 break;
-            case "down":
+            case DOWN:
                 botWorldYRow = (botWorldY + entity.speed)/gp.tileSize;
                 tileNum1 = gp.tileM.mapTileNumber[leftWorldXCol][botWorldYRow];
                 tileNum2 = gp.tileM.mapTileNumber[rightWorldXCol][botWorldYRow];
@@ -40,7 +40,7 @@ public class CollisionChecker {
                     entity.collisionOn = true;
                 }
                 break;
-            case "left":
+            case LEFT:
                 leftWorldXCol = (leftWorldX - entity.speed)/gp.tileSize;
                 tileNum1 = gp.tileM.mapTileNumber[leftWorldXCol][topWorldYRow];
                 tileNum2 = gp.tileM.mapTileNumber[leftWorldXCol][botWorldYRow];
@@ -48,7 +48,7 @@ public class CollisionChecker {
                     entity.collisionOn = true;
                 }
                 break;
-            case "right":
+            case RIGHT:
                 rightWorldXCol = (rightWorldX + entity.speed)/gp.tileSize;
                 tileNum1 = gp.tileM.mapTileNumber[rightWorldXCol][topWorldYRow];
                 tileNum2 = gp.tileM.mapTileNumber[rightWorldXCol][botWorldYRow];
