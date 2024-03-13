@@ -32,15 +32,18 @@ public class Thief extends Entity{
         this.WorldPosY = startY;
         this.direction = Direction.DOWN;//default initial Direction
         this.speed = speed;
+        setDefaultValues();
 
+        //get image for the thief
+        getThiefImage();
+    }
+    @Override
+    public void setDefaultValues() {
         solidArea = new Rectangle();
         solidArea.x = 8;
         solidArea.y = 16;
         solidArea.width = 32;
         solidArea.height = 32;
-
-        //get image for the thief
-        getThiefImage();
     }
 
     //using one single image for now
