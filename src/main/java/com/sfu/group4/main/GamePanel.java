@@ -4,12 +4,13 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.util.ArrayList;
 import javax.swing.JPanel;
 
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
+import com.sfu.group4.Entity.stationary.Puddle;
 import com.sfu.group4.tile.tilemanager;
-
 
 
 public class GamePanel extends JPanel implements Runnable{
@@ -38,6 +39,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     Thief thief1 = new Thief(this,player,300,300,1 );
     //Thief thief2 = new Thief(this,player, 650, 80, 1);
+    Puddle puddle = new Puddle(this, 150, 150);
 
     tilemanager tileM = new tilemanager(this);
 
@@ -147,6 +149,10 @@ public class GamePanel extends JPanel implements Runnable{
     
 
         thief1.draw(g2);
+
+
+        puddle.draw(g2);
+
 
         //thief2.draw(g2);
 
