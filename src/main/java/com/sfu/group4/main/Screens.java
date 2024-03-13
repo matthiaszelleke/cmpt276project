@@ -32,6 +32,9 @@ public class Screens {
         if(gp.gameState == 1){
             drawTitleScreen();
         }
+        if(gp.gameState == 3){
+            drawEndScreen();
+        }
         if(gp.gameState == 4){
             drawPauseScreen();
         }
@@ -82,6 +85,13 @@ public class Screens {
     }
 
     public void drawEndScreen(){
-        
+        // Set the font and color for the end screen text
+        g2.setFont(Arial_64);
+        g2.setColor(Color.white);
+        // Display "Game Over" message
+        String gameOverText = "Game Over";
+        int x = getXforCentre(gameOverText);
+        int y = gp.screenHeight / 4; // Position the text a quarter down the screen
+        g2.drawString(gameOverText, x, y);
     }
 }
