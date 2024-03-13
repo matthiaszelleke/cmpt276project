@@ -1,14 +1,13 @@
 package com.sfu.group4.main;
 
 import java.awt.Color;
-import java.awt.Rectangle;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import javax.swing.JPanel;
 
-import com.sfu.group4.Entity.Player;
-import com.sfu.group4.Entity.Thief;
+import com.sfu.group4.Entity.moving.Player;
+import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.tile.tilemanager;
 
 
@@ -35,15 +34,10 @@ public class GamePanel extends JPanel implements Runnable{
 
     KeyHandler keyH = new KeyHandler(this);
 
-<<<<<<< HEAD
-    Player  player = new Player(this,keyH);
-    GoldCoin goldcoin = new GoldCoin();
-=======
     public Player  player = new Player(this,keyH);
 
     Thief thief1 = new Thief(this,player,300,300,1 );
     //Thief thief2 = new Thief(this,player, 650, 80, 1);
->>>>>>> Parneet
 
     tilemanager tileM = new tilemanager(this);
 

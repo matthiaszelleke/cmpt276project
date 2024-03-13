@@ -1,4 +1,4 @@
-package com.sfu.group4.Entity;
+package com.sfu.group4.Entity.moving;
 
 
 import java.awt.Graphics2D;
@@ -9,6 +9,8 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
+import com.sfu.group4.Entity.Entity;
+import com.sfu.group4.Entity.direction;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.KeyHandler;
 
