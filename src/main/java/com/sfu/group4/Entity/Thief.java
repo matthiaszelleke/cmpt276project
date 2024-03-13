@@ -2,13 +2,13 @@ package com.sfu.group4.Entity;
 
 
 import java.awt.Graphics2D;
+import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-import com.sfu.group4.main.Direction;
 import com.sfu.group4.main.GamePanel;
 public class Thief extends Entity{
     GamePanel gp;
@@ -24,6 +24,11 @@ public class Thief extends Entity{
         this.WorldPosY = startY;
         this.d = direction.DOWN;//default initial direction
         this.speed = speed;
+        solidArea = new Rectangle();
+        solidArea.x = 8;
+        solidArea.y = 16;
+        solidArea.width = 32;
+        solidArea.height = 32;
         //get image for the thief
         getThiefImage();
     }
@@ -73,12 +78,14 @@ public class Thief extends Entity{
             int originalY = this.WorldPosY;
             applyDirectionToPosition(newDirection);
             //check that it is not colliding with any walls
-            //checkTile(this);
-
+            gp.ck.checkTile(this);
             //if collides;
-//                revertPosition();
-//            }
-
+            if(collisionOn){
+                //revertPosition
+                this.WorldPosX = originalX;
+                this.WorldPosY = originalY;
+                collisionOn = false;
+            }
         }
     }
 
