@@ -27,6 +27,7 @@ public class GamePanel extends JPanel implements Runnable{
     KeyHandler keyH = new KeyHandler();
 
     Player  player = new Player(this,keyH);
+    GoldCoin goldcoin = new GoldCoin();
 
     tilemanager tileM = new tilemanager(this);
 
@@ -96,6 +97,8 @@ public class GamePanel extends JPanel implements Runnable{
         tileM.draw(g2);
 
         player.draw(g2);
+        
+        goldcoin.draw(g2);
 
         g2.dispose();
     }
