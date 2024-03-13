@@ -10,27 +10,35 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 import com.sfu.group4.Entity.Entity;
-import com.sfu.group4.Entity.direction;
+import com.sfu.group4.Entity.Direction;
 import com.sfu.group4.main.GamePanel;
 public class Thief extends Entity{
+
+    //for game usage
     GamePanel gp;
     Player player;
 
     public  int screenX;
     public  int screenY;
+
     //constructor
     public Thief(GamePanel gp, Player player, int startX, int startY, int speed){
+        //setup thief
         this.gp = gp;
         this.player = player;
+
+
         this.WorldPosX = startX;
         this.WorldPosY = startY;
-        this.d = direction.DOWN;//default initial direction
+        this.direction = Direction.DOWN;//default initial Direction
         this.speed = speed;
+
         solidArea = new Rectangle();
         solidArea.x = 8;
         solidArea.y = 16;
         solidArea.width = 32;
         solidArea.height = 32;
+
         //get image for the thief
         getThiefImage();
     }
@@ -50,7 +58,7 @@ public class Thief extends Entity{
     public void draw(Graphics2D g2){
         BufferedImage image = null;
 
-        switch(this.d){
+        switch(this.direction){
             case UP:
                 image = up1;
                 break;
@@ -73,7 +81,7 @@ public class Thief extends Entity{
 
     public void update(){
         //calculate the thief new direction
-        direction newDirection = calculateNewDirectionTowardsPlayer();
+        Direction newDirection = calculateNewDirectionTowardsPlayer();
 
         if (newDirection!=null){
             int originalX = this.WorldPosX;
@@ -91,16 +99,16 @@ public class Thief extends Entity{
         }
     }
 
-    private direction calculateNewDirectionTowardsPlayer(){
+    private Direction calculateNewDirectionTowardsPlayer(){
 
         int dx = player.WorldPosX - this.WorldPosX;
         int dy = player.WorldPosY - this.WorldPosY;
 
         //decide bw right and left direction
-        direction horizontalDirection = dx > 0 ? direction.RIGHT : direction.LEFT;
+        Direction horizontalDirection = dx > 0 ? Direction.RIGHT : Direction.LEFT;
 
         //decide bw up and down direction
-        direction verticalDirection = dy > 0 ? direction.DOWN : direction.UP;
+        Direction verticalDirection = dy > 0 ? Direction.DOWN : Direction.UP;
 
         //if horizontal difference is greater than vertical - move horizontally left or right
         if(Math.abs(dx) > Math.abs(dy)){
@@ -111,8 +119,8 @@ public class Thief extends Entity{
         }
     }
 
-    private void applyDirectionToPosition(direction d){
-        this.d = d;
+    private void applyDirectionToPosition(Direction d){
+        this.direction = d;
         switch(d){
             case UP:
                 this.WorldPosY -= this.speed;

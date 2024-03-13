@@ -10,14 +10,17 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 import com.sfu.group4.Entity.Entity;
-import com.sfu.group4.Entity.direction;
+import com.sfu.group4.Entity.Direction;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.KeyHandler;
 
 
 public class Player extends Entity{
+
+    //for game usage
     GamePanel gp;
     KeyHandler keyH;
+
 
     public final int screenX;
     public final int screenY;
@@ -25,12 +28,14 @@ public class Player extends Entity{
     public int score;
 
     public Player(GamePanel gp, KeyHandler keyH){
+        //setup player
         this.gp = gp;
         this.keyH = keyH;
-        this.score = 0;
+
+        this.score = 0; //initialize score is 0
 
         solidArea = new Rectangle();
-        solidArea.x = 8;
+        solidArea.x = 9;
         solidArea.y = 16;
         solidArea.width = 32;
         solidArea.height = 32;
@@ -38,41 +43,49 @@ public class Player extends Entity{
         screenX = gp.screenWidth/2 - gp.tileSize/2;
         screenY = gp.screenHeight/2 - gp.tileSize/2;
 
-        setDefaultValues();
-        getPlayerImage();
+
+        setDefaultValues(); //set player position, speed, direction
+        getPlayerImage(); //load player image, currently the default is a single image for all direaction of the player 
     }
 
     public void setDefaultValues(){
+
+        //set player default position
         WorldPosX = 100;
         WorldPosY = 100;
-        speed = 4;
-        this.d = direction.DOWN;
-        getPlayerImage();
-        
+
+        speed = 4; //set player moving speed
+        this.direction = Direction.DOWN; //set player default direction
+
+    
     }
 
     public void update(){
+
+        //keyboard input
+        // W A S D for movement
         if(keyH.upPressed == true || keyH.downPressed == true  || keyH.leftPressed == true  || keyH.rightPressed == true ){
             if(keyH.upPressed == true){
-                this.d = direction.UP;
+                this.direction = Direction.UP;
             }
             else if(keyH.downPressed == true){
-                this.d = direction.DOWN;
+                this.direction = Direction.DOWN;
             }
             else if(keyH.leftPressed == true){
-                this.d = direction.LEFT;
+                this.direction = Direction.LEFT;
             }
             else if(keyH.rightPressed == true){
-                this.d = direction.RIGHT;
+                this.direction = Direction.RIGHT;
             }
     
-
+        //check collision for the player
+        //if hit the wall, stop moving
         collisionOn = false;
         gp.ck.checkTile(this);
 
-    
+        //if not hit the wall, keep moving
         if(collisionOn == false){
-            switch(this.d){
+            switch(this.direction){
                 case UP:
                     WorldPosY -= speed;
                     break;
@@ -95,7 +108,7 @@ public class Player extends Entity{
     public void draw(Graphics2D g2){
     
        BufferedImage image = null;
-       switch(this.d){
+       switch(this.direction){
         case UP:
             image = up1;
             break;

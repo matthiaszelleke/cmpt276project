@@ -1,5 +1,5 @@
 package com.sfu.group4.Entity;
 
-public enum direction {
+public enum Direction {
     UP, DOWN, LEFT, RIGHT
 }
