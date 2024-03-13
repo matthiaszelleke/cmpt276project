@@ -1,6 +1,7 @@
 package com.sfu.group4.main;
 
 import java.awt.Color;
+import java.awt.Rectangle;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -113,6 +114,9 @@ public class GamePanel extends JPanel implements Runnable{
         if(gameState == 2){
             player.update();
             thief1.update();
+            if (checkPlayerThiefCollision()){
+                gameState = 3;
+            }
             //thief2.update();
         }
     }
@@ -123,6 +127,9 @@ public class GamePanel extends JPanel implements Runnable{
         Graphics2D g2 = (Graphics2D)g;
 
         if(gameState == 1){
+            screen.draw(g2);
+        }
+        else if(gameState == 3){
             screen.draw(g2);
         }
 
@@ -148,4 +155,12 @@ public class GamePanel extends JPanel implements Runnable{
     }
 
 }
+    public boolean checkPlayerThiefCollision() {
+        // Simple collision detection based on position overlap
+        Rectangle playerRect = new Rectangle(player.WorldPosX, player.WorldPosY, player.solidArea.width, player.solidArea.height);
+        Rectangle thiefRect = new Rectangle(thief1.WorldPosX, thief1.WorldPosY, thief1.solidArea.width, thief1.solidArea.height);
+
+        // Check if the rectangles overlap
+        return playerRect.intersects(thiefRect);
+    }
 }
