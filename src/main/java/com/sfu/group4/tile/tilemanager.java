@@ -5,8 +5,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
+
 
 import javax.imageio.ImageIO;
 
@@ -14,17 +13,18 @@ import com.sfu.group4.main.GamePanel;
 
 public class tilemanager {
     GamePanel gp;
-    tile[] tile;
-    int mapTileNumber[][];
+    public tile[] tile;
+    public int mapTileNumber[][];
 
     public tilemanager(GamePanel gp){
         this.gp = gp;
 
         tile = new tile[10];
 
-        getTileImage();
 
-        mapTileNumber = new int[gp.maxScreenCol][gp.maxScreenRow];
+        mapTileNumber = new int[gp.maxWorldCol][gp.maxWorldRow];
+
+        getTileImage();
 
         loadMap();
     }
@@ -36,6 +36,7 @@ public class tilemanager {
 
             tile[1] = new tile();
             tile[1].image = ImageIO.read(new File("src/main/java/res/tiles/wall.png"));
+            tile[1].collision = true;
         }catch(IOException e){
             e.printStackTrace();
         }
@@ -44,14 +45,14 @@ public class tilemanager {
     public void loadMap(){
         try{
             //InputStream is = getClass().getResourceAsStream("/res/maps/map01.txt");
-            BufferedReader br = new BufferedReader(new FileReader("src/main/java/res/maps/map01.txt"));
+            BufferedReader br = new BufferedReader(new FileReader("src/main/java/res/maps/world01.txt"));
 
             int col = 0;
             int row = 0;
-            while(col < gp.maxScreenCol && row < gp.maxScreenRow){
+            while(col < gp.maxWorldCol && row < gp.maxWorldRow){
                 String line = br.readLine();
                 
-                while(col < gp.maxScreenCol){
+                while(col < gp.maxWorldCol){
                     String number[] = line.split(" ");
 
                     int num = Integer.parseInt(number[col]);
@@ -61,7 +62,7 @@ public class tilemanager {
                     col++;
    
                 }
-                if(col == gp.maxScreenCol){
+                if(col == gp.maxWorldCol){
                     col = 0;
                     row++;
                 }
@@ -76,22 +77,32 @@ public class tilemanager {
 
     public void draw(Graphics2D g2){
 
-        int col = 0;
-        int row = 0;
-        int x = 0;
-        int y = 0;
+        int worldCol = 0;
+        int worldRow = 0;
 
-        while(col < gp.maxScreenCol && row < gp.maxScreenRow){
-            int tileNum = mapTileNumber[col][row];
-            g2.drawImage(tile[tileNum].image,x,y,gp.tileSize,gp.tileSize,null);
-            col++;
-            x += gp.tileSize;
+        while(worldCol < gp.maxWorldCol && worldRow < gp.maxWorldRow){
+            int tileNum = mapTileNumber[worldCol][worldRow];
 
-            if(col == gp.maxScreenCol){
-                col = 0;
-                x = 0;
-                row++;
-                y += gp.tileSize;
+            int worldX = worldCol * gp.tileSize;
+            int worldY = worldRow * gp.tileSize;
+            int screenPosX = worldX - gp.player.WorldPosX + gp.player.screenX;
+            int screenPosY = worldY - gp.player.WorldPosY + gp.player.screenY;
+
+            // Creates Boundary for loading tiles so not all tiles are loaded at once.
+
+            if(worldX + gp.tileSize > gp.player.WorldPosX - gp.player.screenX &&
+               worldX - gp.tileSize < gp.player.WorldPosX + gp.player.screenX &&
+               worldY + gp.tileSize > gp.player.WorldPosY - gp.player.screenY &&
+               worldY - gp.tileSize < gp.player.WorldPosY + gp.player.screenY) {
+                g2.drawImage(tile[tileNum].image, screenPosX, screenPosY, gp.tileSize, gp.tileSize, null);
+            }
+            worldCol++;
+           
+
+            if(worldCol == gp.maxWorldCol){
+                worldCol = 0;
+                worldRow++;
+            
             }
         }
     }
