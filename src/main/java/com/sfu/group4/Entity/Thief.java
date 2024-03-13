@@ -127,10 +127,12 @@ public class Thief extends Entity{
         }
 
     }
+    public boolean checkPlayerThiefCollision() {
+        // Simple collision detection based on position overlap
+        Rectangle playerRect = new Rectangle(player.WorldPosX, player.WorldPosY, player.solidArea.width, player.solidArea.height);
+        Rectangle thiefRect = new Rectangle(this.WorldPosX, this.WorldPosY, this.solidArea.width, this.solidArea.height);
 
-//    private void revertPosition(){
-//
-//    }
-
-
+        // Check if the rectangles overlap
+        return playerRect.intersects(thiefRect);
+    }
 }

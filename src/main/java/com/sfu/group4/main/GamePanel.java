@@ -114,7 +114,7 @@ public class GamePanel extends JPanel implements Runnable{
         if(gameState == 2){
             player.update();
             thief1.update();
-            if (checkPlayerThiefCollision()){
+            if (thief1.checkPlayerThiefCollision()){
                 gameState = 3;
             }
             //thief2.update();
@@ -155,12 +155,4 @@ public class GamePanel extends JPanel implements Runnable{
     }
 
 }
-    public boolean checkPlayerThiefCollision() {
-        // Simple collision detection based on position overlap
-        Rectangle playerRect = new Rectangle(player.WorldPosX, player.WorldPosY, player.solidArea.width, player.solidArea.height);
-        Rectangle thiefRect = new Rectangle(thief1.WorldPosX, thief1.WorldPosY, thief1.solidArea.width, thief1.solidArea.height);
-
-        // Check if the rectangles overlap
-        return playerRect.intersects(thiefRect);
-    }
 }
