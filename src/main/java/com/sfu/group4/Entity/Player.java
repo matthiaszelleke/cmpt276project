@@ -9,7 +9,6 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-import com.sfu.group4.main.Direction;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.KeyHandler;
 
