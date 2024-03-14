@@ -11,7 +11,6 @@ import javax.imageio.ImageIO;
 
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.Direction;
-import com.sfu.group4.Entity.stationary.Puddle;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.KeyHandler;
 
