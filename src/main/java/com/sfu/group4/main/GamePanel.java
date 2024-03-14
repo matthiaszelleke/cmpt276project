@@ -123,8 +123,18 @@ public class GamePanel extends JPanel implements Runnable{
         if(gameState == 2){
             player.update();
             thief1.update();
-            if (thief1.checkPlayerThiefCollision()){
+            if (player.checkCollisionWith(thief1)){
                 gameState = 3;
+            }
+            for(Puddle puddle: puddles){
+                if(player.checkCollisionWith(puddle) && !puddle.isPunishment_applied()){
+                    player.score -= 10;
+                    //add a condition to check if score is negative and then end the game
+                    puddle.setPunishment_applied(true);
+                } else if (!player.checkCollisionWith(puddle) && puddle.isPunishment_applied()) {
+                    puddle.setPunishment_applied(false);
+                }
+
             }
             //thief2.update();
         }
