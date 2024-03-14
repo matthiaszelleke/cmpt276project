@@ -13,6 +13,8 @@ public class Puddle extends Entity {
 
     GamePanel gp;
 
+    private boolean punishment_applied;
+
     public Puddle(GamePanel gp, int worldX, int worldY) {
         this.gp = gp;
         this.WorldPosX = worldX;
@@ -47,5 +49,13 @@ public class Puddle extends Entity {
                 screenX < gp.screenWidth && screenY < gp.screenHeight) {
             g2.drawImage(up1, screenX, screenY, gp.tileSize, gp.tileSize, null);
         }
+    }
+
+    public boolean isPunishment_applied(){
+        return punishment_applied;
+    }
+
+    public void setPunishment_applied(boolean flag){
+        punishment_applied = flag;
     }
 }
