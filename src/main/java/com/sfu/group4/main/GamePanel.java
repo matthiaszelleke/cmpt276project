@@ -39,7 +39,9 @@ public class GamePanel extends JPanel implements Runnable{
 
     Thief thief1 = new Thief(this,player,300,300,1 );
     //Thief thief2 = new Thief(this,player, 650, 80, 1);
-    Puddle puddle = new Puddle(this, 150, 150);
+
+    public ArrayList<Puddle> puddles = new ArrayList<>();
+
 
     tilemanager tileM = new tilemanager(this);
 
@@ -76,19 +78,25 @@ public class GamePanel extends JPanel implements Runnable{
 
     public void setupGame(){
         gameState = 1;
+        puddles.add(new Puddle(this, 300, 100));
+        puddles.add(new Puddle(this, 700, 700));
+        puddles.add(new Puddle(this, 100, 500));
+        puddles.add(new Puddle(this, 1000, 800));
+        puddles.add(new Puddle(this, 900, 300));
+        puddles.add(new Puddle(this, 400, 900));
     }
 
     @Override
     public void run(){
         long currentTime;
-        double drawInterval = 1000000000/FPS;
+        float drawInterval = (float)1000000000/FPS;
         double delta = 0;
         long lastTime = System.nanoTime();
         long timer = 0;
         int drawcount = 0;
 
         while(gameThread != null){
-            
+
             currentTime = System.nanoTime();
 
             delta += (currentTime - lastTime)/ drawInterval;
@@ -101,7 +109,7 @@ public class GamePanel extends JPanel implements Runnable{
                 delta--;
                 drawcount += 1;
             }
-            
+
             if(timer >= 1000000000){
                 System.out.println("FPS: " + drawcount);
                 drawcount = 0;
@@ -141,6 +149,10 @@ public class GamePanel extends JPanel implements Runnable{
         
         tileM.draw(g2);
 
+        for(Puddle puddle: puddles){
+            puddle.draw(g2);
+        }
+
         player.draw(g2);
         
         screen.draw(g2);
@@ -151,7 +163,6 @@ public class GamePanel extends JPanel implements Runnable{
         thief1.draw(g2);
 
 
-        puddle.draw(g2);
 
 
         //thief2.draw(g2);
