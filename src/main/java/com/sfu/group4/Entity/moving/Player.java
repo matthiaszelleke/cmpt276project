@@ -11,6 +11,7 @@ import javax.imageio.ImageIO;
 
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.Direction;
+import com.sfu.group4.Entity.stationary.Puddle;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.KeyHandler;
 
@@ -133,5 +134,13 @@ public class Player extends Entity{
         }catch(IOException e){
             e.printStackTrace();
         }
+    }
+
+    public boolean checkCollisionWith(Entity entity) {
+        // Simple collision detection based on position overlap
+        Rectangle playerRect = new Rectangle(this.WorldPosX, this.WorldPosY, this.solidArea.width, this.solidArea.height);
+        Rectangle entityRect = new Rectangle(entity.WorldPosX, entity.WorldPosY, entity.solidArea.width, entity.solidArea.height);
+        // Check if the rectangles overlap
+        return playerRect.intersects(entityRect);
     }
 }
