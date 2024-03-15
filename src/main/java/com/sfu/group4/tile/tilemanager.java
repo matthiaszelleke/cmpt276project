@@ -54,7 +54,7 @@ public class tilemanager {
             tile[5].image = ImageIO.read(new File("src/main/java/res/tiles/stone_walk.png"));
 
             tile[6] = new tile();
-            tile[6].image = ImageIO.read(new File("src/main/java/res/tiles/grass-tile-fence-horitzontal.png"));
+            tile[6].image = ImageIO.read(new File("src/main/java/res/tiles/grass-tile-fence-horizontal.png"));
             tile[6].collision = true;
 
             tile[7] = new tile();
