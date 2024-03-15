@@ -15,11 +15,14 @@ import com.sfu.group4.Entity.stationary.GoldCoin;
 import com.sfu.group4.Entity.stationary.Diamond;
 import com.sfu.group4.tile.tilemanager;
 
+import java.awt.GraphicsDevice;
+
 
 
 public class GamePanel extends JPanel implements Runnable{
     // Screen Settings
 
+    GraphicsDevice gd = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
     final int OriginalTileSize = 16;
     final int scale = 3;
     public final int tileSize = OriginalTileSize * scale;
@@ -29,7 +32,6 @@ public class GamePanel extends JPanel implements Runnable{
     public final int screenHeight = tileSize * maxScreenRow;
 
     // World Settings
-
     public final int maxWorldCol = 50;
     public final int maxWorldRow = 50;
     public final int WorldWidth = tileSize * maxWorldCol;
@@ -41,7 +43,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     public Player  player = new Player(this,keyH);
 
-    Thief thief1 = new Thief(this,player,300,300,1 );
+    Thief thief1 = new Thief(this,player,300,300,2 );
     //Thief thief2 = new Thief(this,player, 650, 80, 1);
 
     public ArrayList<Puddle> puddles = new ArrayList<>();
@@ -229,11 +231,13 @@ public class GamePanel extends JPanel implements Runnable{
             //if the diamond is first spawned, set the spawntime to the current time
             if (diamond.getSpawntime() == 0){
                 diamond.setSpawntime(System.currentTimeMillis());
+                continue;
             }
 
             //if the diamond has been spawned for more than 10 seconds, set it to collected (which mean despawn it)
             if (System.currentTimeMillis() - diamond.getSpawntime() > diamond.countdown){
                 diamond.setCollected(true);
+                continue;
             }
 
             if (!diamond.isCollected()){
