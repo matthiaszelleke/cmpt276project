@@ -93,5 +93,10 @@ public class Screens {
         int x = getXforCentre(gameOverText);
         int y = gp.screenHeight / 4; // Position the text a quarter down the screen
         g2.drawString(gameOverText, x, y);
+
+        String scoreboardTitle = "Scoreboard";
+        int scoreboardTitleX = getXforCentre(scoreboardTitle);
+        int scoreboardTitleY = gp.screenHeight / 3;
+        g2.drawString(scoreboardTitle, scoreboardTitleX, scoreboardTitleY);
     }
 }
