@@ -14,6 +14,9 @@ public class Entity {
     public Rectangle solidArea;
     public boolean collisionOn = false;
 
+    public int spriteCount = 0;
+    public int spriteNum = 1; 
+
     public Direction getDirection(){
         return this.direction;
     }
