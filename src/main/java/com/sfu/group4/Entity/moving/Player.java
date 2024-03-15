@@ -168,4 +168,12 @@ public class Player extends Entity {
             e.printStackTrace();
         }
     }
+
+    public boolean checkCollisionWith(Entity entity) {
+        // Simple collision detection based on position overlap
+        Rectangle playerRect = new Rectangle(this.WorldPosX, this.WorldPosY, this.solidArea.width, this.solidArea.height);
+        Rectangle entityRect = new Rectangle(entity.WorldPosX, entity.WorldPosY, entity.solidArea.width, entity.solidArea.height);
+        // Check if the rectangles overlap
+        return playerRect.intersects(entityRect);
+    }
 }

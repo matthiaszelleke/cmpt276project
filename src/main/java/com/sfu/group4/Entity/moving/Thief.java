@@ -20,27 +20,34 @@ public class Thief extends Entity{
 
     public  int screenX;
     public  int screenY;
+    public  long interval_between_direction_change; //in milliseconds
+    public  long time_since_last_direction_change;  //in milliseconds
 
     //constructor
     public Thief(GamePanel gp, Player player, int startX, int startY, int speed){
         //setup thief
         this.gp = gp;
         this.player = player;
+        this.interval_between_direction_change = 1000;
+        this.time_since_last_direction_change = 0;
 
 
         this.WorldPosX = startX;
         this.WorldPosY = startY;
         this.direction = Direction.DOWN;//default initial Direction
         this.speed = speed;
+        setDefaultValues();
 
+        //get image for the thief
+        getThiefImage();
+    }
+    @Override
+    public void setDefaultValues() {
         solidArea = new Rectangle();
         solidArea.x = 8;
         solidArea.y = 16;
         solidArea.width = 32;
         solidArea.height = 32;
-
-        //get image for the thief
-        getThiefImage();
     }
 
     //using one single image for now
@@ -80,8 +87,20 @@ public class Thief extends Entity{
     }
 
     public void update(){
+
+        Direction newDirection = null;
         //calculate the thief new direction
-        Direction newDirection = calculateNewDirectionTowardsPlayer();
+        //if current time - time since last direction change > interval_between_direction_change
+        if ((System.currentTimeMillis() - time_since_last_direction_change) > interval_between_direction_change){
+            newDirection = calculateNewDirectionTowardsPlayer();
+            time_since_last_direction_change = System.currentTimeMillis();
+        }
+
+        else{
+            newDirection = this.direction;
+        }
+
+
 
         if (newDirection!=null){
             int originalX = this.WorldPosX;
@@ -97,6 +116,9 @@ public class Thief extends Entity{
                 collisionOn = false;
             }
         }
+
+        
+
     }
 
     private Direction calculateNewDirectionTowardsPlayer(){
@@ -136,13 +158,5 @@ public class Thief extends Entity{
                 break;
         }
 
-    }
-    public boolean checkPlayerThiefCollision() {
-        // Simple collision detection based on position overlap
-        Rectangle playerRect = new Rectangle(player.WorldPosX, player.WorldPosY, player.solidArea.width, player.solidArea.height);
-        Rectangle thiefRect = new Rectangle(this.WorldPosX, this.WorldPosY, this.solidArea.width, this.solidArea.height);
-
-        // Check if the rectangles overlap
-        return playerRect.intersects(thiefRect);
     }
 }

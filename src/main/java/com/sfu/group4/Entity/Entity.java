@@ -1,9 +1,9 @@
 package com.sfu.group4.Entity;
 
-import java.awt.Rectangle;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 
-public class Entity {
+public abstract class Entity {
 
     public int WorldPosX, WorldPosY;
     public int speed;
@@ -20,4 +20,7 @@ public class Entity {
     public Direction getDirection(){
         return this.direction;
     }
+    public abstract void setDefaultValues();
+
+    public abstract void draw(Graphics2D g2);
 }
