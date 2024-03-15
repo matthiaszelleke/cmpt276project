@@ -32,11 +32,35 @@ public class tilemanager {
     public void getTileImage(){
         try{
             tile[0] = new tile();
-            tile[0].image = ImageIO.read(new File("src/main/java/res/tiles/grass.png"));
+            tile[0].image = ImageIO.read(new File("src/main/java/res/tiles/grass-tile.png"));
 
             tile[1] = new tile();
             tile[1].image = ImageIO.read(new File("src/main/java/res/tiles/wall.png"));
             tile[1].collision = true;
+
+            tile[2] = new tile();
+            tile[2].image = ImageIO.read(new File("src/main/java/res/tiles/grass-tile-bush.png"));
+            tile[2].collision = true;
+            
+            tile[3] = new tile();
+            tile[3].image = ImageIO.read(new File("src/main/java/res/tiles/grass-tile-dead-tree.png"));
+            tile[3].collision = true;
+
+            tile[4] = new tile();
+            tile[4].image = ImageIO.read(new File("src/main/java/res/tiles/grass-tile-tree.png"));
+            tile[4].collision = true;
+
+            tile[5] = new tile();
+            tile[5].image = ImageIO.read(new File("src/main/java/res/tiles/stone_walk.png"));
+
+            tile[6] = new tile();
+            tile[6].image = ImageIO.read(new File("src/main/java/res/tiles/grass-tile-fence-horitzontal.png"));
+            tile[6].collision = true;
+
+            tile[7] = new tile();
+            tile[7].image = ImageIO.read(new File("src/main/java/res/tiles/grass-tile-fence-vertical.png"));
+            tile[7].collision = true;
+            
         }catch(IOException e){
             e.printStackTrace();
         }

@@ -51,8 +51,9 @@ public class Player extends Entity{
     public void setDefaultValues(){
 
         //set player default position
-        WorldPosX = 100;
-        WorldPosY = 100;
+        // at tile (2,2) on world map (near top left corner)
+        WorldPosX = 90;
+        WorldPosY = 80;
 
         speed = 4; //set player moving speed
         this.direction = Direction.DOWN; //set player default direction
