@@ -62,6 +62,7 @@ public class tilemanager {
             tile[7] = new tile();
             tile[7].image = ImageIO.read(new File("src/main/java/res/tiles/grass-tile-fence-vertical.png"));
             tile[7].collision = true;
+
             
         }catch(IOException e){
             e.printStackTrace();

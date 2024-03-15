@@ -12,12 +12,18 @@ import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.Pithole;
 import com.sfu.group4.Entity.stationary.Puddle;
 import com.sfu.group4.Entity.stationary.Punishment;
+import com.sfu.group4.Entity.stationary.GoldCoin;
+import com.sfu.group4.Entity.stationary.Diamond;
 import com.sfu.group4.tile.tilemanager;
+
+import java.awt.GraphicsDevice;
+
 
 
 public class GamePanel extends JPanel implements Runnable{
     // Screen Settings
 
+    //GraphicsDevice gd = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
     final int OriginalTileSize = 16;
     final int scale = 3;
     public final int tileSize = OriginalTileSize * scale;
@@ -44,6 +50,9 @@ public class GamePanel extends JPanel implements Runnable{
 
     public ArrayList<Punishment> punishments = new ArrayList<>();
 
+    public ArrayList<GoldCoin> goldCoins = new ArrayList<>();
+
+    public ArrayList<Diamond> diamonds = new ArrayList<>();
 
     tilemanager tileM = new tilemanager(this);
 
@@ -80,6 +89,11 @@ public class GamePanel extends JPanel implements Runnable{
 
     public void setupGame(){
         gameState = 1;
+
+        goldCoins.add(new GoldCoin(this, 364, 100));
+
+        diamonds.add(new Diamond(this, 428, 100));
+
     }
 
     @Override
@@ -122,12 +136,11 @@ public class GamePanel extends JPanel implements Runnable{
             if (player.checkCollisionWith(thief1) || player.checkCollisionWith(thief2)){
                 gameState = 3;
             }
-            for(Punishment punishment: punishments){
-                if(player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()){
-                    if(punishment instanceof Puddle){
+            for(Punishment punishment: punishments) {
+                if (player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()) {
+                    if (punishment instanceof Puddle) {
                         player.score -= 10;
-                    }
-                    else if(punishment instanceof Pithole){
+                    } else if (punishment instanceof Pithole) {
                         player.score -= 50;
                     }
                     //add a condition to check if score is negative and then end the game
@@ -135,10 +148,26 @@ public class GamePanel extends JPanel implements Runnable{
                 } else if (!player.checkCollisionWith(punishment) && punishment.isPunishmentApplied()) {
                     punishment.setPunishmentApplied(false);
                 }
+            }
+            thief2.update();
 
+            for (GoldCoin goldCoin: goldCoins){
+                if(player.checkCollisionWith(goldCoin) && !goldCoin.isCollected()){
+                    player.score += 100;
+                    goldCoin.setCollected(true);
+                }
             }
 
-            thief2.update();
+            for (Diamond diamond: diamonds){
+
+
+                if(player.checkCollisionWith(diamond) && !diamond.isCollected()){
+                    player.score += 500;
+                    diamond.setCollected(true);
+                }
+
+
+            }
         }
     }
     public void paintComponent(Graphics g){
@@ -159,25 +188,50 @@ public class GamePanel extends JPanel implements Runnable{
         }
         else{
         
-        tileM.draw(g2);
+            tileM.draw(g2);
 
-        for(Punishment punishment: punishments){
-            punishment.draw(g2);
-        }
+            for(Punishment punishment: punishments){
+                punishment.draw(g2);
+            }
 
-        player.draw(g2);
+            for(GoldCoin goldCoin: goldCoins){
+                if (!goldCoin.isCollected()){
+                goldCoin.draw(g2);
+                }
+            }
+
+            for(Diamond diamond: diamonds){
+
+                //if the diamond is first spawned, set the spawntime to the current time
+                if (diamond.getSpawntime() == 0){
+                    diamond.setSpawntime(System.currentTimeMillis());
+                    continue;
+                }
+
+                //if the diamond has been spawned for more than 10 seconds, set it to collected (which mean despawn it)
+                if (System.currentTimeMillis() - diamond.getSpawntime() > diamond.countdown){
+                    diamond.setCollected(true);
+                    continue;
+                }
+
+                if (!diamond.isCollected()){
+                diamond.draw(g2);
+                }
+            }
+
+            player.draw(g2);
         
-        screen.draw(g2);
+            screen.draw(g2);
 
-        timer.draw(g2);
+            timer.draw(g2);
     
 
-        thief1.draw(g2);
+            thief1.draw(g2);
 
-        thief2.draw(g2);
+            thief2.draw(g2);
 
-        g2.dispose();
+            g2.dispose();
+        }
+
     }
-
-}
 }
