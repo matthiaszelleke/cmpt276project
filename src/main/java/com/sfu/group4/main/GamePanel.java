@@ -4,12 +4,14 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.util.ArrayList;
 import javax.swing.JPanel;
 
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
+import com.sfu.group4.Entity.stationary.Pithole;
+import com.sfu.group4.Entity.stationary.Puddle;
 import com.sfu.group4.tile.tilemanager;
-
 
 
 public class GamePanel extends JPanel implements Runnable{
@@ -38,6 +40,11 @@ public class GamePanel extends JPanel implements Runnable{
 
     Thief thief1 = new Thief(this,player,300,300,1 );
     //Thief thief2 = new Thief(this,player, 650, 80, 1);
+
+    public ArrayList<Puddle> puddles = new ArrayList<>();
+
+    public ArrayList<Pithole> pitholes = new ArrayList<>();
+
 
     tilemanager tileM = new tilemanager(this);
 
@@ -74,19 +81,29 @@ public class GamePanel extends JPanel implements Runnable{
 
     public void setupGame(){
         gameState = 1;
+        puddles.add(new Puddle(this, 300, 100));
+        puddles.add(new Puddle(this, 700, 700));
+        puddles.add(new Puddle(this, 100, 500));
+        puddles.add(new Puddle(this, 1000, 800));
+        puddles.add(new Puddle(this, 900, 300));
+        puddles.add(new Puddle(this, 400, 900));
+
+        pitholes.add(new Pithole(this, 800, 800));
+        pitholes.add(new Pithole(this, 900, 700));
+        pitholes.add(new Pithole(this, 400, 300));
     }
 
     @Override
     public void run(){
         long currentTime;
-        double drawInterval = 1000000000/FPS;
+        float drawInterval = (float)1000000000/FPS;
         double delta = 0;
         long lastTime = System.nanoTime();
         long timer = 0;
         int drawcount = 0;
 
         while(gameThread != null){
-            
+
             currentTime = System.nanoTime();
 
             delta += (currentTime - lastTime)/ drawInterval;
@@ -99,7 +116,7 @@ public class GamePanel extends JPanel implements Runnable{
                 delta--;
                 drawcount += 1;
             }
-            
+
             if(timer >= 1000000000){
                 System.out.println("FPS: " + drawcount);
                 drawcount = 0;
@@ -113,8 +130,29 @@ public class GamePanel extends JPanel implements Runnable{
         if(gameState == 2){
             player.update();
             thief1.update();
-            if (thief1.checkPlayerThiefCollision()){
+            if (player.checkCollisionWith(thief1)){
                 gameState = 3;
+            }
+            for(Puddle puddle: puddles){
+                if(player.checkCollisionWith(puddle) && !puddle.isPunishmentApplied()){
+                    player.score -= 10;
+                    //add a condition to check if score is negative and then end the game
+                    puddle.setPunishmentApplied(true);
+                } else if (!player.checkCollisionWith(puddle) && puddle.isPunishmentApplied()) {
+                    puddle.setPunishmentApplied(false);
+                }
+
+            }
+
+            for(Pithole pithole: pitholes){
+                if(player.checkCollisionWith(pithole) && !pithole.isPunishmentApplied()){
+                    player.score -= 50;
+                    //add a condition to check if score is negative and then end the game
+                    pithole.setPunishmentApplied(true);
+                } else if (!player.checkCollisionWith(pithole) && pithole.isPunishmentApplied()) {
+                    pithole.setPunishmentApplied(false);
+                }
+
             }
             //thief2.update();
         }
@@ -139,6 +177,14 @@ public class GamePanel extends JPanel implements Runnable{
         
         tileM.draw(g2);
 
+        for(Puddle puddle: puddles){
+            puddle.draw(g2);
+        }
+
+        for(Pithole pithole: pitholes){
+            pithole.draw(g2);
+        }
+
         player.draw(g2);
         
         screen.draw(g2);
@@ -147,6 +193,9 @@ public class GamePanel extends JPanel implements Runnable{
     
 
         thief1.draw(g2);
+
+
+
 
         //thief2.draw(g2);
 
