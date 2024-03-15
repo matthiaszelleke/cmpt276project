@@ -31,7 +31,7 @@ public class GamePanel extends JPanel implements Runnable{
     // World Settings
 
     public final int maxWorldCol = 25;
-    public final int maxWorldRow = 25;
+    public final int maxWorldRow = 15;
     public final int WorldWidth = tileSize * maxWorldCol;
     public final int WorldHeight = tileSize * maxWorldRow; 
 
