@@ -136,8 +136,6 @@ public class GamePanel extends JPanel implements Runnable{
                     }
                     //add a condition to check if score is negative and then end the game
                     punishment.setPunishmentApplied(true);
-                } else if (!player.checkCollisionWith(punishment) && punishment.isPunishmentApplied()) {
-                    punishment.setPunishmentApplied(false);
                 }
             }
             thief2.update();
@@ -182,7 +180,9 @@ public class GamePanel extends JPanel implements Runnable{
             tileM.draw(g2);
 
             for(Punishment punishment: punishments){
-                punishment.draw(g2);
+                if(!punishment.isPunishmentApplied()) {
+                    punishment.draw(g2);
+                }
             }
 
             for(GoldCoin goldCoin: goldCoins){
