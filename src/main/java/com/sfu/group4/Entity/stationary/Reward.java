@@ -12,12 +12,14 @@ public class Reward extends Entity {
     GamePanel gp;
     boolean isCollected = false;
     String imagePath;
+    private int score;
 
     public Reward(GamePanel gp, int worldX, int worldY, String imagePath){
         this.gp = gp;
         this.WorldPosX = worldX;
         this.WorldPosY = worldY;
         this.imagePath = imagePath;
+        this.score = 100;
         setDefaultValues();
     }
 
@@ -51,5 +53,9 @@ public class Reward extends Entity {
     
     public void setCollected(boolean isCollected) {
         this.isCollected = isCollected;
+    }
+
+    public int getScore() {
+        return score;
     }
 }
