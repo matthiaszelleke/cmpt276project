@@ -9,8 +9,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-import com.sfu.group4.Entity.stationary.Pithole;
-import com.sfu.group4.Entity.stationary.Puddle;
+import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.main.GamePanel;
 
 public class tilemanager {
@@ -84,6 +83,12 @@ public class tilemanager {
                             break;
                         case 'H': // Pithole
                             gp.punishments.add(new Pithole(gp, col * gp.tileSize, row * gp.tileSize));
+                            break;
+                        case 'G'://gold coins
+                            gp.goldCoins.add(new GoldCoin(gp, col * gp.tileSize, row * gp.tileSize));
+                            break;
+                        case 'D':
+                            gp.diamonds.add(new Diamond(gp, col * gp.tileSize, row * gp.tileSize));
                             break;
                         default:
                             int tileNum = Integer.parseInt(cells[col]);

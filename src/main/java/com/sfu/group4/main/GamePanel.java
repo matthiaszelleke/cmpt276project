@@ -9,11 +9,7 @@ import javax.swing.JPanel;
 
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
-import com.sfu.group4.Entity.stationary.Pithole;
-import com.sfu.group4.Entity.stationary.Puddle;
-import com.sfu.group4.Entity.stationary.Punishment;
-import com.sfu.group4.Entity.stationary.GoldCoin;
-import com.sfu.group4.Entity.stationary.Diamond;
+import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.tile.tilemanager;
 
 import java.awt.GraphicsDevice;
@@ -89,11 +85,6 @@ public class GamePanel extends JPanel implements Runnable{
 
     public void setupGame(){
         gameState = 1;
-
-        goldCoins.add(new GoldCoin(this, 364, 100));
-
-        diamonds.add(new Diamond(this, 428, 100));
-
     }
 
     @Override
