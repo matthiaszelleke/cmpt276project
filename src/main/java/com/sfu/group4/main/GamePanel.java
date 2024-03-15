@@ -11,6 +11,7 @@ import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.Pithole;
 import com.sfu.group4.Entity.stationary.Puddle;
+import com.sfu.group4.Entity.stationary.Punishment;
 import com.sfu.group4.tile.tilemanager;
 
 
@@ -39,11 +40,9 @@ public class GamePanel extends JPanel implements Runnable{
     public Player  player = new Player(this,keyH);
 
     Thief thief1 = new Thief(this,player,300,300,1 );
-    //Thief thief2 = new Thief(this,player, 650, 80, 1);
+    Thief thief2 = new Thief(this,player, 650, 80, 1);
 
-    public ArrayList<Puddle> puddles = new ArrayList<>();
-
-    public ArrayList<Pithole> pitholes = new ArrayList<>();
+    public ArrayList<Punishment> punishments = new ArrayList<>();
 
 
     tilemanager tileM = new tilemanager(this);
@@ -81,16 +80,16 @@ public class GamePanel extends JPanel implements Runnable{
 
     public void setupGame(){
         gameState = 1;
-        puddles.add(new Puddle(this, 300, 100));
-        puddles.add(new Puddle(this, 700, 700));
-        puddles.add(new Puddle(this, 100, 500));
-        puddles.add(new Puddle(this, 1000, 800));
-        puddles.add(new Puddle(this, 900, 300));
-        puddles.add(new Puddle(this, 400, 900));
+        punishments.add(new Puddle(this, 300, 100));
+        punishments.add(new Puddle(this, 700, 700));
+        punishments.add(new Puddle(this, 100, 500));
+        punishments.add(new Puddle(this, 1000, 800));
+        punishments.add(new Puddle(this, 900, 300));
+        punishments.add(new Puddle(this, 400, 900));
 
-        pitholes.add(new Pithole(this, 800, 800));
-        pitholes.add(new Pithole(this, 900, 700));
-        pitholes.add(new Pithole(this, 400, 300));
+        punishments.add(new Pithole(this, 800, 800));
+        punishments.add(new Pithole(this, 900, 700));
+        punishments.add(new Pithole(this, 400, 300));
     }
 
     @Override
@@ -130,31 +129,26 @@ public class GamePanel extends JPanel implements Runnable{
         if(gameState == 2){
             player.update();
             thief1.update();
-            if (player.checkCollisionWith(thief1)){
+            if (player.checkCollisionWith(thief1) || player.checkCollisionWith(thief2)){
                 gameState = 3;
             }
-            for(Puddle puddle: puddles){
-                if(player.checkCollisionWith(puddle) && !puddle.isPunishmentApplied()){
-                    player.score -= 10;
+            for(Punishment punishment: punishments){
+                if(player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()){
+                    if(punishment instanceof Puddle){
+                        player.score -= 10;
+                    }
+                    else if(punishment instanceof Pithole){
+                        player.score -= 50;
+                    }
                     //add a condition to check if score is negative and then end the game
-                    puddle.setPunishmentApplied(true);
-                } else if (!player.checkCollisionWith(puddle) && puddle.isPunishmentApplied()) {
-                    puddle.setPunishmentApplied(false);
+                    punishment.setPunishmentApplied(true);
+                } else if (!player.checkCollisionWith(punishment) && punishment.isPunishmentApplied()) {
+                    punishment.setPunishmentApplied(false);
                 }
 
             }
 
-            for(Pithole pithole: pitholes){
-                if(player.checkCollisionWith(pithole) && !pithole.isPunishmentApplied()){
-                    player.score -= 50;
-                    //add a condition to check if score is negative and then end the game
-                    pithole.setPunishmentApplied(true);
-                } else if (!player.checkCollisionWith(pithole) && pithole.isPunishmentApplied()) {
-                    pithole.setPunishmentApplied(false);
-                }
-
-            }
-            //thief2.update();
+            thief2.update();
         }
     }
     public void paintComponent(Graphics g){
@@ -177,12 +171,8 @@ public class GamePanel extends JPanel implements Runnable{
         
         tileM.draw(g2);
 
-        for(Puddle puddle: puddles){
-            puddle.draw(g2);
-        }
-
-        for(Pithole pithole: pitholes){
-            pithole.draw(g2);
+        for(Punishment punishment: punishments){
+            punishment.draw(g2);
         }
 
         player.draw(g2);
@@ -194,10 +184,7 @@ public class GamePanel extends JPanel implements Runnable{
 
         thief1.draw(g2);
 
-
-
-
-        //thief2.draw(g2);
+        thief2.draw(g2);
 
         g2.dispose();
     }
