@@ -20,12 +20,16 @@ public class Thief extends Entity{
 
     public  int screenX;
     public  int screenY;
+    public  long interval_between_direction_change; //in milliseconds
+    public  long time_since_last_direction_change;  //in milliseconds
 
     //constructor
     public Thief(GamePanel gp, Player player, int startX, int startY, int speed){
         //setup thief
         this.gp = gp;
         this.player = player;
+        this.interval_between_direction_change = 1000;
+        this.time_since_last_direction_change = 0;
 
 
         this.WorldPosX = startX;
@@ -80,8 +84,20 @@ public class Thief extends Entity{
     }
 
     public void update(){
+
+        Direction newDirection = null;
         //calculate the thief new direction
-        Direction newDirection = calculateNewDirectionTowardsPlayer();
+        //if current time - time since last direction change > interval_between_direction_change
+        if ((System.currentTimeMillis() - time_since_last_direction_change) > interval_between_direction_change){
+            newDirection = calculateNewDirectionTowardsPlayer();
+            time_since_last_direction_change = System.currentTimeMillis();
+        }
+
+        else{
+            newDirection = this.direction;
+        }
+
+
 
         if (newDirection!=null){
             int originalX = this.WorldPosX;
@@ -97,6 +113,9 @@ public class Thief extends Entity{
                 collisionOn = false;
             }
         }
+
+        
+
     }
 
     private Direction calculateNewDirectionTowardsPlayer(){
