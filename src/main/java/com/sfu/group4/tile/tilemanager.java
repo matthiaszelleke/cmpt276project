@@ -9,6 +9,8 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
+import com.sfu.group4.Entity.stationary.Pithole;
+import com.sfu.group4.Entity.stationary.Puddle;
 import com.sfu.group4.main.GamePanel;
 
 public class tilemanager {
@@ -66,34 +68,32 @@ public class tilemanager {
         }
     }
 
-    public void loadMap(){
-        try{
-            //InputStream is = getClass().getResourceAsStream("/res/maps/map01.txt");
+    public void loadMap() {
+        try {
             BufferedReader br = new BufferedReader(new FileReader("src/main/java/res/maps/world01.txt"));
-
-            int col = 0;
             int row = 0;
-            while(col < gp.maxWorldCol && row < gp.maxWorldRow){
-                String line = br.readLine();
-                
-                while(col < gp.maxWorldCol){
-                    String number[] = line.split(" ");
-
-                    int num = Integer.parseInt(number[col]);
-
-                    mapTileNumber[col][row] = num;
-
-                    col++;
-   
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] cells = line.split(" ");
+                for (int col = 0; col < cells.length; col++) {
+                    char cellType = cells[col].charAt(0);
+                    switch (cellType) {
+                        case 'P': // Puddle
+                            gp.punishments.add(new Puddle(gp, col * gp.tileSize, row * gp.tileSize));
+                            break;
+                        case 'H': // Pithole
+                            gp.punishments.add(new Pithole(gp, col * gp.tileSize, row * gp.tileSize));
+                            break;
+                        default:
+                            int tileNum = Integer.parseInt(cells[col]);
+                            mapTileNumber[col][row] = tileNum;
+                            break;
+                    }
                 }
-                if(col == gp.maxWorldCol){
-                    col = 0;
-                    row++;
-                }
+                row++;
             }
-
             br.close();
-        }catch(Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

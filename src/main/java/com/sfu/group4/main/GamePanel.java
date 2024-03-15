@@ -28,8 +28,8 @@ public class GamePanel extends JPanel implements Runnable{
 
     // World Settings
 
-    public final int maxWorldCol = 50;
-    public final int maxWorldRow = 50;
+    public final int maxWorldCol = 25;
+    public final int maxWorldRow = 25;
     public final int WorldWidth = tileSize * maxWorldCol;
     public final int WorldHeight = tileSize * maxWorldRow; 
 
@@ -80,16 +80,6 @@ public class GamePanel extends JPanel implements Runnable{
 
     public void setupGame(){
         gameState = 1;
-        punishments.add(new Puddle(this, 300, 100));
-        punishments.add(new Puddle(this, 700, 700));
-        punishments.add(new Puddle(this, 100, 500));
-        punishments.add(new Puddle(this, 1000, 800));
-        punishments.add(new Puddle(this, 900, 300));
-        punishments.add(new Puddle(this, 400, 900));
-
-        punishments.add(new Pithole(this, 800, 800));
-        punishments.add(new Pithole(this, 900, 700));
-        punishments.add(new Pithole(this, 400, 300));
     }
 
     @Override
