@@ -1,0 +1,19 @@
+Use case 1: Player's interaction with moving enemies
+
+    Primary actor:
+
+    Goal in context:
+
+    Preconditions:
+
+    Trigger:
+
+    Scenario:
+
+    Exceptions:
+
+    Priority:
+
+    When available:
+
+    Frequency of use:
