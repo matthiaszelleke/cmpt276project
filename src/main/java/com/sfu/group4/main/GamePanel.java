@@ -95,7 +95,7 @@ public class GamePanel extends JPanel implements Runnable{
         pitholes.add(new Pithole(this, 900, 700));
         pitholes.add(new Pithole(this, 400, 300));
 
-        goldCoins.add(new GoldCoin(this, 50, 50));
+        goldCoins.add(new GoldCoin(this, 364, 100));
     }
 
     @Override
@@ -163,7 +163,7 @@ public class GamePanel extends JPanel implements Runnable{
             }
 
             for (GoldCoin goldCoin: goldCoins){
-                if(player.checkCollisionWith(goldCoin)){
+                if(player.checkCollisionWith(goldCoin) && !goldCoin.isCollected()){
                     player.score += 100;
                     goldCoin.setCollected(true);
                 }
@@ -203,7 +203,7 @@ public class GamePanel extends JPanel implements Runnable{
 
         for(GoldCoin goldCoin: goldCoins){
             if (!goldCoin.isCollected()){
-                goldCoin.draw(g2);
+            goldCoin.draw(g2);
             }
         }
 
