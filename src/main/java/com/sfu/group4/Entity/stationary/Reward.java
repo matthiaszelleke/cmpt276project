@@ -10,7 +10,7 @@ import java.io.IOException;
 
 public class Reward extends Entity {
     GamePanel gp;
-    boolean punishmentApplied;
+    boolean isCollected = false;
     String imagePath;
 
     public Reward(GamePanel gp, int worldX, int worldY, String imagePath){
@@ -33,9 +33,7 @@ public class Reward extends Entity {
 
     }
 
-    public void update(){
-        //punishments remain static
-    }
+
     @Override
     public void draw(Graphics2D g2) {
         int screenX = this.WorldPosX - gp.player.WorldPosX + gp.player.screenX;
@@ -46,11 +44,12 @@ public class Reward extends Entity {
             g2.drawImage(up1, screenX, screenY, gp.tileSize, gp.tileSize, null);
         }
     }
-    public boolean isPunishmentApplied() {
-        return punishmentApplied;
-    }
 
-    public void setPunishmentApplied(boolean punishmentApplied) {
-        this.punishmentApplied = punishmentApplied;
+    public boolean isCollected() {
+        return isCollected;
+    }
+    
+    public void setCollected(boolean isCollected) {
+        this.isCollected = isCollected;
     }
 }

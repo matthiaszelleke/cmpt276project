@@ -11,7 +11,9 @@ import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.Pithole;
 import com.sfu.group4.Entity.stationary.Puddle;
+import com.sfu.group4.Entity.stationary.GoldCoin;
 import com.sfu.group4.tile.tilemanager;
+
 
 
 public class GamePanel extends JPanel implements Runnable{
@@ -45,6 +47,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     public ArrayList<Pithole> pitholes = new ArrayList<>();
 
+    public ArrayList<GoldCoin> goldCoins = new ArrayList<>();
 
     tilemanager tileM = new tilemanager(this);
 
@@ -91,6 +94,8 @@ public class GamePanel extends JPanel implements Runnable{
         pitholes.add(new Pithole(this, 800, 800));
         pitholes.add(new Pithole(this, 900, 700));
         pitholes.add(new Pithole(this, 400, 300));
+
+        goldCoins.add(new GoldCoin(this, 50, 50));
     }
 
     @Override
@@ -130,9 +135,11 @@ public class GamePanel extends JPanel implements Runnable{
         if(gameState == 2){
             player.update();
             thief1.update();
+
             if (player.checkCollisionWith(thief1)){
                 gameState = 3;
             }
+
             for(Puddle puddle: puddles){
                 if(player.checkCollisionWith(puddle) && !puddle.isPunishmentApplied()){
                     player.score -= 10;
@@ -154,6 +161,15 @@ public class GamePanel extends JPanel implements Runnable{
                 }
 
             }
+
+            for (GoldCoin goldCoin: goldCoins){
+                if(player.checkCollisionWith(goldCoin)){
+                    player.score += 100;
+                    goldCoin.setCollected(true);
+                }
+            }
+
+
             //thief2.update();
         }
     }
@@ -183,6 +199,12 @@ public class GamePanel extends JPanel implements Runnable{
 
         for(Pithole pithole: pitholes){
             pithole.draw(g2);
+        }
+
+        for(GoldCoin goldCoin: goldCoins){
+            if (!goldCoin.isCollected()){
+                goldCoin.draw(g2);
+            }
         }
 
         player.draw(g2);
