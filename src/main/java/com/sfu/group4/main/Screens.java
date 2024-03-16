@@ -3,6 +3,8 @@ package com.sfu.group4.main;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
+import java.util.ArrayList;
+import java.util.Comparator;
 
 
 
@@ -87,16 +89,61 @@ public class Screens {
     public void drawEndScreen(){
         // Set the font and color for the end screen text
         g2.setFont(Arial_64);
-        g2.setColor(Color.white);
+        g2.setColor(Color.BLACK);
         // Display "Game Over" message
         String gameOverText = "Game Over";
         int x = getXforCentre(gameOverText);
-        int y = gp.screenHeight / 4; // Position the text a quarter down the screen
+        int y = gp.screenHeight / 5; // Position the text a quarter down the screen
         g2.drawString(gameOverText, x, y);
 
+        Font Arial_48 = new Font("Arial", Font.PLAIN, 48);
+        g2.setFont(Arial_48);
+
+        //Display title for the Scoreboard
         String scoreboardTitle = "Scoreboard";
-        int scoreboardTitleX = getXforCentre(scoreboardTitle);
+        int scoreboardTitleX = gp.screen.getXforCentre(scoreboardTitle);
         int scoreboardTitleY = gp.screenHeight / 3;
         g2.drawString(scoreboardTitle, scoreboardTitleX, scoreboardTitleY);
+
+        //Values to use when drawing Scoreboard background
+        Color brown = new Color(153, 102, 0);
+        g2.setColor(brown);
+
+        //Drawing Scoreboard background
+        int scoreboardX = (int) (0.2 * gp.screenWidth);
+        int scoreboardY = (int) (0.35 * gp.screenHeight);
+        int scoreboardWidth = (int) (0.6 * gp.screenWidth);
+        int scoreboardHeight = (int) (0.5 * gp.screenHeight);
+        g2.fillRect(scoreboardX, scoreboardY, scoreboardWidth, scoreboardHeight);
+
+
+        g2.setFont(Arial_20);
+        g2.setColor(Color.BLACK);
+
+        if (gp.mostRecentScores.isEmpty()) {
+            gp.mostRecentScores.add(gp.player.score);
+        } else {
+            gp.mostRecentScores.set(0, gp.player.score);
+        }
+
+        //Checking whether to display all the scores or not
+        int numOfScores;
+        if (gp.mostRecentScores.size() <= gp.maxNumOfScores) {
+            numOfScores = gp.mostRecentScores.size();
+        } else {
+            numOfScores = gp.maxNumOfScores;
+        }
+
+        ArrayList<Integer> sortedScores = gp.mostRecentScores;
+        sortedScores.sort(Comparator.reverseOrder());
+
+        /* Displaying scores from highest to lowest, up to  
+        a maximum number of maxNumOfScores scores */
+        for (int i = 0; i < numOfScores; i++) {
+            String scoreMessage = "Score: " + String.valueOf(sortedScores.get(i));
+            int scoreMessageX = gp.screen.getXforCentre(scoreMessage);
+            int scoreMessageY = (int) ((0.4 + 0.44*i) * gp.screenHeight);
+            g2.drawString(scoreMessage, scoreMessageX, scoreMessageY);
+        }
     }
 }
