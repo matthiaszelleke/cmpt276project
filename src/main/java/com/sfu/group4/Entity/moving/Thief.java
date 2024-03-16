@@ -53,10 +53,14 @@ public class Thief extends Entity{
     //using one single image for now
     public void getThiefImage(){
         try{
-            up1 = ImageIO.read(new File("src/main/java/res/thief/thief.png"));
-            down1 = up1;
-            left1 = up1;
-            right1 = up1;
+            up1 = ImageIO.read(new File("src/main/java/res/thief/up1.png"));
+            up2 = ImageIO.read(new File("src/main/java/res/thief/up2.png"));
+            down1 = ImageIO.read(new File("src/main/java/res/thief/down1.png"));
+            down2 = ImageIO.read(new File("src/main/java/res/thief/down2.png"));
+            left1 = ImageIO.read(new File("src/main/java/res/thief/left1.png"));
+            left2 = ImageIO.read(new File("src/main/java/res/thief/left2.png"));
+            right1 = ImageIO.read(new File("src/main/java/res/thief/right1.png"));
+            right2 = ImageIO.read(new File("src/main/java/res/thief/right2.png"));
         }catch(IOException e){
             e.printStackTrace();
         }
@@ -65,18 +69,38 @@ public class Thief extends Entity{
     public void draw(Graphics2D g2){
         BufferedImage image = null;
 
-        switch(this.direction){
+        switch (this.direction) {
             case UP:
-                image = up1;
+                if (spriteNum == 1) {
+                    image = up1;
+                }
+                if (spriteNum == 2) {
+                    image = up2;
+                }
                 break;
             case LEFT:
-                image = up1;
+                if (spriteNum == 1) {
+                    image = left1;
+                }
+                if (spriteNum == 2) {
+                    image = left2;
+                }
                 break;
             case RIGHT:
-                image = up1;
+                if (spriteNum == 1) {
+                    image = right1;
+                }
+                if (spriteNum == 2) {
+                    image = right2;
+                }
                 break;
             case DOWN:
-                image = up1;
+                if (spriteNum == 1) {
+                    image = down1;
+                }
+                if (spriteNum == 2) {
+                    image = down2;
+                }
                 break;
         }
 
@@ -106,7 +130,7 @@ public class Thief extends Entity{
             int originalX = this.WorldPosX;
             int originalY = this.WorldPosY;
             applyDirectionToPosition(newDirection);
-            //check that it is not colliding with any walls
+
             gp.ck.checkTile(this);
             //if collides;
             if(collisionOn){
