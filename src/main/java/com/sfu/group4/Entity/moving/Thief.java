@@ -1,5 +1,9 @@
 package com.sfu.group4.Entity.moving;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.Arrays;
+
 
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
@@ -86,39 +90,43 @@ public class Thief extends Entity{
         g2.drawImage(image, this.screenX, this.screenY, gp.tileSize, gp.tileSize, null);
     }
 
-    public void update(){
-
+    public void update() {
         Direction newDirection = null;
-        //calculate the thief new direction
-        //if current time - time since last direction change > interval_between_direction_change
-        if ((System.currentTimeMillis() - time_since_last_direction_change) > interval_between_direction_change){
+
+        if ((System.currentTimeMillis() - time_since_last_direction_change) > interval_between_direction_change) {
             newDirection = calculateNewDirectionTowardsPlayer();
             time_since_last_direction_change = System.currentTimeMillis();
-        }
-
-        else{
+        } else {
             newDirection = this.direction;
         }
 
-
-
-        if (newDirection!=null){
+        if (newDirection != null) {
             int originalX = this.WorldPosX;
             int originalY = this.WorldPosY;
             applyDirectionToPosition(newDirection);
-            //check that it is not colliding with any walls
+
             gp.ck.checkTile(this);
-            //if collides;
-            if(collisionOn){
-                //revertPosition
-                this.WorldPosX = originalX;
-                this.WorldPosY = originalY;
+
+            if(collisionOn) {
+                // Attempt to find an alternative direction that does not result in collision
+                Direction alternativeDirection = findAlternativeDirection();
+                if (alternativeDirection != null) {
+                    // Apply the alternative direction if found
+                    applyDirectionToPosition(alternativeDirection);
+                    gp.ck.checkTile(this);
+                    if(collisionOn) {
+                        // Revert to original position if still colliding
+                        this.WorldPosX = originalX;
+                        this.WorldPosY = originalY;
+                    }
+                } else {
+                    // Revert to original position if no alternative direction found
+                    this.WorldPosX = originalX;
+                    this.WorldPosY = originalY;
+                }
                 collisionOn = false;
             }
         }
-
-        
-
     }
 
     private Direction calculateNewDirectionTowardsPlayer(){
@@ -159,4 +167,33 @@ public class Thief extends Entity{
         }
 
     }
+    private Direction findAlternativeDirection() {
+        // Convert the array of directions to a list for easy manipulation
+        List<Direction> directions = Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT);
+
+        // Shuffle the list to randomize the order of directions
+        Collections.shuffle(directions);
+
+        for (Direction possibleDirection : directions) {
+            // Check if this direction is different from the current one
+            if (possibleDirection != this.direction) {
+                int tempX = this.WorldPosX;
+                int tempY = this.WorldPosY;
+                // Temporarily apply this direction
+                applyDirectionToPosition(possibleDirection);
+                gp.ck.checkTile(this);
+                // Revert position after check
+                this.WorldPosX = tempX;
+                this.WorldPosY = tempY;
+                // If no collision, this direction is a viable alternative
+                if (!collisionOn) {
+                    return possibleDirection;
+                }
+            }
+        }
+        // Return null if no alternative direction is found
+        return null;
+    }
+
+
 }
