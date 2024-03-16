@@ -42,7 +42,7 @@ public class GamePanel extends JPanel implements Runnable{
     public Player  player = new Player(this,keyH);
 
     Thief thief1 = new Thief(this,player,300,300,1 );
-    Thief thief2 = new Thief(this,player, 650, 80, 1);
+    Thief thief2 = new Thief(this,player, 700, 200, 1);
 
     public ArrayList<Punishment> punishments = new ArrayList<>();
 
