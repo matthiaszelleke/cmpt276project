@@ -131,6 +131,17 @@ public class Thief extends Entity{
             int originalY = this.WorldPosY;
             applyDirectionToPosition(newDirection);
 
+            spriteCount++;
+            if(spriteCount > 12){
+                if(spriteNum == 1){
+                    spriteNum = 2;
+                }
+                else if(spriteNum == 2){
+                    spriteNum = 1;
+                }
+                spriteCount = 0;
+            }
+
             gp.ck.checkTile(this);
             //if collides;
             if(collisionOn){
