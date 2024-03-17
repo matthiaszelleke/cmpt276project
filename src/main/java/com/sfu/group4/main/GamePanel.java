@@ -61,7 +61,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     public Sound sound = new Sound();
 
-    int maxNumOfStatistics = 9;
+    int maxNumOfStatistics = 8;
 
     public ArrayList<Statistic> mostRecentStatistics = new ArrayList<>(maxNumOfStatistics);
 

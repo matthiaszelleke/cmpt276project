@@ -154,7 +154,8 @@ public class Screens {
         int bestScoreMessageY = (int) (0.4 * gp.screenHeight);
         g2.drawString(bestScoreMessage, bestScoreMessageX, bestScoreMessageY);
 
-        String bestTimeMessage = "Best Time: " + String.valueOf(bestTime);
+        String bestTimeFormatted = gp.timer.dFormat.format(bestTime);
+        String bestTimeMessage = "Best Time: " + String.valueOf(bestTimeFormatted);
         int bestTimeMessageX = gp.screen.getXforCentre(bestTimeMessage);
         int bestTimeMessageY = (int) (0.44 * gp.screenHeight);
         g2.drawString(bestTimeMessage, bestTimeMessageX, bestTimeMessageY);
@@ -166,7 +167,9 @@ public class Screens {
         games */
         for (int i = 0; i < numOfStatistics; i++) {
             Statistic thisStatistic = gp.mostRecentStatistics.get(i);
-            String statisticMessage = "Score: " + thisStatistic.getScore() + ", Time: " + thisStatistic.getTime();
+            String thisTimeFormatted = gp.timer.dFormat.format(thisStatistic.getTime());
+
+            String statisticMessage = "Score: " + thisStatistic.getScore() + ", Time: " + thisTimeFormatted;
             int statisticMessageX = gp.screen.getXforCentre(statisticMessage);
             int statisticMessageY = (int) ((0.48 + 0.04*i) * gp.screenHeight);
             g2.drawString(statisticMessage, statisticMessageX, statisticMessageY);
