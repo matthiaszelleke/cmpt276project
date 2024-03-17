@@ -15,7 +15,7 @@ public class ScoreboardManager {
 
     private static final String scoresFile = "src/main/java/res/scores/scores.csv";
 
-    public static void saveScores(int scores) {
+    public static void saveScores(ArrayList<Statistic> statistics) {
         BufferedWriter bufferedWriter = null;
 
         try {
@@ -23,12 +23,10 @@ public class ScoreboardManager {
 
             if (times < 1) {
                 //save score in this format in csv, dont overwrite the file
-                bufferedWriter.write(scores + "\n");
+                Statistic mostRecentStatistic = statistics.get(statistics.size()-1);
+                bufferedWriter.write(mostRecentStatistic.getScore() + "," + mostRecentStatistic.getTime() + "\n");
                 times++;
             }
-            
-            
-
         } catch (IOException e) { //if there's an issue writing to the file
             e.printStackTrace();
         } finally {
@@ -44,18 +42,31 @@ public class ScoreboardManager {
     }
 
 
-    public static ArrayList<String> loadScores() {
-        ArrayList<String> scores = new ArrayList<>(0);
+    public static ArrayList<Statistic> loadScores() {
         BufferedReader bufferedReader = null;
+        ArrayList<Statistic> statistics = new ArrayList<>();
 
         try {
             File scoresFileObject = new File(scoresFile);
             if (scoresFileObject.length() > 0) { 
                 //the file of scores is non-empty
                 bufferedReader = new BufferedReader(new FileReader(scoresFile));
-            }
 
+                String line;
+                while ((line = bufferedReader.readLine()) != null) {
+                    String[] statisticData = line.split(",");
+
+                    int newScore = Integer.parseInt(statisticData[0]);
+                    double newTime = Double.parseDouble(statisticData[1]);
+
+                    statistics.add(new Statistic(newScore, newTime));
+                }
+            } else {
+                throw new EmptyFileException("Unable to read from an empty file");
+            }
         } catch (IOException e) {
+            e.printStackTrace();
+        } catch (EmptyFileException e) {
             e.printStackTrace();
         } finally {
             if (bufferedReader != null) {
@@ -67,6 +78,6 @@ public class ScoreboardManager {
             }
         }
 
-        return scores;
+        return statistics;
     }
 }

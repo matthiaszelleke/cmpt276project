@@ -3,8 +3,6 @@ package com.sfu.group4.main;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
-import java.util.ArrayList;
-import java.util.Comparator;
 
 
 
@@ -120,41 +118,60 @@ public class Screens {
         g2.setFont(Arial_20);
         g2.setColor(Color.BLACK);
 
-        ScoreboardManager.saveScores(gp.player.score);
+        gp.mostRecentStatistics.add(new Statistic(gp.player.score, gp.timer.playTime));
+        ScoreboardManager.saveScores(gp.mostRecentStatistics);
 
-        //gp.mostRecentScores = ScoreboardManager.loadScores();
-        /* 
-        if (gp.mostRecentScores.isEmpty()) {
-            gp.mostRecentScores.add(gp.player.score);
-        } else {
-            gp.mostRecentScores.set(0, gp.player.score);
-        }
-
-        //Checking whether to display all the scores or not
-        int numOfScores;
-        if (gp.mostRecentScores.size() <= gp.maxNumOfScores) {
-            numOfScores = gp.mostRecentScores.size();
-        } else {
-            numOfScores = gp.maxNumOfScores;
-        }
-
-        ArrayList<Integer> sortedScores = new ArrayList<>(gp.mostRecentScores.size());
-        for (Integer score : gp.mostRecentScores) {
-            sortedScores.add(score);
-        }
-        sortedScores.sort(Comparator.reverseOrder());
+        gp.mostRecentStatistics = ScoreboardManager.loadScores();
         
 
-
-        /* Displaying scores from highest to lowest, up to  
-        a maximum number of maxNumOfScores scores 
-        for (int i = 0; i < numOfScores; i++) {
-            String scoreMessage = "Score: " + String.valueOf(sortedScores.get(i));
-            int scoreMessageX = gp.screen.getXforCentre(scoreMessage);
-            int scoreMessageY = (int) ((0.4 + 0.44*i) * gp.screenHeight);
-            g2.drawString(scoreMessage, scoreMessageX, scoreMessageY);
+        //Checking whether to display all the scores or not
+        int numOfStatistics;
+        if (gp.mostRecentStatistics.size() <= gp.maxNumOfStatistics) {
+            numOfStatistics = gp.mostRecentStatistics.size();
+        } else {
+            numOfStatistics = gp.maxNumOfStatistics;
         }
-        */
+
+        int bestScore = -1000000;
+        int bestScoreIndex = -1;
+        double bestTime = 1000000;
+        int bestTimeIndex = -1;
+        for (int i = 0; i < gp.mostRecentStatistics.size(); i++) {
+            Statistic thisStatistic = gp.mostRecentStatistics.get(i);
+
+            if (thisStatistic.getScore() > bestScore) {
+                bestScore = thisStatistic.getScore();
+                bestScoreIndex = i;
+            }
+            if (thisStatistic.getTime() < bestTime) {
+                bestTime = thisStatistic.getTime();
+                bestTimeIndex = i;
+            }
+        }
+        
+        String bestScoreMessage = "Best Score: " + String.valueOf(bestScore);
+        int bestScoreMessageX = gp.screen.getXforCentre(bestScoreMessage);
+        int bestScoreMessageY = (int) (0.4 * gp.screenHeight);
+        g2.drawString(bestScoreMessage, bestScoreMessageX, bestScoreMessageY);
+
+        String bestTimeMessage = "Best Time: " + String.valueOf(bestTime);
+        int bestTimeMessageX = gp.screen.getXforCentre(bestTimeMessage);
+        int bestTimeMessageY = (int) (0.44 * gp.screenHeight);
+        g2.drawString(bestTimeMessage, bestTimeMessageX, bestTimeMessageY);
+
+
+
+
+        /*Displaying statistics from the numOfStatistics most recent 
+        games */
+        for (int i = 0; i < numOfStatistics; i++) {
+            Statistic thisStatistic = gp.mostRecentStatistics.get(i);
+            String statisticMessage = "Score: " + thisStatistic.getScore() + ", Time: " + thisStatistic.getTime();
+            int statisticMessageX = gp.screen.getXforCentre(statisticMessage);
+            int statisticMessageY = (int) ((0.48 + 0.04*i) * gp.screenHeight);
+            g2.drawString(statisticMessage, statisticMessageX, statisticMessageY);
+        }
+        
         
     }
 }

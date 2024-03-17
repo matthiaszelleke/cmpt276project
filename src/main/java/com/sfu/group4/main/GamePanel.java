@@ -55,9 +55,9 @@ public class GamePanel extends JPanel implements Runnable{
 
     public Timer timer = new Timer(this);
 
-    int maxNumOfScores = 10;
+    int maxNumOfStatistics = 9;
 
-    public ArrayList<String> mostRecentScores = new ArrayList<>(maxNumOfScores);
+    public ArrayList<Statistic> mostRecentStatistics = new ArrayList<>(maxNumOfStatistics);
 
     
     /// Tile screen = gamestate = 1, Playstate = gamestate = 2, Endstate = gamestate = 3, Pausestate = gamestate = 4
