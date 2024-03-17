@@ -11,16 +11,21 @@ import java.util.ArrayList;
 
 public class ScoreboardManager {
 
+    private static int times = 0;
+
     private static final String scoresFile = "src/main/java/res/scores/scores.csv";
 
     public static void saveScores(int scores) {
         BufferedWriter bufferedWriter = null;
 
         try {
-            bufferedWriter = new BufferedWriter(new FileWriter(scoresFile));
+            bufferedWriter = new BufferedWriter(new FileWriter(scoresFile, true));
 
-            //save score in this format in csv, dont overwrite the file
-            bufferedWriter.write(scores + "\n");
+            if (times < 1) {
+                //save score in this format in csv, dont overwrite the file
+                bufferedWriter.write(scores + "\n");
+                times++;
+            }
             
             
 

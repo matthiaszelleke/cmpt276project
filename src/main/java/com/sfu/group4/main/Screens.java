@@ -120,7 +120,6 @@ public class Screens {
         g2.setFont(Arial_20);
         g2.setColor(Color.BLACK);
 
-        System.out.println("Score saving.....");
         ScoreboardManager.saveScores(gp.player.score);
 
         //gp.mostRecentScores = ScoreboardManager.loadScores();
