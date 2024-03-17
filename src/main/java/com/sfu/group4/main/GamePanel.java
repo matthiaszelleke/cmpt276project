@@ -58,6 +58,8 @@ public class GamePanel extends JPanel implements Runnable{
 
     public Timer timer = new Timer(this);
 
+    public Sound sound = new Sound();
+
     
     /// Tile screen = gamestate = 1, Playstate = gamestate = 2, Endstate = gamestate = 3, Pausestate = gamestate = 4
     public int gameState = 2;
@@ -85,6 +87,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     public void setupGame(){
         gameState = 1;
+        playMusic(0);
     }
 
     @Override
@@ -224,5 +227,15 @@ public class GamePanel extends JPanel implements Runnable{
             g2.dispose();
         }
 
+    }
+
+    public void playMusic(int i){
+        sound.setFile(i);
+        sound.play();
+        sound.loop();
+    }
+
+    public void stopMusic(){
+        sound.stop();
     }
 }
