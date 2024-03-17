@@ -2,6 +2,7 @@ package com.sfu.group4.main;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
@@ -59,6 +60,10 @@ public class GamePanel extends JPanel implements Runnable{
     public Timer timer = new Timer(this);
 
     public Sound sound = new Sound();
+
+    int maxNumOfStatistics = 9;
+
+    public ArrayList<Statistic> mostRecentStatistics = new ArrayList<>(maxNumOfStatistics);
 
     
     /// Tile screen = gamestate = 1, Playstate = gamestate = 2, Endstate = gamestate = 3, Pausestate = gamestate = 4
@@ -172,6 +177,10 @@ public class GamePanel extends JPanel implements Runnable{
             screen.draw(g2);
         }
         else if(gameState == 3){
+            //set the background to be white
+            g2.setColor(Color.WHITE);
+            g2.fillRect(0, 0, getWidth(), getHeight());
+
             screen.draw(g2);
         }
 
@@ -224,18 +233,8 @@ public class GamePanel extends JPanel implements Runnable{
 
             thief2.draw(g2);
 
-            g2.dispose();
-        }
-
+        g2.dispose();
     }
 
-    public void playMusic(int i){
-        sound.setFile(i);
-        sound.play();
-        sound.loop();
-    }
-
-    public void stopMusic(){
-        sound.stop();
-    }
+}
 }

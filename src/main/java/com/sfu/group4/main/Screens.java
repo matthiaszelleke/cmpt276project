@@ -87,11 +87,91 @@ public class Screens {
     public void drawEndScreen(){
         // Set the font and color for the end screen text
         g2.setFont(Arial_64);
-        g2.setColor(Color.white);
+        g2.setColor(Color.BLACK);
         // Display "Game Over" message
         String gameOverText = "Game Over";
         int x = getXforCentre(gameOverText);
-        int y = gp.screenHeight / 4; // Position the text a quarter down the screen
+        int y = gp.screenHeight / 5; // Position the text a quarter down the screen
         g2.drawString(gameOverText, x, y);
+
+        Font Arial_48 = new Font("Arial", Font.PLAIN, 48);
+        g2.setFont(Arial_48);
+
+        //Display title for the Scoreboard
+        String scoreboardTitle = "Scoreboard";
+        int scoreboardTitleX = gp.screen.getXforCentre(scoreboardTitle);
+        int scoreboardTitleY = gp.screenHeight / 3;
+        g2.drawString(scoreboardTitle, scoreboardTitleX, scoreboardTitleY);
+
+        //Values to use when drawing Scoreboard background
+        Color brown = new Color(153, 102, 0);
+        g2.setColor(brown);
+
+        //Drawing Scoreboard background
+        int scoreboardX = (int) (0.2 * gp.screenWidth);
+        int scoreboardY = (int) (0.35 * gp.screenHeight);
+        int scoreboardWidth = (int) (0.6 * gp.screenWidth);
+        int scoreboardHeight = (int) (0.5 * gp.screenHeight);
+        g2.fillRect(scoreboardX, scoreboardY, scoreboardWidth, scoreboardHeight);
+
+
+        g2.setFont(Arial_20);
+        g2.setColor(Color.BLACK);
+
+        gp.mostRecentStatistics.add(new Statistic(gp.player.score, gp.timer.playTime));
+        ScoreboardManager.saveScores(gp.mostRecentStatistics);
+
+        gp.mostRecentStatistics = ScoreboardManager.loadScores();
+        
+
+        //Checking whether to display all the scores or not
+        int numOfStatistics;
+        if (gp.mostRecentStatistics.size() <= gp.maxNumOfStatistics) {
+            numOfStatistics = gp.mostRecentStatistics.size();
+        } else {
+            numOfStatistics = gp.maxNumOfStatistics;
+        }
+
+        int bestScore = -1000000;
+        int bestScoreIndex = -1;
+        double bestTime = 1000000;
+        int bestTimeIndex = -1;
+        for (int i = 0; i < gp.mostRecentStatistics.size(); i++) {
+            Statistic thisStatistic = gp.mostRecentStatistics.get(i);
+
+            if (thisStatistic.getScore() > bestScore) {
+                bestScore = thisStatistic.getScore();
+                bestScoreIndex = i;
+            }
+            if (thisStatistic.getTime() < bestTime) {
+                bestTime = thisStatistic.getTime();
+                bestTimeIndex = i;
+            }
+        }
+        
+        String bestScoreMessage = "Best Score: " + String.valueOf(bestScore);
+        int bestScoreMessageX = gp.screen.getXforCentre(bestScoreMessage);
+        int bestScoreMessageY = (int) (0.4 * gp.screenHeight);
+        g2.drawString(bestScoreMessage, bestScoreMessageX, bestScoreMessageY);
+
+        String bestTimeMessage = "Best Time: " + String.valueOf(bestTime);
+        int bestTimeMessageX = gp.screen.getXforCentre(bestTimeMessage);
+        int bestTimeMessageY = (int) (0.44 * gp.screenHeight);
+        g2.drawString(bestTimeMessage, bestTimeMessageX, bestTimeMessageY);
+
+
+
+
+        /*Displaying statistics from the numOfStatistics most recent 
+        games */
+        for (int i = 0; i < numOfStatistics; i++) {
+            Statistic thisStatistic = gp.mostRecentStatistics.get(i);
+            String statisticMessage = "Score: " + thisStatistic.getScore() + ", Time: " + thisStatistic.getTime();
+            int statisticMessageX = gp.screen.getXforCentre(statisticMessage);
+            int statisticMessageY = (int) ((0.48 + 0.04*i) * gp.screenHeight);
+            g2.drawString(statisticMessage, statisticMessageX, statisticMessageY);
+        }
+        
+        
     }
 }
