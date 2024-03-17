@@ -11,15 +11,19 @@ import java.util.ArrayList;
 
 public class ScoreboardManager {
 
-    private static final String scoresFile = "src/main/java/res/scores/scores.txt";
+    private static final String scoresFile = "src/main/java/res/scores/scores.csv";
 
-    public static void saveScores(ArrayList<String> scores) {
+    public static void saveScores(int scores) {
         BufferedWriter bufferedWriter = null;
 
         try {
             bufferedWriter = new BufferedWriter(new FileWriter(scoresFile));
 
-            bufferedWriter.write("hello world\n");
+            //save score in this format in csv, dont overwrite the file
+            bufferedWriter.write(scores + "\n");
+            
+            
+
         } catch (IOException e) { //if there's an issue writing to the file
             e.printStackTrace();
         } finally {
@@ -44,19 +48,8 @@ public class ScoreboardManager {
             if (scoresFileObject.length() > 0) { 
                 //the file of scores is non-empty
                 bufferedReader = new BufferedReader(new FileReader(scoresFile));
-
-                String line;
-                while (bufferedReader.readLine() != null) {
-                    String score = bufferedReader.readLine();
-                    if (scores.size() > 0) {
-                        scores.set(0, score);
-                    } else {
-                        scores.add(score);
-                    }
-                }
-            } else {
-                System.out.println("No scores in the scores file");
             }
+
         } catch (IOException e) {
             e.printStackTrace();
         } finally {

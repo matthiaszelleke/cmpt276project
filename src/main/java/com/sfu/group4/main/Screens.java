@@ -120,8 +120,11 @@ public class Screens {
         g2.setFont(Arial_20);
         g2.setColor(Color.BLACK);
 
-        gp.mostRecentScores = ScoreboardManager.loadScores();
+        System.out.println("Score saving.....");
+        ScoreboardManager.saveScores(gp.player.score);
 
+        //gp.mostRecentScores = ScoreboardManager.loadScores();
+        /* 
         if (gp.mostRecentScores.isEmpty()) {
             gp.mostRecentScores.add(gp.player.score);
         } else {
@@ -141,16 +144,18 @@ public class Screens {
             sortedScores.add(score);
         }
         sortedScores.sort(Comparator.reverseOrder());
+        
+
 
         /* Displaying scores from highest to lowest, up to  
-        a maximum number of maxNumOfScores scores */
+        a maximum number of maxNumOfScores scores 
         for (int i = 0; i < numOfScores; i++) {
             String scoreMessage = "Score: " + String.valueOf(sortedScores.get(i));
             int scoreMessageX = gp.screen.getXforCentre(scoreMessage);
             int scoreMessageY = (int) ((0.4 + 0.44*i) * gp.screenHeight);
             g2.drawString(scoreMessage, scoreMessageX, scoreMessageY);
         }
-
-        ScoreboardManager.saveScores(gp.mostRecentScores);
+        */
+        
     }
 }
