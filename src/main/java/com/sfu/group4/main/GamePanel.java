@@ -57,7 +57,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     int maxNumOfScores = 10;
 
-    public ArrayList<Integer> mostRecentScores = new ArrayList<>(maxNumOfScores);
+    public ArrayList<String> mostRecentScores = new ArrayList<>(maxNumOfScores);
 
     
     /// Tile screen = gamestate = 1, Playstate = gamestate = 2, Endstate = gamestate = 3, Pausestate = gamestate = 4

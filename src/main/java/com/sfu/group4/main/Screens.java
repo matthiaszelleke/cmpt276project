@@ -120,6 +120,8 @@ public class Screens {
         g2.setFont(Arial_20);
         g2.setColor(Color.BLACK);
 
+        gp.mostRecentScores = ScoreboardManager.loadScores();
+
         if (gp.mostRecentScores.isEmpty()) {
             gp.mostRecentScores.add(gp.player.score);
         } else {
@@ -134,7 +136,10 @@ public class Screens {
             numOfScores = gp.maxNumOfScores;
         }
 
-        ArrayList<Integer> sortedScores = gp.mostRecentScores;
+        ArrayList<Integer> sortedScores = new ArrayList<>(gp.mostRecentScores.size());
+        for (Integer score : gp.mostRecentScores) {
+            sortedScores.add(score);
+        }
         sortedScores.sort(Comparator.reverseOrder());
 
         /* Displaying scores from highest to lowest, up to  
@@ -145,5 +150,7 @@ public class Screens {
             int scoreMessageY = (int) ((0.4 + 0.44*i) * gp.screenHeight);
             g2.drawString(scoreMessage, scoreMessageX, scoreMessageY);
         }
+
+        ScoreboardManager.saveScores(gp.mostRecentScores);
     }
 }
