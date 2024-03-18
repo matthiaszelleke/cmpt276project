@@ -2,7 +2,6 @@ package com.sfu.group4.main;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
@@ -13,7 +12,7 @@ import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.tile.tilemanager;
 
-import java.awt.GraphicsDevice;
+
 
 
 
@@ -51,6 +50,9 @@ public class GamePanel extends JPanel implements Runnable{
 
     public ArrayList<Diamond> diamonds = new ArrayList<>();
 
+    public ArrayList<endObj> endObjs = new ArrayList<>();
+
+
     tilemanager tileM = new tilemanager(this);
 
     public CollisionChecker ck = new CollisionChecker(this);
@@ -64,6 +66,9 @@ public class GamePanel extends JPanel implements Runnable{
     int maxNumOfStatistics = 8;
 
     public ArrayList<Statistic> mostRecentStatistics = new ArrayList<>(maxNumOfStatistics);
+
+   
+
 
     
     /// Tile screen = gamestate = 1, Playstate = gamestate = 2, Endstate = gamestate = 3, Pausestate = gamestate = 4
@@ -164,6 +169,18 @@ public class GamePanel extends JPanel implements Runnable{
                 }
 
 
+            }
+            for (endObj e: endObjs){
+
+
+                if(player.checkCollisionWith(e) && Screens.rewardsLeft == 0){
+                    gameState = 3;
+                }
+                else if(player.checkCollisionWith(e) && Screens.rewardsLeft != 0){
+                    
+                }
+
+            
             }
         }
     }
