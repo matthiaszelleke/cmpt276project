@@ -27,7 +27,8 @@ public class BonusReward extends Reward{
         return this.despawnTime;
     } 
 
-    public boolean isDespawned(double currentTime){
-        return spawnTime <= currentTime && currentTime <= despawnTime;
+    public boolean isSpawned(double currentTime){
+        //returns true if the reward is with the rangw of despawn time
+        return currentTime > this.spawnTime && currentTime < this.despawnTime;
     }
 }

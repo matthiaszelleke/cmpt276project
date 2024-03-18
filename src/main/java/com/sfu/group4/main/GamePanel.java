@@ -158,7 +158,7 @@ public class GamePanel extends JPanel implements Runnable{
             for (Diamond diamond: diamonds){
 
 
-                if(player.checkCollisionWith(diamond) && !diamond.isCollected() && !diamond.isDespawned(timer.getPlayTime())){
+                if(player.checkCollisionWith(diamond) && !diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
                     player.score += 500;
                     diamond.setCollected(true);
                 }
@@ -206,7 +206,7 @@ public class GamePanel extends JPanel implements Runnable{
             for(Diamond diamond: diamonds){
                 
 
-                if (!diamond.isCollected() && !diamond.isDespawned(timer.getPlayTime())){
+                if (!diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
                 diamond.draw(g2);
                 }
 
