@@ -185,6 +185,10 @@ public class GamePanel extends JPanel implements Runnable{
                 gameState = 3;
             }
 
+            if(player.score < 0){
+                gameState = 3;
+            }
+
         }
     }
     public void paintComponent(Graphics g){
@@ -198,6 +202,8 @@ public class GamePanel extends JPanel implements Runnable{
         }
         else if(gameState == 3){
             //set the background to be white
+            thief1 = null;
+            thief2 = null;
             g2.setColor(Color.WHITE);
             g2.fillRect(0, 0, getWidth(), getHeight());
 
