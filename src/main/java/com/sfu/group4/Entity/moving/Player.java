@@ -54,6 +54,7 @@ public class Player extends Entity {
 
         speed = 4; // set player moving speed
         this.direction = Direction.DOWN; // set player default direction
+        this.score = 0;
 
     }
 
