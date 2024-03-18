@@ -50,8 +50,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     public ArrayList<Diamond> diamonds = new ArrayList<>();
 
-    public ArrayList<endObj> endObjs = new ArrayList<>();
-
+    public endObj endPoint;
 
     tilemanager tileM = new tilemanager(this);
 
@@ -170,18 +169,12 @@ public class GamePanel extends JPanel implements Runnable{
 
 
             }
-            for (endObj e: endObjs){
 
 
-                if(player.checkCollisionWith(e) && Screens.rewardsLeft == 0){
-                    gameState = 3;
-                }
-                else if(player.checkCollisionWith(e) && Screens.rewardsLeft != 0){
-                    
-                }
-
-            
+            if(player.checkCollisionWith(endPoint) && Screens.rewardsLeft == 0){
+                gameState = 3;
             }
+
         }
     }
     public void paintComponent(Graphics g){
@@ -238,6 +231,8 @@ public class GamePanel extends JPanel implements Runnable{
                 diamond.draw(g2);
                 }
             }
+
+            endPoint.draw(g2);
 
             player.draw(g2);
         

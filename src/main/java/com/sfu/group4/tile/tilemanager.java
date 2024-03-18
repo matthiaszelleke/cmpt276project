@@ -92,7 +92,7 @@ public class tilemanager {
                             gp.diamonds.add(new Diamond(gp, col * gp.tileSize, row * gp.tileSize));
                             break;
                         case 'E':
-                            gp.endObjs.add(new endObj(gp, col * gp.tileSize, row * gp.tileSize));
+                            gp.endPoint = new endObj(gp, col * gp.tileSize, row * gp.tileSize);
                             break;
                         default:
                             int tileNum = Integer.parseInt(cells[col]);
