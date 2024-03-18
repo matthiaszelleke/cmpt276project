@@ -207,8 +207,9 @@ public class GamePanel extends JPanel implements Runnable{
 
                 //for the first iteration, we have to setup timestamp for the diamond
                 if(!diamond.isTimeStampSet){
-                    diamond.setSpawntime(System.currentTimeMillis()+ (diamond.getSpawntime()*1000));
-                    diamond.setDespawntime(diamond.getSpawntime() + (diamond.getDespawntime()*1000));
+                    long currentTime = System.currentTimeMillis();
+                    diamond.setSpawntime(currentTime+ (diamond.getSpawntime()*1000));
+                    diamond.setDespawntime(currentTime + (diamond.getDespawntime()*1000));
                     diamond.isTimeStampSet = true;
                 }
                 
