@@ -156,9 +156,9 @@ public class GamePanel extends JPanel implements Runnable{
             for(Punishment punishment: punishments) {
                 if (player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()) {
                     if (punishment instanceof Puddle) {
-                        player.score -= 10;
-                    } else if (punishment instanceof Pithole) {
                         player.score -= 50;
+                    } else if (punishment instanceof Pithole) {
+                        player.score -= 100;
                     }
                     //add a condition to check if score is negative and then end the game
                     sound.setFile(3); // For passing through punishment
