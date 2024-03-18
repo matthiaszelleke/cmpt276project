@@ -205,19 +205,15 @@ public class GamePanel extends JPanel implements Runnable{
 
             for(Diamond diamond: diamonds){
 
-                //if the diamond is first spawned, set the spawntime to the current time
-                if (diamond.getSpawntime() == 0){
-                    diamond.setSpawntime(System.currentTimeMillis());
-                    continue;
+                //for the first iteration, we have to setup timestamp for the diamond
+                if(!diamond.isTimeStampSet){
+                    diamond.setSpawntime(System.currentTimeMillis()+ (diamond.getSpawntime()*1000));
+                    diamond.setDespawntime(diamond.getSpawntime() + (diamond.getDespawntime()*1000));
+                    diamond.isTimeStampSet = true;
                 }
+                
 
-                //if the diamond has been spawned for more than 10 seconds, set it to collected (which mean despawn it)
-                if (System.currentTimeMillis() - diamond.getSpawntime() > diamond.countdown){
-                    diamond.setCollected(true);
-                    continue;
-                }
-
-                if (!diamond.isCollected()){
+                if (!diamond.isCollected() && diamond.getSpawntime() < System.currentTimeMillis() && diamond.getDespawntime() > System.currentTimeMillis()){
                 diamond.draw(g2);
                 }
             }

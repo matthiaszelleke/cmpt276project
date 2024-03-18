@@ -72,8 +72,10 @@ public class tilemanager {
     public void loadMap() {
         try {
             BufferedReader br = new BufferedReader(new FileReader("src/main/java/res/maps/world01.txt"));
+            BufferedReader br2 = new BufferedReader(new FileReader("src/main/java/res/maps/BonusRewardSpawnDespawnTime.csv"));
             int row = 0;
             String line;
+            String spawnAndDespawnTime;
             while ((line = br.readLine()) != null) {
                 String[] cells = line.split(" ");
                 for (int col = 0; col < cells.length; col++) {
@@ -89,7 +91,13 @@ public class tilemanager {
                             gp.goldCoins.add(new GoldCoin(gp, col * gp.tileSize, row * gp.tileSize));
                             break;
                         case 'D':
-                            gp.diamonds.add(new Diamond(gp, col * gp.tileSize, row * gp.tileSize));
+                            spawnAndDespawnTime = br2.readLine();
+                            if(spawnAndDespawnTime == null) {
+                                System.out.println("Error: Not enough spawn and despawn time for Diamond");
+                                break;
+                            }
+                            String[] spawnAndDespawnTimeArray = spawnAndDespawnTime.split(",");
+                            gp.diamonds.add(new Diamond(gp, col * gp.tileSize, row * gp.tileSize, Long.parseLong(spawnAndDespawnTimeArray[0]), Long.parseLong(spawnAndDespawnTimeArray[1])));
                             break;
                         default:
                             int tileNum = Integer.parseInt(cells[col]);
