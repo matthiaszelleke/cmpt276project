@@ -99,6 +99,18 @@ public class GamePanel extends JPanel implements Runnable{
         playMusic(0);
     }
 
+    public void resetGame(){
+        player.setDefaultValues();
+        goldCoins.clear();
+        punishments.clear();
+        diamonds.clear();
+        tileM.loadMap();
+        Screens.rewardsLeft = goldCoins.size();
+        thief1.setPosition(300, 300);
+        thief2.setPosition(700, 200); 
+        gameState = 1;
+    }
+
     @Override
     public void run(){
         long currentTime;
@@ -202,8 +214,6 @@ public class GamePanel extends JPanel implements Runnable{
         }
         else if(gameState == 3){
             //set the background to be white
-            thief1 = null;
-            thief2 = null;
             g2.setColor(Color.WHITE);
             g2.fillRect(0, 0, getWidth(), getHeight());
 

@@ -229,5 +229,10 @@ public class Thief extends Entity{
         return null;
     }
 
+    public void setPosition(int startX, int startY){
+        this.WorldPosX = startX;
+        this.WorldPosY = startY;
+    }
+
 
 }

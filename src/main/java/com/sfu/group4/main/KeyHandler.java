@@ -49,13 +49,7 @@ public class KeyHandler implements KeyListener {
         }
         if(gp.gameState == 3){
             if(code == KeyEvent.VK_ENTER){
-                gp.player.setDefaultValues();
-                gp.goldCoins.clear();
-                gp.punishments.clear();
-                gp.diamonds.clear();
-                gp.tileM.loadMap();
-                Screens.rewardsLeft = gp.goldCoins.size();
-                gp.gameState = 1;
+               gp.resetGame();
             }
         }
 
