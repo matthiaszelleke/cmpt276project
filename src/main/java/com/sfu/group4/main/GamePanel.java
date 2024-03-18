@@ -182,7 +182,7 @@ public class GamePanel extends JPanel implements Runnable{
 
                 if(player.checkCollisionWith(diamond) && !diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
                     player.score += 500;
-                    sound.setFile(3); // For collecting diamonds as bonus reward
+                    sound.setFile(4); // For collecting diamonds as bonus reward
                     sound.play();
                     diamond.setCollected(true);
                 }
