@@ -54,7 +54,7 @@ public class KeyHandler implements KeyListener {
                 gp.punishments.clear();
                 gp.diamonds.clear();
                 gp.tileM.loadMap();
-                Screens.rewardsLeft = 20;
+                Screens.rewardsLeft = gp.goldCoins.size();
                 gp.gameState = 1;
             }
         }
