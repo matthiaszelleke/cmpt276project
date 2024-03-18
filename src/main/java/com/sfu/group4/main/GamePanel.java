@@ -158,7 +158,7 @@ public class GamePanel extends JPanel implements Runnable{
             for (Diamond diamond: diamonds){
 
 
-                if(player.checkCollisionWith(diamond) && !diamond.isCollected()){
+                if(player.checkCollisionWith(diamond) && !diamond.isCollected() && !diamond.isDespawned(timer.getPlayTime())){
                     player.score += 500;
                     diamond.setCollected(true);
                 }
@@ -204,19 +204,13 @@ public class GamePanel extends JPanel implements Runnable{
             }
 
             for(Diamond diamond: diamonds){
-
-                //for the first iteration, we have to setup timestamp for the diamond
-                if(!diamond.isTimeStampSet){
-                    long currentTime = System.currentTimeMillis();
-                    diamond.setSpawntime(currentTime+ (diamond.getSpawntime()*1000));
-                    diamond.setDespawntime(currentTime + (diamond.getDespawntime()*1000));
-                    diamond.isTimeStampSet = true;
-                }
                 
 
-                if (!diamond.isCollected() && diamond.getSpawntime() < System.currentTimeMillis() && diamond.getDespawntime() > System.currentTimeMillis()){
+                if (!diamond.isCollected() && !diamond.isDespawned(timer.getPlayTime())){
                 diamond.draw(g2);
                 }
+
+                
             }
 
             player.draw(g2);

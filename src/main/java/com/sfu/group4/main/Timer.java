@@ -28,6 +28,13 @@ public class Timer{
         if(gp.gameState == 4){
 
         }
-}
+
+    
+    }
+
+    public double getPlayTime() {
+        return playTime;
+    }
+
 
 }

@@ -3,7 +3,7 @@ import com.sfu.group4.main.GamePanel;
 
 
 public class Diamond extends BonusReward{
-    public Diamond(GamePanel gp, int worldX, int worldY, long spawnTime, long despawnTime){
+    public Diamond(GamePanel gp, int worldX, int worldY, double spawnTime, double despawnTime){
         super(gp, worldX, worldY, "src/main/java/res/rewards/diamond.png", spawnTime, despawnTime);
     } 
 }

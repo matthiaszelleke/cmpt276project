@@ -92,12 +92,14 @@ public class tilemanager {
                             break;
                         case 'D':
                             spawnAndDespawnTime = br2.readLine();
+
                             if(spawnAndDespawnTime == null) {
                                 System.out.println("Error: Not enough spawn and despawn time for Diamond");
                                 break;
                             }
+
                             String[] spawnAndDespawnTimeArray = spawnAndDespawnTime.split(",");
-                            gp.diamonds.add(new Diamond(gp, col * gp.tileSize, row * gp.tileSize, Long.parseLong(spawnAndDespawnTimeArray[0]), Long.parseLong(spawnAndDespawnTimeArray[1])));
+                            gp.diamonds.add(new Diamond(gp, col * gp.tileSize, row * gp.tileSize, Double.parseDouble(spawnAndDespawnTimeArray[0]), Double.parseDouble(spawnAndDespawnTimeArray[1])));
                             break;
                         default:
                             int tileNum = Integer.parseInt(cells[col]);
@@ -108,6 +110,7 @@ public class tilemanager {
                 row++;
             }
             br.close();
+            br2.close();
         } catch (Exception e) {
             e.printStackTrace();
         }
