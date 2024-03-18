@@ -137,7 +137,7 @@ public class GamePanel extends JPanel implements Runnable{
             player.update();
             thief1.update();
             if (player.checkCollisionWith(thief1) || player.checkCollisionWith(thief2)){
-                sound.setFile(2); // For collecting coins
+                sound.setFile(2); // For game over
                 sound.play();
                 gameState = 3;
             }
@@ -149,7 +149,7 @@ public class GamePanel extends JPanel implements Runnable{
                         player.score -= 50;
                     }
                     //add a condition to check if score is negative and then end the game
-                    sound.setFile(3); // For collecting coins
+                    sound.setFile(3); // For passing through punishment
                     sound.play();
                     punishment.setPunishmentApplied(true);
                 }
@@ -170,6 +170,8 @@ public class GamePanel extends JPanel implements Runnable{
 
                 if(player.checkCollisionWith(diamond) && !diamond.isCollected()){
                     player.score += 500;
+                    sound.setFile(3); // For collecting diamonds as bonus reward
+                    sound.play();
                     diamond.setCollected(true);
                 }
 
@@ -178,7 +180,7 @@ public class GamePanel extends JPanel implements Runnable{
 
 
             if(player.checkCollisionWith(endPoint) && Screens.rewardsLeft == 0){
-                sound.setFile(2); // For collecting coins
+                sound.setFile(2); // For game over
                 sound.play();
                 gameState = 3;
             }
