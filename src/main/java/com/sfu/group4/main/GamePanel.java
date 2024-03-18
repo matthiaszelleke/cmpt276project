@@ -30,8 +30,8 @@ public class GamePanel extends JPanel implements Runnable{
 
     // World Settings
 
-    public final int maxWorldCol = 25;
-    public final int maxWorldRow = 15;
+    public final int maxWorldCol = 27;
+    public final int maxWorldRow = 17;
     public final int WorldWidth = tileSize * maxWorldCol;
     public final int WorldHeight = tileSize * maxWorldRow; 
 
@@ -143,7 +143,7 @@ public class GamePanel extends JPanel implements Runnable{
 
         }
     }
-
+    
     public void update(){
         if(gameState == 2){
             player.update();
@@ -152,6 +152,8 @@ public class GamePanel extends JPanel implements Runnable{
                 sound.setFile(2); // For game over
                 sound.play();
                 gameState = 3;
+                sound.setFile(0);
+                sound.stop();
             }
             for(Punishment punishment: punishments) {
                 if (player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()) {
@@ -195,11 +197,18 @@ public class GamePanel extends JPanel implements Runnable{
                 sound.setFile(2); // For game over
                 sound.play();
                 gameState = 3;
+                sound.setFile(0);
+                sound.stop();
             }
 
             if(player.score < 0){
+                sound.setFile(2); // For game over
+                sound.play();
                 gameState = 3;
+                sound.setFile(0);
+                sound.stop();
             }
+
 
         }
     }
@@ -275,4 +284,5 @@ public class GamePanel extends JPanel implements Runnable{
     public void stopMusic(){
         sound.stop();
     }
+    
 }
