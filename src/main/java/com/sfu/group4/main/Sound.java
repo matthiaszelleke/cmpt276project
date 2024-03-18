@@ -14,7 +14,10 @@ public class Sound {
     public Sound(){
         try {
             soundURL[0] = new File("src/main/java/res/sound/title.wav").toURI().toURL();
-            soundURL[1] = new File("src/main/java/res/sound/game.wav").toURI().toURL();
+            soundURL[1] = new File("src/main/java/res/sound/coin.wav").toURI().toURL();
+            soundURL[2] = new File("src/main/java/res/sound/gameOver.wav").toURI().toURL();
+            soundURL[3] = new File("src/main/java/res/sound/obstacle.wav").toURI().toURL();
+            soundURL[4] = new File("src/main/java/res/sound/bonus.wav").toURI().toURL();
             
         } catch (MalformedURLException e) {
             e.printStackTrace();

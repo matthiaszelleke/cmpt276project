@@ -2,7 +2,6 @@ package com.sfu.group4.main;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
@@ -13,7 +12,7 @@ import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.tile.tilemanager;
 
-import java.awt.GraphicsDevice;
+
 
 
 
@@ -51,6 +50,8 @@ public class GamePanel extends JPanel implements Runnable{
 
     public ArrayList<Diamond> diamonds = new ArrayList<>();
 
+    public endObj endPoint;
+
     tilemanager tileM = new tilemanager(this);
 
     public CollisionChecker ck = new CollisionChecker(this);
@@ -64,6 +65,9 @@ public class GamePanel extends JPanel implements Runnable{
     int maxNumOfStatistics = 8;
 
     public ArrayList<Statistic> mostRecentStatistics = new ArrayList<>(maxNumOfStatistics);
+
+   
+
 
     
     /// Tile screen = gamestate = 1, Playstate = gamestate = 2, Endstate = gamestate = 3, Pausestate = gamestate = 4
@@ -93,6 +97,18 @@ public class GamePanel extends JPanel implements Runnable{
     public void setupGame(){
         gameState = 1;
         playMusic(0);
+    }
+
+    public void resetGame(){
+        player.setDefaultValues();
+        goldCoins.clear();
+        punishments.clear();
+        diamonds.clear();
+        tileM.loadMap();
+        Screens.rewardsLeft = goldCoins.size();
+        thief1.setPosition(300, 300);
+        thief2.setPosition(700, 200); 
+        gameState = 1;
     }
 
     @Override
@@ -133,6 +149,8 @@ public class GamePanel extends JPanel implements Runnable{
             player.update();
             thief1.update();
             if (player.checkCollisionWith(thief1) || player.checkCollisionWith(thief2)){
+                sound.setFile(2); // For game over
+                sound.play();
                 gameState = 3;
             }
             for(Punishment punishment: punishments) {
@@ -143,6 +161,8 @@ public class GamePanel extends JPanel implements Runnable{
                         player.score -= 50;
                     }
                     //add a condition to check if score is negative and then end the game
+                    sound.setFile(3); // For passing through punishment
+                    sound.play();
                     punishment.setPunishmentApplied(true);
                 }
             }
@@ -150,6 +170,8 @@ public class GamePanel extends JPanel implements Runnable{
 
             for (GoldCoin goldCoin: goldCoins){
                 if(player.checkCollisionWith(goldCoin) && !goldCoin.isCollected()){
+                    sound.setFile(1); // For collecting coins
+                    sound.play();
                     player.score += 100;
                     goldCoin.setCollected(true);
                 }
@@ -160,11 +182,25 @@ public class GamePanel extends JPanel implements Runnable{
 
                 if(player.checkCollisionWith(diamond) && !diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
                     player.score += 500;
+                    sound.setFile(3); // For collecting diamonds as bonus reward
+                    sound.play();
                     diamond.setCollected(true);
                 }
 
 
             }
+
+
+            if(player.checkCollisionWith(endPoint) && Screens.rewardsLeft == 0){
+                sound.setFile(2); // For game over
+                sound.play();
+                gameState = 3;
+            }
+
+            if(player.score < 0){
+                gameState = 3;
+            }
+
         }
     }
     public void paintComponent(Graphics g){
@@ -213,6 +249,8 @@ public class GamePanel extends JPanel implements Runnable{
                 
             }
 
+            endPoint.draw(g2);
+
             player.draw(g2);
         
             screen.draw(g2);
@@ -225,7 +263,16 @@ public class GamePanel extends JPanel implements Runnable{
             thief2.draw(g2);
 
         g2.dispose();
+        }
+
+    }
+    public void playMusic(int i){
+        sound.setFile(i);
+        sound.play();
+        sound.loop();
     }
 
-}
+    public void stopMusic(){
+        sound.stop();
+    }
 }

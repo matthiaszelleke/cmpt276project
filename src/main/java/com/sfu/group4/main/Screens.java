@@ -6,7 +6,11 @@ import java.awt.Graphics2D;
 
 
 
+
+
 public class Screens {
+    public static int rewardsLeft;
+    public int rewardsTaken;
     GamePanel gp;
     Graphics2D g2;
     Font Arial_20;
@@ -21,6 +25,8 @@ public class Screens {
         Arial_20 = new Font("Arial",Font.PLAIN,20);
         Arial_48 = new Font("Arial",Font.PLAIN,48);
         Arial_64 = new Font("Arial",Font.PLAIN,64);
+        rewardsLeft = gp.goldCoins.size();
+        rewardsTaken = 0;
         // Obj object = obj.image;
     }
 
@@ -40,8 +46,20 @@ public class Screens {
         }
         if(gp.gameState == 2){
             g2.drawString("Score = "+ gp.player.score,25,35);
+            g2.drawString("Coins Remaining: " + rewardsLeft, 25,65 );
+
+            for(int i = 0; i < gp.goldCoins.size(); i++){
+                if(gp.goldCoins.get(i).isCollected() == true){
+                    gp.goldCoins.remove(i);
+                    rewardsLeft--;
+                    rewardsTaken++;
+                }
+            }
+            }
+
+            
         }
-    }
+    
 
     public void drawPauseScreen() {
         String text = "PAUSED";
@@ -174,7 +192,9 @@ public class Screens {
             int statisticMessageY = (int) ((0.48 + 0.04*i) * gp.screenHeight);
             g2.drawString(statisticMessage, statisticMessageX, statisticMessageY);
         }
+
+        /* Play Again Prompt */
         
-        
+        g2.drawString("Press Enter To Play Again", 260,550);
     }
 }

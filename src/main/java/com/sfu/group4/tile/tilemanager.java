@@ -101,6 +101,9 @@ public class tilemanager {
                             String[] spawnAndDespawnTimeArray = spawnAndDespawnTime.split(",");
                             gp.diamonds.add(new Diamond(gp, col * gp.tileSize, row * gp.tileSize, Double.parseDouble(spawnAndDespawnTimeArray[0]), Double.parseDouble(spawnAndDespawnTimeArray[1])));
                             break;
+                        case 'E':
+                            gp.endPoint = new endObj(gp, col * gp.tileSize, row * gp.tileSize);
+                            break;
                         default:
                             int tileNum = Integer.parseInt(cells[col]);
                             mapTileNumber[col][row] = tileNum;

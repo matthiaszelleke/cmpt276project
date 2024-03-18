@@ -47,6 +47,11 @@ public class KeyHandler implements KeyListener {
                 
             }
         }
+        if(gp.gameState == 3){
+            if(code == KeyEvent.VK_ENTER){
+               gp.resetGame();
+            }
+        }
 
         if(code == KeyEvent.VK_W){
             upPressed = true;
