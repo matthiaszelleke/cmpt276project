@@ -1,26 +1,83 @@
 package com.sfu.group4.Entity;
 
+import com.sfu.group4.main.GamePanel;
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
+/**
+ * An abstract class for all the entities (moving and stationary)in the game.
+ * An entity represents any object that exists in the game,
+ * characterized by its position and graphical representation.
+ */
 public abstract class Entity {
 
+    /**
+     * The X and Y coordinates of the entity's position in the game world.
+     */
     public int WorldPosX, WorldPosY;
+
+    /**
+     * Reference to the GamePanel instance that manages the game's main loop, rendering, and overall game state.
+     * This allows entities to access and interact with the wider game context.
+     */
+    public GamePanel gp;
+
+    /**
+     * The speed at which the entity moves.
+     */
     public int speed;
 
+    /**
+     * Sprite images for different direction animations.
+     */
     public BufferedImage up1,up2,right1,right2,left1,left2,down1,down2;
+
+    /**
+     * The current direction that the entity is facing. This is used to determine which set of sprites to display.
+     */
     protected Direction direction;
 
+    /**
+     * A rectangle that represents the area of the entity that can collide with other objects.
+     * This is used for collision detection and response.
+     */
     public Rectangle solidArea;
+
+    /**
+     * A flag indicating whether the entity is currently experiencing a collision with another object.
+     */
     public boolean collisionOn = false;
 
+    /**
+     * A counter used to determine which sprite image to display in an animation sequence.
+     */
     public int spriteCount = 0;
-    public int spriteNum = 1; 
 
+    /**
+     * The index of the initial sprite to display from an animation sequence.
+     */
+    public int spriteNum = 1;
+
+    /**
+     * Returns the current direction the entity is facing
+     *
+     * @return The current {@link Direction} of the entity
+     */
     public Direction getDirection(){
         return this.direction;
     }
+
+    /**
+     * An abstract method that subclasses must implement to set their default values. This includes
+     * initializing position, speed, solid area and any other necessary fields.
+     */
     public abstract void setDefaultValues();
 
+    /**
+     * An abstract method to handle drawing the entity on the screen.
+     *
+     * @param g2 The {@link Graphics2D} object used for drawing the entity.
+     */
     public abstract void draw(Graphics2D g2);
 }
