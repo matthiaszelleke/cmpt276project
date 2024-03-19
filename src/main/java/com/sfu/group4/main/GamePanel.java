@@ -158,9 +158,9 @@ public class GamePanel extends JPanel implements Runnable{
             for(Punishment punishment: punishments) {
                 if (player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()) {
                     if (punishment instanceof Puddle) {
-                        player.score -= 50;
+                        player.score -= punishment.getPenalty();
                     } else if (punishment instanceof Pithole) {
-                        player.score -= 100;
+                        player.score -= punishment.getPenalty();
                     }
                     //add a condition to check if score is negative and then end the game
                     sound.setFile(3); // For passing through punishment
@@ -174,7 +174,7 @@ public class GamePanel extends JPanel implements Runnable{
                 if(player.checkCollisionWith(goldCoin) && !goldCoin.isCollected()){
                     sound.setFile(1); // For collecting coins
                     sound.play();
-                    player.score += 100;
+                    player.score += goldCoin.getScore();
                     goldCoin.setCollected(true);
                 }
             }
@@ -183,7 +183,7 @@ public class GamePanel extends JPanel implements Runnable{
 
 
                 if(player.checkCollisionWith(diamond) && !diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
-                    player.score += 500;
+                    player.score += diamond.getScore();
                     sound.setFile(4); // For collecting diamonds as bonus reward
                     sound.play();
                     diamond.setCollected(true);
