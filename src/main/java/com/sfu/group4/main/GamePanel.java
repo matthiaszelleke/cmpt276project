@@ -194,7 +194,7 @@ public class GamePanel extends JPanel implements Runnable{
 
 
             if(player.checkCollisionWith(endPoint) && Screens.rewardsLeft == 0){
-                sound.setFile(2); // For game over
+                sound.setFile(5); // For game over
                 sound.play();
                 gameState = 3;
                 sound.setFile(0);

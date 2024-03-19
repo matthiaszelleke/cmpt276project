@@ -18,6 +18,7 @@ public class Sound {
             soundURL[2] = new File("src/main/java/res/sound/gameOver.wav").toURI().toURL();
             soundURL[3] = new File("src/main/java/res/sound/obstacle.wav").toURI().toURL();
             soundURL[4] = new File("src/main/java/res/sound/bonus.wav").toURI().toURL();
+            soundURL[5] = new File("src/main/java/res/sound/win.wav").toURI().toURL();
             
         } catch (MalformedURLException e) {
             e.printStackTrace();
