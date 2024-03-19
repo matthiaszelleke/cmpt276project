@@ -44,6 +44,8 @@ public class GamePanel extends JPanel implements Runnable{
     Thief thief1 = new Thief(this,player,300,300,1 );
     Thief thief2 = new Thief(this,player, 700, 200, 1);
 
+    boolean thiefCaughtPlayer = false;
+
     public ArrayList<Punishment> punishments = new ArrayList<>();
 
     public ArrayList<GoldCoin> goldCoins = new ArrayList<>();
@@ -62,7 +64,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     public Sound sound = new Sound();
 
-    int maxNumOfStatistics = 8;
+    int maxNumOfStatistics = 3;
 
     public ArrayList<Statistic> mostRecentStatistics = new ArrayList<>(maxNumOfStatistics);
 
@@ -169,6 +171,7 @@ public class GamePanel extends JPanel implements Runnable{
                 sound.setFile(2); // For game over
                 sound.play();
                 gameState = 3;
+                thiefCaughtPlayer = true;
                 sound.setFile(0);
                 sound.stop();
             }
@@ -214,6 +217,7 @@ public class GamePanel extends JPanel implements Runnable{
                 sound.setFile(5); // For game over
                 sound.play();
                 gameState = 3;
+                thiefCaughtPlayer = false;
                 sound.setFile(0);
                 sound.stop();
             }
@@ -222,6 +226,7 @@ public class GamePanel extends JPanel implements Runnable{
                 sound.setFile(2); // For game over
                 sound.play();
                 gameState = 3;
+                thiefCaughtPlayer = false;
                 sound.setFile(0);
                 sound.stop();
             }
