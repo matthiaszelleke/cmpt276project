@@ -105,6 +105,7 @@ public class GamePanel extends JPanel implements Runnable{
         punishments.clear();
         diamonds.clear();
         tileM.loadMap();
+        timer.playTime = 0;
         Screens.rewardsLeft = goldCoins.size();
         thief1.setPosition(300, 300);
         thief2.setPosition(700, 200); 
