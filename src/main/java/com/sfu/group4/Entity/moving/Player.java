@@ -13,23 +13,43 @@ import com.sfu.group4.Entity.Direction;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.KeyHandler;
 
+/**
+ * Represents the player character in the game, handling input, movement,
+ * animation, and collision detection.
+ * <p>
+ * The player responds to keyboard inputs for movement
+ * and displays the appropriate sprite based on the direction and movement state.
+ * </p>
+ */
 public class Player extends Entity {
 
-    // for game usage
-    GamePanel gp;
+    /**
+     * Key handler for processing player input.
+     */
     KeyHandler keyH;
 
+    /**
+     * Horizontal and vertical screen positions used to draw the player at the center of the screen.
+     */
     public final int screenX;
     public final int screenY;
 
+    /**
+     * The player's score.
+     */
     public int score;
 
+    /**
+     * Constructs a Player instance, initializing key components for player control and representation.
+     *
+     * @param gp The main game panel
+     * @param keyH The key handler for processing input
+     */
     public Player(GamePanel gp, KeyHandler keyH) {
-        // setup player
         this.gp = gp;
         this.keyH = keyH;
 
-        this.score = 0; // initialize score is 0
+        this.score = 0; // initialize score as 0
 
         solidArea = new Rectangle();
         solidArea.x = 9;
@@ -41,36 +61,38 @@ public class Player extends Entity {
         screenY = gp.screenHeight / 2 - gp.tileSize / 2;
 
         setDefaultValues(); // set player position, speed, direction
-        getPlayerImage(); // load player image, currently the default is a single image for all direaction
-                          // of the player
+        getPlayerImage(); // load player image
     }
 
+    /**
+     * Sets default values for the player's attributes.
+     */
     public void setDefaultValues() {
 
-        // set player default position
-        // at tile (2,2) on world map (near top left corner)
-        WorldPosX = 90;
-        WorldPosY = 80;
-
+        WorldPosX = 48;// Set player default position
+        WorldPosY = 48;
         speed = 4; // set player moving speed
         this.direction = Direction.DOWN; // set player default direction
         this.score = 0;
 
     }
 
+    /**
+     * Updates the player's state, including handling keyboard input for movement and updating sprite animation.
+     */
     public void update() {
 
         // keyboard input
         // W A S D for movement
-        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true
-                || keyH.rightPressed == true) {
-            if (keyH.upPressed == true) {
+        if (keyH.upPressed || keyH.downPressed || keyH.leftPressed
+                || keyH.rightPressed) {
+            if (keyH.upPressed) {
                 this.direction = Direction.UP;
-            } else if (keyH.downPressed == true) {
+            } else if (keyH.downPressed) {
                 this.direction = Direction.DOWN;
-            } else if (keyH.leftPressed == true) {
+            } else if (keyH.leftPressed) {
                 this.direction = Direction.LEFT;
-            } else if (keyH.rightPressed == true) {
+            } else if (keyH.rightPressed) {
                 this.direction = Direction.RIGHT;
             }
 
@@ -92,7 +114,7 @@ public class Player extends Entity {
             gp.ck.checkTile(this);
 
             // if not hit the wall, keep moving
-            if (collisionOn == false) {
+            if (!collisionOn) {
                 switch (this.direction) {
                     case UP:
                         WorldPosY -= speed;
@@ -113,6 +135,11 @@ public class Player extends Entity {
 
     }
 
+    /**
+     * Draws the player's current sprite on the screen based on the player's direction and animation state.
+     *
+     * @param g2 The {@link Graphics2D} object used for drawing the entity.
+     */
     public void draw(Graphics2D g2) {
 
         BufferedImage image = null;
@@ -154,22 +181,31 @@ public class Player extends Entity {
         g2.drawImage(image, screenX, screenY, gp.tileSize, gp.tileSize, null);
     }
 
+    /**
+     * Loads the player's sprite images from the resource directory.
+     */
     public void getPlayerImage() {
         try {
-            up1 = ImageIO.read(new File("src/main/java/res/player/up1.png"));
-            up2 = ImageIO.read(new File("src/main/java/res/player/up2.png"));
-            down1 = ImageIO.read(new File("src/main/java/res/player/down1.png"));
-            down2 = ImageIO.read(new File("src/main/java/res/player/down2.png"));
-            left1 = ImageIO.read(new File("src/main/java/res/player/left1.png"));
-            left2 = ImageIO.read(new File("src/main/java/res/player/left2.png"));
-            right1 = ImageIO.read(new File("src/main/java/res/player/right1.png"));
-            right2 = ImageIO.read(new File("src/main/java/res/player/right2.png"));
+            up1 = ImageIO.read(new File("src/main/java/resources/player/up1.png"));
+            up2 = ImageIO.read(new File("src/main/java/resources/player/up2.png"));
+            down1 = ImageIO.read(new File("src/main/java/resources/player/down1.png"));
+            down2 = ImageIO.read(new File("src/main/java/resources/player/down2.png"));
+            left1 = ImageIO.read(new File("src/main/java/resources/player/left1.png"));
+            left2 = ImageIO.read(new File("src/main/java/resources/player/left2.png"));
+            right1 = ImageIO.read(new File("src/main/java/resources/player/right1.png"));
+            right2 = ImageIO.read(new File("src/main/java/resources/player/right2.png"));
 
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
+    /**
+     * Checks for collision between the player and another entity.
+     *
+     * @param entity The entity to check collision against.
+     * @return {@code true} if the player collides with the specified entity, {@code false} otherwise.
+     */
     public boolean checkCollisionWith(Entity entity) {
         // Simple collision detection based on position overlap
         Rectangle playerRect = new Rectangle(this.WorldPosX, this.WorldPosY, this.solidArea.width, this.solidArea.height);

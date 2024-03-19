@@ -2,12 +2,29 @@ package com.sfu.group4.main;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
-
+/**
+ * Handles keyboard input for the game. This includes movement controls for the player character
+ * as well as navigation and selection in menus.
+ */
 public class KeyHandler implements KeyListener {
 
+    /**
+     * Reference to the main game panel, allowing the key handler to influence game states
+     * and control logic based on keyboard input.
+     */
     GamePanel gp;
+
+    /**
+     * Flags to track the state of movement keys. They determine if the player is moving
+     * in any of the four directions.
+     */
     public boolean upPressed, downPressed, leftPressed, rightPressed;
 
+    /**
+     * Constructs a KeyHandler with a reference to the GamePanel.
+     *
+     * @param gp The game panel this key handler will interact with.
+     */
     public KeyHandler(GamePanel gp){
         this.gp = gp;
     }
@@ -17,8 +34,13 @@ public class KeyHandler implements KeyListener {
     public void keyTyped(KeyEvent e){
 
     }
-    @Override
 
+    /**
+     * Handles the keyPressed event. Updates flags and game state based on the key pressed.
+     *
+     * @param e The KeyEvent triggered when a key is pressed.
+     */
+    @Override
     public void keyPressed(KeyEvent e){
         int code = e.getKeyCode();
 
@@ -75,8 +97,13 @@ public class KeyHandler implements KeyListener {
             }
         }
     }
-    @Override
 
+    /**
+     * Handles the keyReleased event. Updates movement flags to false when movement keys are released.
+     *
+     * @param e The KeyEvent triggered when a key is released.
+     */
+    @Override
     public void keyReleased(KeyEvent e){
         int code =e.getKeyCode();
 

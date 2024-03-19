@@ -12,10 +12,10 @@ import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.tile.tilemanager;
 
-
-
-
-
+/**
+ * The main panel where the game is controlled. It handles game initialization,
+ * the game loop, and updating all game components.
+ */
 public class GamePanel extends JPanel implements Runnable{
     // Screen Settings
 
@@ -30,8 +30,8 @@ public class GamePanel extends JPanel implements Runnable{
 
     // World Settings
 
-    public final int maxWorldCol = 25;
-    public final int maxWorldRow = 15;
+    public final int maxWorldCol = 27;
+    public final int maxWorldRow = 17;
     public final int WorldWidth = tileSize * maxWorldCol;
     public final int WorldHeight = tileSize * maxWorldRow; 
 
@@ -44,13 +44,15 @@ public class GamePanel extends JPanel implements Runnable{
     Thief thief1 = new Thief(this,player,300,300,1 );
     Thief thief2 = new Thief(this,player, 700, 200, 1);
 
+    boolean thiefCaughtPlayer = false;
+
     public ArrayList<Punishment> punishments = new ArrayList<>();
 
     public ArrayList<GoldCoin> goldCoins = new ArrayList<>();
 
     public ArrayList<Diamond> diamonds = new ArrayList<>();
 
-    public endObj endPoint;
+    public endObj endPoint; //for end Tile of the game in bottom right
 
     tilemanager tileM = new tilemanager(this);
 
@@ -62,25 +64,25 @@ public class GamePanel extends JPanel implements Runnable{
 
     public Sound sound = new Sound();
 
-    int maxNumOfStatistics = 8;
+    int maxNumOfStatistics = 3;
 
     public ArrayList<Statistic> mostRecentStatistics = new ArrayList<>(maxNumOfStatistics);
 
-   
-
-
     
-    /// Tile screen = gamestate = 1, Playstate = gamestate = 2, Endstate = gamestate = 3, Pausestate = gamestate = 4
+    //Tile screen = gamestate = 1,
+    // Playstate = gamestate = 2,
+    // Endstate = gamestate = 3
     public int gameState = 2;
-  
-
 
     // FPS
     int FPS = 60;
 
     // player default pos
 
-
+    /**
+     * Initializes the game panel with predefined settings, including screen size and
+     * game world dimensions. It also sets up key listeners and other initial states.
+     */
     public GamePanel(){
         this.setPreferredSize(new Dimension(screenWidth,screenHeight));
         this.setBackground(Color.BLACK);
@@ -89,28 +91,41 @@ public class GamePanel extends JPanel implements Runnable{
         this.setFocusable(true);
     }
 
+    /**
+     * Starts the game thread, initiating the game loop.
+     */
     public void startGameThread(){
         gameThread = new Thread(this);
         gameThread.start();
     }
 
+    /**
+     * Sets up the game by initializing game state and playing background music.
+     */
     public void setupGame(){
         gameState = 1;
         playMusic(0);
     }
 
+    /**
+     * Resets the game to its initial state for a new game.
+     */
     public void resetGame(){
         player.setDefaultValues();
         goldCoins.clear();
         punishments.clear();
         diamonds.clear();
         tileM.loadMap();
+        timer.playTime = 0;
         Screens.rewardsLeft = goldCoins.size();
         thief1.setPosition(300, 300);
         thief2.setPosition(700, 200); 
         gameState = 1;
     }
 
+    /**
+     * The main game loop that updates game logic and renders graphics.
+     */
     @Override
     public void run(){
         long currentTime;
@@ -144,6 +159,10 @@ public class GamePanel extends JPanel implements Runnable{
         }
     }
 
+    /**
+     * Updates the game logic, including player movement, collision detection,
+     * and game state changes.
+     */
     public void update(){
         if(gameState == 2){
             player.update();
@@ -152,13 +171,16 @@ public class GamePanel extends JPanel implements Runnable{
                 sound.setFile(2); // For game over
                 sound.play();
                 gameState = 3;
+                thiefCaughtPlayer = true;
+                sound.setFile(0);
+                sound.stop();
             }
             for(Punishment punishment: punishments) {
                 if (player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()) {
                     if (punishment instanceof Puddle) {
-                        player.score -= 10;
+                        player.score -= punishment.getPenalty();
                     } else if (punishment instanceof Pithole) {
-                        player.score -= 50;
+                        player.score -= punishment.getPenalty();
                     }
                     //add a condition to check if score is negative and then end the game
                     sound.setFile(3); // For passing through punishment
@@ -172,7 +194,7 @@ public class GamePanel extends JPanel implements Runnable{
                 if(player.checkCollisionWith(goldCoin) && !goldCoin.isCollected()){
                     sound.setFile(1); // For collecting coins
                     sound.play();
-                    player.score += 100;
+                    player.score += goldCoin.getScore();
                     goldCoin.setCollected(true);
                 }
             }
@@ -181,8 +203,8 @@ public class GamePanel extends JPanel implements Runnable{
 
 
                 if(player.checkCollisionWith(diamond) && !diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
-                    player.score += 500;
-                    sound.setFile(3); // For collecting diamonds as bonus reward
+                    player.score += diamond.getScore();
+                    sound.setFile(4); // For collecting diamonds as bonus reward
                     sound.play();
                     diamond.setCollected(true);
                 }
@@ -192,17 +214,32 @@ public class GamePanel extends JPanel implements Runnable{
 
 
             if(player.checkCollisionWith(endPoint) && Screens.rewardsLeft == 0){
-                sound.setFile(2); // For game over
+                sound.setFile(5); // For game over
                 sound.play();
                 gameState = 3;
+                thiefCaughtPlayer = false;
+                sound.setFile(0);
+                sound.stop();
             }
 
             if(player.score < 0){
+                sound.setFile(2); // For game over
+                sound.play();
                 gameState = 3;
+                thiefCaughtPlayer = false;
+                sound.setFile(0);
+                sound.stop();
             }
+
 
         }
     }
+
+    /**
+     * Renders the game components on the screen, drawing the current state of the game world.
+     *
+     * @param g The Graphics object used for drawing.
+     */
     public void paintComponent(Graphics g){
 
         super.paintComponent(g);
@@ -266,13 +303,23 @@ public class GamePanel extends JPanel implements Runnable{
         }
 
     }
+
+    /**
+     * Plays background music.
+     *
+     * @param i The index of the sound track to play.
+     */
     public void playMusic(int i){
         sound.setFile(i);
         sound.play();
         sound.loop();
     }
 
+    /**
+     * Stops the current music.
+     */
     public void stopMusic(){
         sound.stop();
     }
+    
 }
