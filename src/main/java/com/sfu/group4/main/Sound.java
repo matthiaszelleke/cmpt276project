@@ -1,11 +1,11 @@
 package com.sfu.group4.main;
 
-import java.io.File;
-import java.net.MalformedURLException;
+
 import java.net.URL;
 import javax.sound.sampled.Clip;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.AudioInputStream;
+
 
 /**
  * Manages sound effects and music for the game. This includes loading sound files,
@@ -21,14 +21,14 @@ public class Sound {
      */
     public Sound(){
         try {
-            soundURL[0] = new File("src/main/java/resources/sound/title.wav").toURI().toURL();
-            soundURL[1] = new File("src/main/java/resources/sound/coin.wav").toURI().toURL();
-            soundURL[2] = new File("src/main/java/resources/sound/gameOver.wav").toURI().toURL();
-            soundURL[3] = new File("src/main/java/resources/sound/obstacle.wav").toURI().toURL();
-            soundURL[4] = new File("src/main/java/resources/sound/bonus.wav").toURI().toURL();
-            soundURL[5] = new File("src/main/java/resources/sound/win.wav").toURI().toURL();
+            soundURL[0] = this.getClass().getResource("/sound/title.wav").toURI().toURL();
+            soundURL[1] = this.getClass().getResource("/sound/coin.wav").toURI().toURL();
+            soundURL[2] = this.getClass().getResource("/sound/gameOver.wav").toURI().toURL();
+            soundURL[3] = this.getClass().getResource("/sound/obstacle.wav").toURI().toURL();
+            soundURL[4] = this.getClass().getResource("/sound/bonus.wav").toURI().toURL();
+            soundURL[5] = this.getClass().getResource("/sound/win.wav").toURI().toURL();
             
-        } catch (MalformedURLException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

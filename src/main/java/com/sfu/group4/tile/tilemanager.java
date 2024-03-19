@@ -3,14 +3,13 @@ package com.sfu.group4.tile;
 import java.awt.Graphics2D;
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
 
 
 import javax.imageio.ImageIO;
 
 import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.main.GamePanel;
+import java.io.InputStreamReader;
 
 public class tilemanager {
     GamePanel gp;
@@ -31,52 +30,56 @@ public class tilemanager {
     }
 
     public void getTileImage(){
-        try{
-            tile[0] = new tile();
-            tile[0].image = ImageIO.read(new File("src/main/java/resources/tiles/grass-tile.png"));
-
-            tile[1] = new tile();
-            tile[1].image = ImageIO.read(new File("src/main/java/resources/tiles/wall.png"));
-            tile[1].collision = true;
-
-            tile[2] = new tile();
-            tile[2].image = ImageIO.read(new File("src/main/java/resources/tiles/grass-tile-bush.png"));
-            tile[2].collision = true;
+        
             
-            tile[3] = new tile();
-            tile[3].image = ImageIO.read(new File("src/main/java/resources/tiles/grass-tile-dead-tree.png"));
-            tile[3].collision = true;
+            try {
+                tile[0] = new tile();
+                tile[0].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile.png").toURI()));
 
-            tile[4] = new tile();
-            tile[4].image = ImageIO.read(new File("src/main/java/resources/tiles/grass-tile-tree.png"));
-            tile[4].collision = true;
+                tile[1] = new tile();
+                tile[1].image = ImageIO.read(new File(this.getClass().getResource("/tiles/wall.png").toURI()));
+                tile[1].collision = true;
 
-            tile[5] = new tile();
-            tile[5].image = ImageIO.read(new File("src/main/java/resources/tiles/stone_walk.png"));
-            tile[5].collision = true;
+                tile[2] = new tile();
+                tile[2].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile-bush.png").toURI()));
+                tile[2].collision = true;
 
-            tile[6] = new tile();
-            tile[6].image = ImageIO.read(new File("src/main/java/resources/tiles/grass-tile-fence-horizontal.png"));
-            tile[6].collision = true;
+                tile[3] = new tile();
+                tile[3].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile-dead-tree.png").toURI()));
+                tile[3].collision = true;
 
-            tile[7] = new tile();
-            tile[7].image = ImageIO.read(new File("src/main/java/resources/tiles/grass-tile-fence-vertical.png"));
-            tile[7].collision = true;
+                tile[4] = new tile();
+                tile[4].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile-tree.png").toURI()));
+                tile[4].collision = true;
 
-            tile[8] = new tile();
-            tile[8].image = ImageIO.read(new File("src/main/java/resources/tiles/black-tile.png"));
-            tile[8].collision = true;
+                tile[5] = new tile();
+                tile[5].image = ImageIO.read(new File(this.getClass().getResource("/tiles/stone_walk.png").toURI()));
+                tile[5].collision = true;
 
+                tile[6] = new tile();
+                tile[6].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile-fence-horizontal.png").toURI()));
+                tile[6].collision = true;
+
+                tile[7] = new tile();
+                tile[7].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile-fence-vertical.png").toURI()));
+                tile[7].collision = true;
+
+                tile[8] = new tile();
+                tile[8].image = ImageIO.read(new File(this.getClass().getResource("/tiles/black-tile.png").toURI()));
+                tile[8].collision = true;
+
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
             
-        }catch(IOException e){
-            e.printStackTrace();
-        }
+        
     }
 
     public void loadMap() {
         try {
-            BufferedReader br = new BufferedReader(new FileReader("src/main/java/resources/maps/world01.txt"));
-            BufferedReader br2 = new BufferedReader(new FileReader("src/main/java/resources/maps/BonusRewardSpawnDespawnTime.csv"));
+            BufferedReader br = new BufferedReader(new InputStreamReader(this.getClass().getResourceAsStream("/maps/world01.txt")));
+            BufferedReader br2 = new BufferedReader(new InputStreamReader(this.getClass().getResourceAsStream("/maps/BonusRewardSpawnDespawnTime.csv")));
             int row = 0;
             String line;
             String spawnAndDespawnTime;

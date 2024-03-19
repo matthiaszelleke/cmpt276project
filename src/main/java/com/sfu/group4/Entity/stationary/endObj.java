@@ -8,6 +8,6 @@ import com.sfu.group4.main.GamePanel;
 public class endObj extends Reward{
 
     public endObj(GamePanel gp, int worldX, int worldY ){
-        super(gp,worldX,worldY,"src/main/java/resources/EndObj/endObj.png");
+        super(gp,worldX,worldY,"/EndObj/endObj.png");
     }
 }
