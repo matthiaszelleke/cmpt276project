@@ -286,6 +286,7 @@ public class Screens {
         /* Play Again Prompt */
         
         g2.setFont(Arial_20);
+        g2.setColor(Color.white);
         g2.drawString("Press Enter To Play Again", 260,550);
     }
 }
