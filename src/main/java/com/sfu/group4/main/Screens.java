@@ -4,10 +4,11 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 
-
-
-
-
+/**
+ * Manages and renders the various screens in the game, including the title screen,
+ * and end screen. It also handles displaying the score and remaining
+ * rewards during gameplay.
+ */
 public class Screens {
     public static int rewardsLeft;
     public int rewardsTaken;
@@ -18,8 +19,13 @@ public class Screens {
     Font Arial_64;
     public int commandNum = 0;
     public boolean gameFinished = false;
-    // BufferedImage rewardImage;
 
+    /**
+     * Constructs a Screens object with a reference to the GamePanel.
+     * Initializes fonts and sets the initial number of rewards left based on the game panel's state.
+     *
+     * @param gp The game panel this Screens object will interact with.
+     */
     public Screens(GamePanel gp){
         this.gp = gp;
         Arial_20 = new Font("Arial",Font.PLAIN,20);
@@ -30,7 +36,12 @@ public class Screens {
         // Obj object = obj.image;
     }
 
-
+    /**
+     * The main drawing method that delegates to specific screen drawing methods
+     * based on the current game state.
+     *
+     * @param g2 The Graphics2D object used for drawing.
+     */
     public void draw(Graphics2D g2){
         this.g2 = g2;
         g2.setFont(Arial_20);
@@ -69,6 +80,12 @@ public class Screens {
         g2.drawString(text, x, y);
     }
 
+    /**
+     * Helper method to calculate the x-coordinate for centering text.
+     *
+     * @param text The text to be centered.
+     * @return The x-coordinate for the leftmost point of the text to ensure it is centered.
+     */
     public int getXforCentre(String text){
         int x;
         int length = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
@@ -76,9 +93,12 @@ public class Screens {
         return x;
     }
 
+    /**
+     * Draws the title screen with menu options.
+     */
     public void drawTitleScreen(){
         g2.setFont(Arial_64);
-        String text = "Starving Heros Adventure";
+        String text = "!Gold Rush Escape!";
         int x = getXforCentre(text);
         int y = gp.tileSize*3;
         g2.drawString(text,x,y);
@@ -92,16 +112,19 @@ public class Screens {
             g2.drawString(">",x-gp.tileSize,y);
         }
 
-        g2.setFont(Arial_48);
-        text = "Quit";
-        x = getXforCentre(text);
-        y = gp.tileSize*9;
-        g2.drawString(text,x,y);
-        if(commandNum == 1){
-            g2.drawString(">",x-gp.tileSize,y);
-        }   
+//        g2.setFont(Arial_48);
+//        text = "Quit";
+//        x = getXforCentre(text);
+//        y = gp.tileSize*9;
+//        g2.drawString(text,x,y);
+//        if(commandNum == 1){
+//            g2.drawString(">",x-gp.tileSize,y);
+//        }
     }
 
+    /**
+     * Draws the end screen, including the game over message and score summary.
+     */
     public void drawEndScreen(){
         // Set the font and color for the end screen text
         g2.setFont(Arial_64);

@@ -12,10 +12,10 @@ import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.tile.tilemanager;
 
-
-
-
-
+/**
+ * The main panel where the game is controlled. It handles game initialization,
+ * the game loop, and updating all game components.
+ */
 public class GamePanel extends JPanel implements Runnable{
     // Screen Settings
 
@@ -50,7 +50,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     public ArrayList<Diamond> diamonds = new ArrayList<>();
 
-    public endObj endPoint;
+    public endObj endPoint; //for end Tile of the game in bottom right
 
     tilemanager tileM = new tilemanager(this);
 
@@ -66,21 +66,21 @@ public class GamePanel extends JPanel implements Runnable{
 
     public ArrayList<Statistic> mostRecentStatistics = new ArrayList<>(maxNumOfStatistics);
 
-   
-
-
     
-    /// Tile screen = gamestate = 1, Playstate = gamestate = 2, Endstate = gamestate = 3, Pausestate = gamestate = 4
+    //Tile screen = gamestate = 1,
+    // Playstate = gamestate = 2,
+    // Endstate = gamestate = 3
     public int gameState = 2;
-  
-
 
     // FPS
     int FPS = 60;
 
     // player default pos
 
-
+    /**
+     * Initializes the game panel with predefined settings, including screen size and
+     * game world dimensions. It also sets up key listeners and other initial states.
+     */
     public GamePanel(){
         this.setPreferredSize(new Dimension(screenWidth,screenHeight));
         this.setBackground(Color.BLACK);
@@ -89,16 +89,25 @@ public class GamePanel extends JPanel implements Runnable{
         this.setFocusable(true);
     }
 
+    /**
+     * Starts the game thread, initiating the game loop.
+     */
     public void startGameThread(){
         gameThread = new Thread(this);
         gameThread.start();
     }
 
+    /**
+     * Sets up the game by initializing game state and playing background music.
+     */
     public void setupGame(){
         gameState = 1;
         playMusic(0);
     }
 
+    /**
+     * Resets the game to its initial state for a new game.
+     */
     public void resetGame(){
         player.setDefaultValues();
         goldCoins.clear();
@@ -112,6 +121,9 @@ public class GamePanel extends JPanel implements Runnable{
         gameState = 1;
     }
 
+    /**
+     * The main game loop that updates game logic and renders graphics.
+     */
     @Override
     public void run(){
         long currentTime;
@@ -144,7 +156,11 @@ public class GamePanel extends JPanel implements Runnable{
 
         }
     }
-    
+
+    /**
+     * Updates the game logic, including player movement, collision detection,
+     * and game state changes.
+     */
     public void update(){
         if(gameState == 2){
             player.update();
@@ -213,6 +229,12 @@ public class GamePanel extends JPanel implements Runnable{
 
         }
     }
+
+    /**
+     * Renders the game components on the screen, drawing the current state of the game world.
+     *
+     * @param g The Graphics object used for drawing.
+     */
     public void paintComponent(Graphics g){
 
         super.paintComponent(g);
@@ -276,12 +298,21 @@ public class GamePanel extends JPanel implements Runnable{
         }
 
     }
+
+    /**
+     * Plays background music.
+     *
+     * @param i The index of the sound track to play.
+     */
     public void playMusic(int i){
         sound.setFile(i);
         sound.play();
         sound.loop();
     }
 
+    /**
+     * Stops the current music.
+     */
     public void stopMusic(){
         sound.stop();
     }

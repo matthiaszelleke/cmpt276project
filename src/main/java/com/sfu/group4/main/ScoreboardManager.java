@@ -9,12 +9,27 @@ import java.io.IOException;
 
 import java.util.ArrayList;
 
+/**
+ * Manages the game's scoreboard, including saving and loading scores to and from a CSV file.
+ * This class provides static methods for persisting score statistics across game sessions.
+ */
 public class ScoreboardManager {
 
+    /**
+     * Counter to ensure scores are written to the file only once per game session.
+     */
     private static int times = 0;
 
+    /**
+     * Path to the CSV file where game scores are saved.
+     */
     private static final String scoresFile = "src/main/java/res/scores/scores.csv";
 
+    /**
+     * Saves a list of game statistics to a CSV file, appending to existing data without overwriting.
+     *
+     * @param statistics The list of {@link Statistic} objects representing individual game scores and times.
+     */
     public static void saveScores(ArrayList<Statistic> statistics) {
         BufferedWriter bufferedWriter = null;
 
@@ -42,6 +57,11 @@ public class ScoreboardManager {
     }
 
 
+    /**
+     * Loads and returns a list of game statistics from the CSV file.
+     *
+     * @return An {@link ArrayList} of {@link Statistic} objects loaded from the CSV file.
+     */
     public static ArrayList<Statistic> loadScores() {
         BufferedReader bufferedReader = null;
         ArrayList<Statistic> statistics = new ArrayList<>();
