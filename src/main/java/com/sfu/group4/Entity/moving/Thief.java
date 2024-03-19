@@ -90,14 +90,14 @@ public class Thief extends Entity{
      */
     public void getThiefImage(){
         try{
-            up1 = ImageIO.read(new File("src/main/java/res/thief/up1.png"));
-            up2 = ImageIO.read(new File("src/main/java/res/thief/up2.png"));
-            down1 = ImageIO.read(new File("src/main/java/res/thief/down1.png"));
-            down2 = ImageIO.read(new File("src/main/java/res/thief/down2.png"));
-            left1 = ImageIO.read(new File("src/main/java/res/thief/left1.png"));
-            left2 = ImageIO.read(new File("src/main/java/res/thief/left2.png"));
-            right1 = ImageIO.read(new File("src/main/java/res/thief/right1.png"));
-            right2 = ImageIO.read(new File("src/main/java/res/thief/right2.png"));
+            up1 = ImageIO.read(new File("src/main/java/resources/thief/up1.png"));
+            up2 = ImageIO.read(new File("src/main/java/resources/thief/up2.png"));
+            down1 = ImageIO.read(new File("src/main/java/resources/thief/down1.png"));
+            down2 = ImageIO.read(new File("src/main/java/resources/thief/down2.png"));
+            left1 = ImageIO.read(new File("src/main/java/resources/thief/left1.png"));
+            left2 = ImageIO.read(new File("src/main/java/resources/thief/left2.png"));
+            right1 = ImageIO.read(new File("src/main/java/resources/thief/right1.png"));
+            right2 = ImageIO.read(new File("src/main/java/resources/thief/right2.png"));
         }catch(IOException e){
             e.printStackTrace();
         }

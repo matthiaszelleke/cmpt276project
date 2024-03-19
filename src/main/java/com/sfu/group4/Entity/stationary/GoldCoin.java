@@ -16,7 +16,7 @@ public class GoldCoin extends Reward{
      * @param worldY The y-coordinate of the gold coin's position in the game world.
      */
     public GoldCoin(GamePanel gp, int worldX, int worldY){
-        super(gp, worldX, worldY, "src/main/java/res/rewards/gold_coin.png");
+        super(gp, worldX, worldY, "src/main/java/resources/rewards/gold_coin.png");
         //Set the score value for collecting a gold coin.
         this.setScore(100);
     }

@@ -186,14 +186,14 @@ public class Player extends Entity {
      */
     public void getPlayerImage() {
         try {
-            up1 = ImageIO.read(new File("src/main/java/res/player/up1.png"));
-            up2 = ImageIO.read(new File("src/main/java/res/player/up2.png"));
-            down1 = ImageIO.read(new File("src/main/java/res/player/down1.png"));
-            down2 = ImageIO.read(new File("src/main/java/res/player/down2.png"));
-            left1 = ImageIO.read(new File("src/main/java/res/player/left1.png"));
-            left2 = ImageIO.read(new File("src/main/java/res/player/left2.png"));
-            right1 = ImageIO.read(new File("src/main/java/res/player/right1.png"));
-            right2 = ImageIO.read(new File("src/main/java/res/player/right2.png"));
+            up1 = ImageIO.read(new File("src/main/java/resources/player/up1.png"));
+            up2 = ImageIO.read(new File("src/main/java/resources/player/up2.png"));
+            down1 = ImageIO.read(new File("src/main/java/resources/player/down1.png"));
+            down2 = ImageIO.read(new File("src/main/java/resources/player/down2.png"));
+            left1 = ImageIO.read(new File("src/main/java/resources/player/left1.png"));
+            left2 = ImageIO.read(new File("src/main/java/resources/player/left2.png"));
+            right1 = ImageIO.read(new File("src/main/java/resources/player/right1.png"));
+            right2 = ImageIO.read(new File("src/main/java/resources/player/right2.png"));
 
         } catch (IOException e) {
             e.printStackTrace();
