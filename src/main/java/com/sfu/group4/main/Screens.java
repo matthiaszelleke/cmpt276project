@@ -179,7 +179,11 @@ public class Screens {
                 
         } else {
             g2.setColor(Color.BLACK);
-            // Display "Game Over" message
+            g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
+
+            // Now, set the text color to white or another color that contrasts well with black
+            g2.setColor(Color.WHITE);
+
             String youWonText = "You Won";
             int x = getXforCentre(youWonText);
             int y = gp.screenHeight / 5; // Position the text a quarter down the screen
@@ -195,8 +199,8 @@ public class Screens {
             g2.drawString(scoreboardTitle, scoreboardTitleX, scoreboardTitleY);
 
             //Values to use when drawing Scoreboard background
-            Color brown = new Color(153, 102, 0);
-            g2.setColor(brown);
+            Color blue = new Color(0, 102, 204);
+            g2.setColor(blue);
 
             //Drawing Scoreboard background
             int scoreboardX = (int) (0.2 * gp.screenWidth);
