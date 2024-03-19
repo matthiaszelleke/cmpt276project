@@ -16,18 +16,45 @@ import javax.imageio.ImageIO;
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.Direction;
 import com.sfu.group4.main.GamePanel;
+
+/**
+ * Representing a thief(moving enemy)entity in the game.
+ * The Thief moves closer to the player by changing direction periodically, aiming to challenge the player.
+ * This class extends the Entity class, utilizing its basic entity structure while
+ * adding specific behaviors like periodic direction change and collision handling.
+ */
 public class Thief extends Entity{
 
-    //for game usage
-    GamePanel gp;
+    /**
+     * Reference to the Player entity to allow the Thief to respond to the player's position.
+     */
     Player player;
 
+    /**
+     * Screen X and Y coordinates for drawing the Thief relative to the player's position.
+     */
     public  int screenX;
     public  int screenY;
-    public  long interval_between_direction_change; //in milliseconds
+
+    /**
+     * Interval between direction changes for the Thief, in milliseconds.
+     */
+    public  long interval_between_direction_change;
+
+    /**
+     * Tracks the time since the last direction change to manage periodic direction updates.
+     */
     public  long time_since_last_direction_change;  //in milliseconds
 
-    //constructor
+    /**
+     * Constructs a Thief entity with initial settings.
+     *
+     * @param gp The GamePanel instance for accessing game utilities and state.
+     * @param player The Player instance for interacting with the player entity.
+     * @param startX The initial X-coordinate of the Thief in the game world.
+     * @param startY The initial Y-coordinate of the Thief in the game world.
+     * @param speed The speed at which the Thief moves(slower than player).
+     */
     public Thief(GamePanel gp, Player player, int startX, int startY, int speed){
         //setup thief
         this.gp = gp;
@@ -45,6 +72,10 @@ public class Thief extends Entity{
         //get image for the thief
         getThiefImage();
     }
+
+    /**
+     * Sets default values for the Thief's attributes, including its collision area.
+     */
     @Override
     public void setDefaultValues() {
         solidArea = new Rectangle();
@@ -54,7 +85,9 @@ public class Thief extends Entity{
         solidArea.height = 32;
     }
 
-    //using one single image for now
+    /**
+     * Loads the images for the Thief's sprite from the resource directory.
+     */
     public void getThiefImage(){
         try{
             up1 = ImageIO.read(new File("src/main/java/res/thief/up1.png"));
@@ -70,6 +103,11 @@ public class Thief extends Entity{
         }
     }
 
+    /**
+     * Draws the Thief on the screen, selecting the appropriate sprite based on the current direction.
+     *
+     * @param g2 The graphics context used for drawing.
+     */
     public void draw(Graphics2D g2){
         BufferedImage image = null;
 
@@ -114,6 +152,9 @@ public class Thief extends Entity{
         g2.drawImage(image, this.screenX, this.screenY, gp.tileSize, gp.tileSize, null);
     }
 
+    /**
+     * Updates the Thief's state, including handling direction changes and collision detection.
+     */
     public void update() {
         Direction newDirection = null;
 
@@ -163,6 +204,11 @@ public class Thief extends Entity{
         }
     }
 
+    /**
+     * Calculates a new direction towards the player to simulate chasing behavior.
+     *
+     * @return The new direction calculated based on the player's position.
+     */
     private Direction calculateNewDirectionTowardsPlayer(){
 
         int dx = player.WorldPosX - this.WorldPosX;
@@ -183,6 +229,11 @@ public class Thief extends Entity{
         }
     }
 
+    /**
+     * Applies the given direction to the Thief's position, updating its coordinates based on its speed.
+     *
+     * @param d The direction to apply.
+     */
     private void applyDirectionToPosition(Direction d){
         this.direction = d;
         switch(d){
@@ -201,6 +252,12 @@ public class Thief extends Entity{
         }
 
     }
+
+    /**
+     * Finds an alternative random direction to move when the current direction results in a collision.
+     *
+     * @return An alternative direction that doesn't lead to a collision, or null if no such direction exists.
+     */
     private Direction findAlternativeDirection() {
         // Convert the array of directions to a list for easy manipulation
         List<Direction> directions = Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT);
@@ -229,6 +286,13 @@ public class Thief extends Entity{
         return null;
     }
 
+    /**
+     * Sets the Thief's position in the game world. This is specifically used to
+     * instantiate thieves at correct position when playing again
+     *
+     * @param startX The new X-coordinate.
+     * @param startY The new Y-coordinate.
+     */
     public void setPosition(int startX, int startY){
         this.WorldPosX = startX;
         this.WorldPosY = startY;
