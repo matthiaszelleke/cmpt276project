@@ -23,7 +23,7 @@ public class ScoreboardManager {
     /**
      * Path to the CSV file where game scores are saved.
      */
-    private static final String scoresFile = "scores.csv";
+    private static final String scoresFile = "src/main/resources/scores/scores.csv";
 
     public static boolean scoresFileExists() {
         File file = new File(scoresFile);
