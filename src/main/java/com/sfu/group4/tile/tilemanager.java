@@ -34,38 +34,38 @@ public class tilemanager {
             
             try {
                 tile[0] = new tile();
-                tile[0].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile.png").toURI()));
+                tile[0].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile.png").toURI().toURL());
 
                 tile[1] = new tile();
-                tile[1].image = ImageIO.read(new File(this.getClass().getResource("/tiles/wall.png").toURI()));
+                tile[1].image = ImageIO.read(this.getClass().getResource("/tiles/wall.png").toURI().toURL());
                 tile[1].collision = true;
 
                 tile[2] = new tile();
-                tile[2].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile-bush.png").toURI()));
+                tile[2].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile-bush.png").toURI().toURL());
                 tile[2].collision = true;
 
                 tile[3] = new tile();
-                tile[3].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile-dead-tree.png").toURI()));
+                tile[3].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile-dead-tree.png").toURI().toURL());
                 tile[3].collision = true;
 
                 tile[4] = new tile();
-                tile[4].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile-tree.png").toURI()));
+                tile[4].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile-tree.png").toURI().toURL());
                 tile[4].collision = true;
 
                 tile[5] = new tile();
-                tile[5].image = ImageIO.read(new File(this.getClass().getResource("/tiles/stone_walk.png").toURI()));
+                tile[5].image = ImageIO.read(this.getClass().getResource("/tiles/stone_walk.png").toURI().toURL());
                 tile[5].collision = true;
 
                 tile[6] = new tile();
-                tile[6].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile-fence-horizontal.png").toURI()));
+                tile[6].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile-fence-horizontal.png").toURI().toURL());
                 tile[6].collision = true;
 
                 tile[7] = new tile();
-                tile[7].image = ImageIO.read(new File(this.getClass().getResource("/tiles/grass-tile-fence-vertical.png").toURI()));
+                tile[7].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile-fence-vertical.png").toURI().toURL());
                 tile[7].collision = true;
 
                 tile[8] = new tile();
-                tile[8].image = ImageIO.read(new File(this.getClass().getResource("/tiles/black-tile.png").toURI()));
+                tile[8].image = ImageIO.read(this.getClass().getResource("/tiles/black-tile.png").toURI().toURL());
                 tile[8].collision = true;
 
 
