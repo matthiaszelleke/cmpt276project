@@ -122,6 +122,7 @@ public class GamePanel extends JPanel implements Runnable{
         thief1.setPosition(300, 300);
         thief2.setPosition(700, 200); 
         gameState = 1;
+        ScoreboardManager.times = 0;
     }
 
     /**

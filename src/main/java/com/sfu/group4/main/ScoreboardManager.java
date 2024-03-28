@@ -18,7 +18,7 @@ public class ScoreboardManager {
     /**
      * Counter to ensure scores are written to the file only once per game session.
      */
-    private static int times = 0;
+    public static int times = 0;
 
     /**
      * Path to the CSV file where game scores are saved.
