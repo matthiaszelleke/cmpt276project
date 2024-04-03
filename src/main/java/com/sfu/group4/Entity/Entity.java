@@ -80,4 +80,18 @@ public abstract class Entity {
      * @param g2 The {@link Graphics2D} object used for drawing the entity.
      */
     public abstract void draw(Graphics2D g2);
+
+    /**
+     * Checks for collision between the player and another entity.
+     *
+     * @param entity The entity to check collision against.
+     * @return {@code true} if the player collides with the specified entity, {@code false} otherwise.
+     */
+    public boolean checkCollisionWith(Entity entity) {
+        // Simple collision detection based on position overlap
+        Rectangle playerRect = new Rectangle(this.WorldPosX, this.WorldPosY, this.solidArea.width, this.solidArea.height);
+        Rectangle entityRect = new Rectangle(entity.WorldPosX, entity.WorldPosY, entity.solidArea.width, entity.solidArea.height);
+        // Check if the rectangles overlap
+        return playerRect.intersects(entityRect);
+    }
 }
