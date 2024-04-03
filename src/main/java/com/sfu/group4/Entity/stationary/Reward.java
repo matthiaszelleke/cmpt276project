@@ -5,7 +5,6 @@ import com.sfu.group4.main.GamePanel;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
-import java.io.File;
 import java.io.IOException;
 
 
@@ -54,7 +53,7 @@ public class Reward extends Entity {
         solidArea = new Rectangle(0, 0, gp.tileSize, gp.tileSize);
 
         try {
-            up1 = ImageIO.read(new File(imagePath));
+            up1 = ImageIO.read(this.getClass().getResource(imagePath));
         } catch (IOException e) {
             e.printStackTrace();
         }

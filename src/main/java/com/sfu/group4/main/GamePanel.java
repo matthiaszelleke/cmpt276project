@@ -12,6 +12,7 @@ import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.tile.tilemanager;
+import com.sfu.group4.main.Sound;
 
 /**
  * The main panel where the game is controlled. It handles game initialization,
@@ -126,6 +127,7 @@ public class GamePanel extends JPanel implements Runnable{
         thief1.setPosition(300, 300);
         thief2.setPosition(700, 200); 
         gameState = 1;
+        ScoreboardManager.times = 0;
     }
 
     /**
@@ -182,11 +184,8 @@ public class GamePanel extends JPanel implements Runnable{
             }
             for(Punishment punishment: punishments) {
                 if (player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()) {
-                    if (punishment instanceof Puddle) {
-                        player.score -= punishment.getPenalty();
-                    } else if (punishment instanceof Pithole) {
-                        player.score -= punishment.getPenalty();
-                    }
+                    
+                    player.score -= punishment.getPenalty();
                     //add a condition to check if score is negative and then end the game
                     sound.setFile(3); // For passing through punishment
                     sound.play();

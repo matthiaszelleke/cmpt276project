@@ -18,12 +18,26 @@ public class ScoreboardManager {
     /**
      * Counter to ensure scores are written to the file only once per game session.
      */
-    private static int times = 0;
+    public static int times = 0;
 
     /**
      * Path to the CSV file where game scores are saved.
      */
-    private static final String scoresFile = "src/main/java/res/scores/scores.csv";
+    private static final String scoresFile = "scores.csv";
+
+    public static boolean scoresFileExists() {
+        File file = new File(scoresFile);
+        return file.exists();
+    }
+
+    public static void createScoresFile() {
+        try {
+            File file = new File(scoresFile);
+            file.createNewFile();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     /**
      * Saves a list of game statistics to a CSV file, appending to existing data without overwriting.

@@ -19,7 +19,7 @@ public class Pithole extends Punishment{
      */
 
     public Pithole(GamePanel gp, int worldX, int worldY){
-        super(gp, worldX, worldY, "src/main/java/resources/pithole/Pithole.png");
+        super(gp, worldX, worldY, "/pithole/Pithole.png");
         // Set the specific penalty for falling into a pithole.
         this.setPenalty(200);
     }
