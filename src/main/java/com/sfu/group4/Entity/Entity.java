@@ -104,6 +104,9 @@ public abstract class Entity {
         return solidArea;
     }
 
+    public void setSolidArea(Rectangle x){
+        this.solidArea = x;
+    }
     /**
      * An abstract method that subclasses must implement to set their default values. This includes
      * initializing position, speed, solid area and any other necessary fields.
