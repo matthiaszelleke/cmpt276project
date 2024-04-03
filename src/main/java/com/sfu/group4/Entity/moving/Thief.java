@@ -32,12 +32,6 @@ public class Thief extends Entity{
     Player player;
 
     /**
-     * Screen X and Y coordinates for drawing the Thief relative to the player's position.
-     */
-    public  int screenX;
-    public  int screenY;
-
-    /**
      * Interval between direction changes for the Thief, in milliseconds.
      */
     public  long interval_between_direction_change;
@@ -150,9 +144,12 @@ public class Thief extends Entity{
         }
 
         // Calculate thief's position on the screen relative to the player
-        this.screenX = this.getWorldPosX() - player.getWorldPosX() + this.player.screenX;
-        this.screenY = this.getWorldPosY() - player.getWorldPosY() + this.player.screenY;
-        g2.drawImage(image, this.screenX, this.screenY, gp.tileSize, gp.tileSize, null);
+        /**
+         * Screen X and Y coordinates for drawing the Thief relative to the player's position.
+         */
+        int screenX = this.getWorldPosX() - player.getWorldPosX() + this.player.screenX;
+        int screenY = this.getWorldPosY() - player.getWorldPosY() + this.player.screenY;
+        g2.drawImage(image, screenX, screenY, gp.tileSize, gp.tileSize, null);
     }
 
     /**
