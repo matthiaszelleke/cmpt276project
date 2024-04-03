@@ -58,7 +58,7 @@ public class Screens {
             drawPauseScreen();
         }
         if(gp.gameState == 2){
-            g2.drawString("Score = "+ gp.player.score,25,35);
+            g2.drawString("Score = "+ gp.player.getScore(),25,35);
             g2.drawString("Coins Remaining: " + rewardsLeft, 25,65 );
 
             for(int i = 0; i < gp.goldCoins.size(); i++){
@@ -131,7 +131,7 @@ public class Screens {
         // Set the font and color for the end screen text
         g2.setFont(Arial_64);
 
-        if (gp.thiefCaughtPlayer || gp.player.score <= 0) {
+        if (gp.thiefCaughtPlayer || gp.player.getScore() <= 0) {
             //Make the background colour black
             g2.setColor(Color.BLACK);
             g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
@@ -154,7 +154,7 @@ public class Screens {
                 int thiefCaughtPlayerM2Y = (int) (0.4 * gp.screenHeight);
                 g2.drawString(thiefCaughtPlayerM1, thiefCaughtPlayerM1X, thiefCaughtPlayerM1Y);
                 g2.drawString(thiefCaughtPlayerM2, thiefCaughtPlayerM2X, thiefCaughtPlayerM2Y);
-            } else if (gp.player.score < 0) {
+            } else if (gp.player.getScore() < 0) {
                 String scoreBelowZeroM1 = "You're score dropped below zero...";
                 String scoreBelowZeroM2 = "Watch out for those puddles and pitholes next time!";
                 int scoreBelowZeroM1X = getXforCentre(scoreBelowZeroM1);
@@ -166,7 +166,7 @@ public class Screens {
 
             }
 
-            String finalScoreMessage = "Your Score: " + gp.player.score;
+            String finalScoreMessage = "Your Score: " + gp.player.getScore();
                 int finalScoreMessageX = getXforCentre(finalScoreMessage);
                 int finalScoreMessageY = (int) (0.6 * gp.screenHeight);
                 g2.drawString(finalScoreMessage, finalScoreMessageX, finalScoreMessageY);
@@ -213,7 +213,7 @@ public class Screens {
             g2.setFont(Arial_20);
             g2.setColor(Color.BLACK);
 
-            gp.mostRecentStatistics.add(new Statistic(gp.player.score, gp.timer.getPlayTime()));
+            gp.mostRecentStatistics.add(new Statistic(gp.player.getScore(), gp.timer.getPlayTime()));
             ScoreboardManager.saveScores(gp.mostRecentStatistics);
 
             gp.mostRecentStatistics = ScoreboardManager.loadScores();
@@ -257,7 +257,7 @@ public class Screens {
 
 
             double yourTime = gp.timer.getPlayTime();
-            String yourStatisticMessage = "Your Score: " + gp.player.score + ", Your Time: " + gp.timer.dFormat.format(yourTime);
+            String yourStatisticMessage = "Your Score: " + gp.player.getScore() + ", Your Time: " + gp.timer.dFormat.format(yourTime);
             int yourStatisticMessageX = getXforCentre(yourStatisticMessage);
             int yourStatisticMessageY = (int) (0.55 * gp.screenHeight);
             g2.drawString(yourStatisticMessage, yourStatisticMessageX, yourStatisticMessageY);

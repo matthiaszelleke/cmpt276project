@@ -36,7 +36,7 @@ public class Player extends Entity {
     /**
      * The player's score.
      */
-    public int score;
+    private int score;
 
     /**
      * Constructs a Player instance, initializing key components for player control and representation.
@@ -197,6 +197,14 @@ public class Player extends Entity {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public int getScore(){
+        return this.score;
+    }
+
+    public void setScore(int score){
+        this.score = score;
     }
 
 }

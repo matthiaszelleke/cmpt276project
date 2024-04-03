@@ -49,7 +49,7 @@ public class CollisionChecker {
                 topWorldYRow = (topWorldY - entity.getSpeed())/gp.tileSize;
                 tileNum1 = gp.tileM.mapTileNumber[leftWorldXCol][topWorldYRow];
                 tileNum2 = gp.tileM.mapTileNumber[rightWorldXCol][topWorldYRow];
-                if(gp.tileM.tile[tileNum1].collision == true || gp.tileM.tile[tileNum2].collision == true ){
+                if(gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision){
                     entity.setCollisionOn(true);
                 }
                 break;
@@ -57,7 +57,7 @@ public class CollisionChecker {
                 botWorldYRow = (botWorldY + entity.getSpeed())/gp.tileSize;
                 tileNum1 = gp.tileM.mapTileNumber[leftWorldXCol][botWorldYRow];
                 tileNum2 = gp.tileM.mapTileNumber[rightWorldXCol][botWorldYRow];
-                if(gp.tileM.tile[tileNum1].collision == true || gp.tileM.tile[tileNum2].collision == true ){
+                if(gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision){
                     entity.setCollisionOn(true);
                 }
                 break;
@@ -65,7 +65,7 @@ public class CollisionChecker {
                 leftWorldXCol = (leftWorldX - entity.getSpeed())/gp.tileSize;
                 tileNum1 = gp.tileM.mapTileNumber[leftWorldXCol][topWorldYRow];
                 tileNum2 = gp.tileM.mapTileNumber[leftWorldXCol][botWorldYRow];
-                if(gp.tileM.tile[tileNum1].collision == true || gp.tileM.tile[tileNum2].collision == true ){
+                if(gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision){
                     entity.setCollisionOn(true);
                 }
                 break;
@@ -73,7 +73,7 @@ public class CollisionChecker {
                 rightWorldXCol = (rightWorldX + entity.getSpeed())/gp.tileSize;
                 tileNum1 = gp.tileM.mapTileNumber[rightWorldXCol][topWorldYRow];
                 tileNum2 = gp.tileM.mapTileNumber[rightWorldXCol][botWorldYRow];
-                if(gp.tileM.tile[tileNum1].collision == true || gp.tileM.tile[tileNum2].collision == true ){
+                if(gp.tileM.tile[tileNum1].collision || gp.tileM.tile[tileNum2].collision){
                     entity.setCollisionOn(true);
                 }
                 break;
