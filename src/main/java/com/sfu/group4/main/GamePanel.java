@@ -62,7 +62,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     tilemanager tileM = new tilemanager(this);
 
-    public CollisionChecker ck = new CollisionChecker(this);
+    private CollisionChecker ck = new CollisionChecker(this);
 
     public Screens screen = new Screens(this);
 
@@ -325,5 +325,8 @@ public class GamePanel extends JPanel implements Runnable{
     public void stopMusic(){
         sound.stop();
     }
-    
+
+        public CollisionChecker getCk(){
+        return this.ck;
+    }
 }

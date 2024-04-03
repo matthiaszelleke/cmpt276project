@@ -110,7 +110,7 @@ public class Player extends Entity {
             // check collision for the player
             // if hit the wall, stop moving
             setCollisionOn(false);
-            gp.ck.checkTile(this);
+            gp.getCk().checkTile(this);
 
             // if not hit the wall, keep moving
             if (!isCollisionOn()) {

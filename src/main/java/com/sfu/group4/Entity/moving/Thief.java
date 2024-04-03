@@ -180,7 +180,7 @@ public class Thief extends Entity{
                 }
                 spriteCount = 0;
             }
-            gp.ck.checkTile(this);
+            gp.getCk().checkTile(this);
 
             if(isCollisionOn() || checkCollisionWithOtherThieves()) {
                 // Attempt to find an alternative direction that does not result in collision
@@ -188,7 +188,7 @@ public class Thief extends Entity{
                 if (alternativeDirection != null) {
                     // Apply the alternative direction if found
                     applyDirectionToPosition(alternativeDirection);
-                    gp.ck.checkTile(this);
+                    gp.getCk().checkTile(this);
                     if(isCollisionOn() || checkCollisionWithOtherThieves()) {
                         // Revert to original position if still colliding
                         setWorldPosX(originalX);
@@ -272,7 +272,7 @@ public class Thief extends Entity{
                 int tempY = this.getWorldPosY();
                 // Temporarily apply this direction
                 applyDirectionToPosition(possibleDirection);
-                gp.ck.checkTile(this);
+                gp.getCk().checkTile(this);
                 // Revert position after check
                 setWorldPosX(tempX);
                 setWorldPosY(tempY);
@@ -298,7 +298,7 @@ public class Thief extends Entity{
         setWorldPosY(startY);
     }
 
-    private boolean checkCollisionWithOtherThieves() {
+    public boolean checkCollisionWithOtherThieves() {
         for (Thief otherThief : allThieves) {
             if (otherThief != this && checkCollisionWith(otherThief)) {
                 return true;
