@@ -25,6 +25,8 @@ import com.sfu.group4.main.GamePanel;
  */
 public class Thief extends Entity{
 
+    private List<Thief> allThieves;
+
     /**
      * Reference to the Player entity to allow the Thief to respond to the player's position.
      */
@@ -55,7 +57,9 @@ public class Thief extends Entity{
      * @param startY The initial Y-coordinate of the Thief in the game world.
      * @param speed The speed at which the Thief moves(slower than player).
      */
-    public Thief(GamePanel gp, Player player, int startX, int startY, int speed){
+    public Thief(GamePanel gp, Player player, List<Thief> allThieves,int startX, int startY, int speed){
+        this.allThieves = allThieves;
+        allThieves.add(this);
         //setup thief
         this.gp = gp;
         this.player = player;
@@ -182,14 +186,14 @@ public class Thief extends Entity{
             }
             gp.ck.checkTile(this);
 
-            if(collisionOn) {
+            if(collisionOn || checkCollisionWithOtherThieves()) {
                 // Attempt to find an alternative direction that does not result in collision
                 Direction alternativeDirection = findAlternativeDirection();
                 if (alternativeDirection != null) {
                     // Apply the alternative direction if found
                     applyDirectionToPosition(alternativeDirection);
                     gp.ck.checkTile(this);
-                    if(collisionOn) {
+                    if(collisionOn || checkCollisionWithOtherThieves()) {
                         // Revert to original position if still colliding
                         this.WorldPosX = originalX;
                         this.WorldPosY = originalY;
@@ -285,7 +289,6 @@ public class Thief extends Entity{
         // Return null if no alternative direction is found
         return null;
     }
-
     /**
      * Sets the Thief's position in the game world. This is specifically used to
      * instantiate thieves at correct position when playing again
@@ -298,5 +301,13 @@ public class Thief extends Entity{
         this.WorldPosY = startY;
     }
 
+    private boolean checkCollisionWithOtherThieves() {
+        for (Thief otherThief : allThieves) {
+            if (otherThief != this && checkCollisionWith(otherThief)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
 }
