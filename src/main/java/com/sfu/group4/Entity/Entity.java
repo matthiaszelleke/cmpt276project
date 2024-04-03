@@ -15,23 +15,23 @@ public abstract class Entity {
     /**
      * The X and Y coordinates of the entity's position in the game world.
      */
-    public int WorldPosX, WorldPosY;
+    private int WorldPosX, WorldPosY;
 
     /**
      * Reference to the GamePanel instance that manages the game's main loop, rendering, and overall game state.
      * This allows entities to access and interact with the wider game context.
      */
-    public GamePanel gp;
+    protected GamePanel gp;
 
     /**
      * The speed at which the entity moves.
      */
-    public int speed;
+    private int speed;
 
     /**
      * Sprite images for different direction animations.
      */
-    public BufferedImage up1,up2,right1,right2,left1,left2,down1,down2;
+    protected BufferedImage up1,up2,right1,right2,left1,left2,down1,down2;
 
     /**
      * The current direction that the entity is facing. This is used to determine which set of sprites to display.
@@ -42,22 +42,22 @@ public abstract class Entity {
      * A rectangle that represents the area of the entity that can collide with other objects.
      * This is used for collision detection and response.
      */
-    public Rectangle solidArea;
+    protected Rectangle solidArea;
 
     /**
      * A flag indicating whether the entity is currently experiencing a collision with another object.
      */
-    public boolean collisionOn = false;
+    private boolean collisionOn = false;
 
     /**
      * A counter used to determine which sprite image to display in an animation sequence.
      */
-    public int spriteCount = 0;
+    protected int spriteCount = 0;
 
     /**
      * The index of the initial sprite to display from an animation sequence.
      */
-    public int spriteNum = 1;
+    protected int spriteNum = 1;
 
     /**
      * Returns the current direction the entity is facing
@@ -66,6 +66,42 @@ public abstract class Entity {
      */
     public Direction getDirection(){
         return this.direction;
+    }
+
+    public int getWorldPosX() {
+        return WorldPosX;
+    }
+
+    public void setWorldPosX(int worldPosX) {
+        this.WorldPosX = worldPosX;
+    }
+
+    public int getWorldPosY() {
+        return WorldPosY;
+    }
+
+    public void setWorldPosY(int worldPosY) {
+        this.WorldPosY = worldPosY;
+    }
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
+    public boolean isCollisionOn() {
+        return collisionOn;
+    }
+
+    public void setCollisionOn(boolean collisionOn) {
+        this.collisionOn = collisionOn;
+    }
+
+    public Rectangle getSolidArea(){
+        return solidArea;
     }
 
     /**

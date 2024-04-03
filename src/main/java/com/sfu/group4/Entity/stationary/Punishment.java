@@ -44,8 +44,8 @@ public class Punishment extends Entity {
      */
     public Punishment(GamePanel gp, int worldX, int worldY, String imagePath){
         this.gp = gp;
-        this.WorldPosX = worldX;
-        this.WorldPosY = worldY;
+        setWorldPosY(worldY);
+        setWorldPosX(worldX);
         this.imagePath = imagePath;
         setDefaultValues();
     }
@@ -73,8 +73,8 @@ public class Punishment extends Entity {
      */
     @Override
     public void draw(Graphics2D g2) {
-        int screenX = this.WorldPosX - gp.player.WorldPosX + gp.player.screenX;
-        int screenY = this.WorldPosY - gp.player.WorldPosY + gp.player.screenY;
+        int screenX = this.getWorldPosX() - gp.player.getWorldPosX() + gp.player.screenX;
+        int screenY = this.getWorldPosY() - gp.player.getWorldPosY() + gp.player.screenY;
 
         if(screenX + gp.tileSize > 0 && screenY + gp.tileSize > 0 &&
                 screenX < gp.screenWidth && screenY < gp.screenHeight) {

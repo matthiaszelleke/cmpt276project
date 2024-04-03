@@ -69,9 +69,9 @@ public class Player extends Entity {
      */
     public void setDefaultValues() {
 
-        WorldPosX = 48;// Set player default position
-        WorldPosY = 48;
-        speed = 4; // set player moving speed
+        setWorldPosX(48);
+        setWorldPosY(48);
+        setSpeed(4);
         this.direction = Direction.DOWN; // set player default direction
         this.score = 0;
 
@@ -110,23 +110,23 @@ public class Player extends Entity {
 
             // check collision for the player
             // if hit the wall, stop moving
-            collisionOn = false;
+            setCollisionOn(false);
             gp.ck.checkTile(this);
 
             // if not hit the wall, keep moving
-            if (!collisionOn) {
+            if (!isCollisionOn()) {
                 switch (this.direction) {
                     case UP:
-                        WorldPosY -= speed;
+                        setWorldPosY(getWorldPosY() - getSpeed());
                         break;
                     case LEFT:
-                        WorldPosX -= speed;
+                        setWorldPosX(getWorldPosX() - getSpeed());
                         break;
                     case RIGHT:
-                        WorldPosX += speed;
+                        setWorldPosX(getWorldPosX() + getSpeed());
                         break;
                     case DOWN:
-                        WorldPosY += speed;
+                        setWorldPosY(getWorldPosY() + getSpeed());
                         break;
                 }
             }

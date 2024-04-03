@@ -67,10 +67,10 @@ public class Thief extends Entity{
         this.time_since_last_direction_change = 0;
 
 
-        this.WorldPosX = startX;
-        this.WorldPosY = startY;
+        setWorldPosY(startY);
+        setWorldPosX(startX);
         this.direction = Direction.DOWN;//default initial Direction
-        this.speed = speed;
+        setSpeed(speed);
         setDefaultValues();
 
         //get image for the thief
@@ -151,8 +151,8 @@ public class Thief extends Entity{
         }
 
         // Calculate thief's position on the screen relative to the player
-        this.screenX = this.WorldPosX - player.WorldPosX + this.player.screenX;
-        this.screenY = this.WorldPosY - player.WorldPosY + this.player.screenY;
+        this.screenX = this.getWorldPosX() - player.getWorldPosX() + this.player.screenX;
+        this.screenY = this.getWorldPosY() - player.getWorldPosY() + this.player.screenY;
         g2.drawImage(image, this.screenX, this.screenY, gp.tileSize, gp.tileSize, null);
     }
 
@@ -170,8 +170,8 @@ public class Thief extends Entity{
         }
 
         if (newDirection != null) {
-            int originalX = this.WorldPosX;
-            int originalY = this.WorldPosY;
+            int originalX = this.getWorldPosX();
+            int originalY = this.getWorldPosY();
             applyDirectionToPosition(newDirection);
 
             spriteCount++;
@@ -186,24 +186,24 @@ public class Thief extends Entity{
             }
             gp.ck.checkTile(this);
 
-            if(collisionOn || checkCollisionWithOtherThieves()) {
+            if(isCollisionOn() || checkCollisionWithOtherThieves()) {
                 // Attempt to find an alternative direction that does not result in collision
                 Direction alternativeDirection = findAlternativeDirection();
                 if (alternativeDirection != null) {
                     // Apply the alternative direction if found
                     applyDirectionToPosition(alternativeDirection);
                     gp.ck.checkTile(this);
-                    if(collisionOn || checkCollisionWithOtherThieves()) {
+                    if(isCollisionOn() || checkCollisionWithOtherThieves()) {
                         // Revert to original position if still colliding
-                        this.WorldPosX = originalX;
-                        this.WorldPosY = originalY;
+                        setWorldPosX(originalX);
+                        setWorldPosY(originalY);
                     }
                 } else {
                     // Revert to original position if no alternative direction found
-                    this.WorldPosX = originalX;
-                    this.WorldPosY = originalY;
+                    setWorldPosX(originalX);
+                    setWorldPosY(originalY);
                 }
-                collisionOn = false;
+                setCollisionOn(false);
             }
         }
     }
@@ -215,8 +215,8 @@ public class Thief extends Entity{
      */
     private Direction calculateNewDirectionTowardsPlayer(){
 
-        int dx = player.WorldPosX - this.WorldPosX;
-        int dy = player.WorldPosY - this.WorldPosY;
+        int dx = player.getWorldPosX() - this.getWorldPosX();
+        int dy = player.getWorldPosY() - this.getWorldPosY();
 
         //decide bw right and left direction
         Direction horizontalDirection = dx > 0 ? Direction.RIGHT : Direction.LEFT;
@@ -242,16 +242,16 @@ public class Thief extends Entity{
         this.direction = d;
         switch(d){
             case UP:
-                this.WorldPosY -= this.speed;
+                setWorldPosY(getWorldPosY() - getSpeed());
                 break;
             case DOWN:
-                this.WorldPosY += this.speed;
+                setWorldPosY(getWorldPosY() + getSpeed());
                 break;
             case LEFT:
-                this.WorldPosX -= this.speed;
+                setWorldPosX(getWorldPosX() - getSpeed());
                 break;
             case RIGHT:
-                this.WorldPosX += this.speed;
+                setWorldPosX(getWorldPosX() + getSpeed());
                 break;
         }
 
@@ -272,16 +272,17 @@ public class Thief extends Entity{
         for (Direction possibleDirection : directions) {
             // Check if this direction is different from the current one
             if (possibleDirection != this.direction) {
-                int tempX = this.WorldPosX;
-                int tempY = this.WorldPosY;
+                int tempX = this.getWorldPosX();
+                int tempY = this.getWorldPosY();
                 // Temporarily apply this direction
                 applyDirectionToPosition(possibleDirection);
                 gp.ck.checkTile(this);
                 // Revert position after check
-                this.WorldPosX = tempX;
-                this.WorldPosY = tempY;
+                setWorldPosX(tempX);
+                setWorldPosY(tempY);
+
                 // If no collision, this direction is a viable alternative
-                if (!collisionOn) {
+                if (!isCollisionOn()) {
                     return possibleDirection;
                 }
             }
@@ -297,8 +298,8 @@ public class Thief extends Entity{
      * @param startY The new Y-coordinate.
      */
     public void setPosition(int startX, int startY){
-        this.WorldPosX = startX;
-        this.WorldPosY = startY;
+        setWorldPosX(startX);
+        setWorldPosY(startY);
     }
 
     private boolean checkCollisionWithOtherThieves() {
