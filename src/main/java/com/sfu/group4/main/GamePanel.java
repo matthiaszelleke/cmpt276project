@@ -5,6 +5,7 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JPanel;
 
 import com.sfu.group4.Entity.moving.Player;
@@ -41,8 +42,12 @@ public class GamePanel extends JPanel implements Runnable{
 
     public Player  player = new Player(this,keyH);
 
-    Thief thief1 = new Thief(this,player,300,300,1 );
-    Thief thief2 = new Thief(this,player, 700, 200, 1);
+    // Create a list to hold all thieves
+    List<Thief> allThieves = new ArrayList<>();
+
+    // Create Thief instances and pass the list of all thieves
+    Thief thief1 = new Thief(this, player, allThieves, 300, 300, 1);
+    Thief thief2 = new Thief(this, player, allThieves, 700, 200, 1);
 
     boolean thiefCaughtPlayer = false;
 
