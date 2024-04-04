@@ -41,5 +41,18 @@ public class ThiefTest {
         thief = new Thief(mockGamePanel, mockPlayer, thievesList, 100, 100, 5);
     }
 
+    @Test
+    void testDirectionChangeTowardsPlayer() {
+        // Set up player's position to simulate different scenarios
+        when(mockPlayer.getWorldPosX()).thenReturn(120);
+        when(mockPlayer.getWorldPosY()).thenReturn(100);
+
+        // Force the thief to update its direction towards the player
+        thief.update();
+
+        // Verify the thief's new direction is towards the player
+        Assertions.assertEquals(Direction.RIGHT, thief.getDirection(),
+                "Thief should move RIGHT towards the player");
+    }
 
 }
