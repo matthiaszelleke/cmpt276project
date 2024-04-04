@@ -62,4 +62,12 @@ public class ThiefTest {
         Assertions.assertTrue(thief.checkCollisionWithOtherThieves(),
                 "Thief should detect collision with another thief");
     }
+    @Test
+    void testNoCollisionWithOtherThieves() {
+        // Add another thief in the same position to simulate collision
+        Thief collidingThief = new Thief(mockGamePanel, mockPlayer, thievesList, 200, 100, 5);
+        Assertions.assertFalse(thief.checkCollisionWithOtherThieves(),
+                "Thief should not detect collision with another thief");
+    }
+
 }
