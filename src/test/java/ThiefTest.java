@@ -55,4 +55,11 @@ public class ThiefTest {
                 "Thief should move RIGHT towards the player");
     }
 
+    @Test
+    void testCollisionWithOtherThieves() {
+        // Add another thief in the same position to simulate collision
+        Thief collidingThief = new Thief(mockGamePanel, mockPlayer, thievesList, 100, 100, 5);
+        Assertions.assertTrue(thief.checkCollisionWithOtherThieves(),
+                "Thief should detect collision with another thief");
+    }
 }
