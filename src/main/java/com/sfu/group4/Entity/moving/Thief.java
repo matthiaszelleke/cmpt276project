@@ -307,4 +307,7 @@ public class Thief extends Entity{
         return false;
     }
 
+    public void setDirection(Direction direction) {
+        this.direction = direction;
+    }
 }

@@ -31,7 +31,7 @@ public abstract class Entity {
     /**
      * Sprite images for different direction animations.
      */
-    protected BufferedImage up1,up2,right1,right2,left1,left2,down1,down2;
+    public BufferedImage up1,up2,right1,right2,left1,left2,down1,down2;
 
     /**
      * The current direction that the entity is facing. This is used to determine which set of sprites to display.
@@ -57,7 +57,7 @@ public abstract class Entity {
     /**
      * The index of the initial sprite to display from an animation sequence.
      */
-    protected int spriteNum = 1;
+    public int spriteNum = 1;
 
     /**
      * Returns the current direction the entity is facing
