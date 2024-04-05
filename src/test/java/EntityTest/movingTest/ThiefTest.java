@@ -3,7 +3,7 @@ import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.main.CollisionChecker;
-import com.sfu.group4.main.ImageLoader;
+import com.sfu.group4.resLoader.ImageLoader;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
