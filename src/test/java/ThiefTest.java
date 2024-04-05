@@ -161,5 +161,53 @@ public class ThiefTest {
         verify(mockGraphics).drawImage(eq(mockImage4), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
     }
 
+    @Test
+    void testSetPositionUpdatesThiefCoordinates() {
+        int newX = 200;
+        int newY = 300;
+        thief.setPosition(newX, newY);
+
+        // Assert: Verify that the thief's position is updated correctly
+        assertEquals(newX, thief.getWorldPosX(), "Thief's X position should be updated to the new value");
+        assertEquals(newY, thief.getWorldPosY(), "Thief's Y position should be updated to the new value");
+    }
+
+    @Test
+    void testApplyDirectionToPositionMovesThiefCorrectly() {
+        // Arrange
+        int originalX = thief.getWorldPosX();
+        int originalY = thief.getWorldPosY();
+        int speed = thief.getSpeed();
+
+        // Act & Assert - Move UP
+        thief.setDirection(Direction.UP);
+        thief.update(); // Assuming update calls applyDirectionToPosition
+        Assertions.assertEquals(originalY - speed, thief.getWorldPosY(), "Thief should move up by its speed amount");
+
+        // Reset position
+        thief.setPosition(originalX, originalY);
+
+        // DOWN
+        thief.setDirection(Direction.DOWN);
+        thief.update();
+        Assertions.assertEquals(originalY + speed, thief.getWorldPosY(), "Thief should move down by its speed amount");
+
+        // Reset position
+        thief.setPosition(originalX, originalY);
+
+        // LEFT
+        thief.setDirection(Direction.LEFT);
+        thief.update();
+        Assertions.assertEquals(originalX - speed, thief.getWorldPosX(), "Thief should move left by its speed amount");
+
+        // Reset position
+        thief.setPosition(originalX, originalY);
+
+        // RIGHT
+        thief.setDirection(Direction.RIGHT);
+        thief.update();
+        Assertions.assertEquals(originalX + speed, thief.getWorldPosX(), "Thief should move right by its speed amount");
+    }
+
 
 }
