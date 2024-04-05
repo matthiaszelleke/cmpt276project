@@ -1,6 +1,6 @@
-package com.sfu.group4.Entity;
+package com.sfu.group4.main;
 
-import com.sfu.group4.Entity.ImageLoader;
+import com.sfu.group4.main.ImageLoader;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

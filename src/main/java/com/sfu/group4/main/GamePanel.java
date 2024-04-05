@@ -12,7 +12,6 @@ import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.tile.tilemanager;
-import com.sfu.group4.main.Sound;
 
 /**
  * The main panel where the game is controlled. It handles game initialization,
@@ -40,6 +39,8 @@ public class GamePanel extends JPanel implements Runnable{
     Thread gameThread;
 
     KeyHandler keyH = new KeyHandler(this);
+
+    private final ImageLoader imageLoader = new FileImageLoader();
 
     public Player  player = new Player(this,keyH);
 
@@ -326,7 +327,11 @@ public class GamePanel extends JPanel implements Runnable{
         sound.stop();
     }
 
-        public CollisionChecker getCk(){
+    public CollisionChecker getCk(){
         return this.ck;
+    }
+
+    public ImageLoader getLoader(){
+        return this.imageLoader;
     }
 }
