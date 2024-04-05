@@ -11,6 +11,8 @@ import javax.swing.JPanel;
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.*;
+import com.sfu.group4.resLoader.FileImageLoader;
+import com.sfu.group4.resLoader.ImageLoader;
 import com.sfu.group4.tile.tilemanager;
 
 /**
