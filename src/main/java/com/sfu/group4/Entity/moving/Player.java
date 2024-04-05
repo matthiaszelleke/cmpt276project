@@ -7,7 +7,6 @@ import java.io.IOException;
 
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.Direction;
-import com.sfu.group4.main.ImageLoader;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.KeyHandler;
 

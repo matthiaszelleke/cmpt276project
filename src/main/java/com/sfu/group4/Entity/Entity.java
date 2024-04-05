@@ -1,7 +1,7 @@
 package com.sfu.group4.Entity;
 
 import com.sfu.group4.main.GamePanel;
-import com.sfu.group4.main.ImageLoader;
+import com.sfu.group4.resLoader.ImageLoader;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
