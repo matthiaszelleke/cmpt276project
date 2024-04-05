@@ -209,5 +209,25 @@ public class ThiefTest {
         Assertions.assertEquals(originalX + speed, thief.getWorldPosX(), "Thief should move right by its speed amount");
     }
 
+    @Test
+    void findAlternativeDirectionAvoidsCollision() {
+        // Configure the mock to simulate a collision for a specific direction
+        doAnswer(invocation -> {
+            Entity entity = invocation.getArgument(0);
+            // Simulate a collision when the entity is moving UP
+            if (entity.getDirection() == Direction.UP) {
+                entity.setCollisionOn(true);
+            }
+            return null;
+        }).when(mockCollisionChecker).checkTile(any(Entity.class));
+
+        // Set the thief's direction to UP and trigger the update process
+        thief.setDirection(Direction.UP);
+        thief.update(); // This should internally attempt to find an alternative direction
+
+        // Assert that the direction is changed from UP to avoid collision
+        assertNotEquals(Direction.UP, thief.getDirection(), "Thief should find an alternative direction to avoid collision.");
+    }
+
 
 }
