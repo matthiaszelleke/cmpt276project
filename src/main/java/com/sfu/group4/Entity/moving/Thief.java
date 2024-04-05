@@ -1,5 +1,6 @@
 package com.sfu.group4.Entity.moving;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Arrays;
@@ -188,12 +189,6 @@ public class Thief extends Entity{
                 if (alternativeDirection != null) {
                     // Apply the alternative direction if found
                     applyDirectionToPosition(alternativeDirection);
-                    gp.getCk().checkTile(this);
-                    if(isCollisionOn() || checkCollisionWithOtherThieves()) {
-                        // Revert to original position if still colliding
-                        setWorldPosX(originalX);
-                        setWorldPosY(originalY);
-                    }
                 } else {
                     // Revert to original position if no alternative direction found
                     setWorldPosX(originalX);
@@ -260,32 +255,34 @@ public class Thief extends Entity{
      */
     private Direction findAlternativeDirection() {
         // Convert the array of directions to a list for easy manipulation
-        List<Direction> directions = Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT);
+        List<Direction> directions = new ArrayList<>(Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT));
+        directions.remove(this.direction);
 
         // Shuffle the list to randomize the order of directions
         Collections.shuffle(directions);
 
+        // No need to shuffle since we're checking all remaining directions
         for (Direction possibleDirection : directions) {
-            // Check if this direction is different from the current one
-            if (possibleDirection != this.direction) {
-                int tempX = this.getWorldPosX();
-                int tempY = this.getWorldPosY();
-                // Temporarily apply this direction
-                applyDirectionToPosition(possibleDirection);
-                gp.getCk().checkTile(this);
-                // Revert position after check
-                setWorldPosX(tempX);
-                setWorldPosY(tempY);
+            int originalX = getWorldPosX();
+            int originalY = getWorldPosY();
 
-                // If no collision, this direction is a viable alternative
-                if (!isCollisionOn()) {
-                    return possibleDirection;
-                }
+            // Temporarily apply this direction
+            applyDirectionToPosition(possibleDirection);
+            // Check for collision
+            gp.getCk().checkTile(this);
+
+            // Revert to the original position
+            setWorldPosX(originalX);
+            setWorldPosY(originalY);
+
+            // If no collision, this direction is a viable alternative
+            if (!isCollisionOn() && !checkCollisionWithOtherThieves()) {
+                return possibleDirection;
             }
         }
-        // Return null if no alternative direction is found
         return null;
     }
+
     /**
      * Sets the Thief's position in the game world. This is specifically used to
      * instantiate thieves at correct position when playing again
