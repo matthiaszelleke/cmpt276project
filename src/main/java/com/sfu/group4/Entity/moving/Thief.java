@@ -10,10 +10,9 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
-import javax.imageio.ImageIO;
-
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.Direction;
+import com.sfu.group4.main.ImageLoader;
 import com.sfu.group4.main.GamePanel;
 
 /**
@@ -50,7 +49,8 @@ public class Thief extends Entity{
      * @param startY The initial Y-coordinate of the Thief in the game world.
      * @param speed The speed at which the Thief moves(slower than player).
      */
-    public Thief(GamePanel gp, Player player, List<Thief> allThieves,int startX, int startY, int speed){
+    public Thief(GamePanel gp, Player player, List<Thief> allThieves, int startX, int startY, int speed){
+        super(gp);
         this.allThieves = allThieves;
         allThieves.add(this);
         //setup thief
@@ -87,14 +87,14 @@ public class Thief extends Entity{
      */
     public void getThiefImage(){
         try{
-            up1 = ImageIO.read(this.getClass().getResource("/thief/up1.png"));
-            up2 = ImageIO.read(this.getClass().getResource("/thief/up2.png"));
-            down1 = ImageIO.read(this.getClass().getResource("/thief/down1.png"));
-            down2 = ImageIO.read(this.getClass().getResource("/thief/down2.png"));
-            left1 = ImageIO.read(this.getClass().getResource("/thief/left1.png"));
-            left2 = ImageIO.read(this.getClass().getResource("/thief/left2.png"));  
-            right1 = ImageIO.read(this.getClass().getResource("/thief/right1.png"));
-            right2 = ImageIO.read(this.getClass().getResource("/thief/right2.png"));
+            up1 = this.imageLoader.loadImage("/thief/up1.png");
+            up2 = this.imageLoader.loadImage("/thief/up2.png");
+            down1 = this.imageLoader.loadImage("/thief/down1.png");
+            down2 = this.imageLoader.loadImage("/thief/down2.png");
+            left1 = this.imageLoader.loadImage("/thief/left1.png");
+            left2 = this.imageLoader.loadImage("/thief/left2.png");
+            right1 = this.imageLoader.loadImage("/thief/right1.png");
+            right2 = this.imageLoader.loadImage("/thief/right2.png");
         }catch(IOException e){
             e.printStackTrace();
         }

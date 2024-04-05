@@ -5,10 +5,9 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
-import javax.imageio.ImageIO;
-
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.Direction;
+import com.sfu.group4.main.ImageLoader;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.KeyHandler;
 
@@ -45,7 +44,7 @@ public class Player extends Entity {
      * @param keyH The key handler for processing input
      */
     public Player(GamePanel gp, KeyHandler keyH) {
-        this.gp = gp;
+        super(gp);
         this.keyH = keyH;
 
         this.score = 0; // initialize score as 0
@@ -185,14 +184,14 @@ public class Player extends Entity {
      */
     public void getPlayerImage() {
         try {
-            up1 = ImageIO.read(this.getClass().getResource("/player/up1.png"));
-            up2 = ImageIO.read(this.getClass().getResource("/player/up2.png"));
-            down1 = ImageIO.read(this.getClass().getResource("/player/down1.png")); 
-            down2 = ImageIO.read(this.getClass().getResource("/player/down2.png"));
-            left1 = ImageIO.read(this.getClass().getResource("/player/left1.png"));
-            left2 = ImageIO.read(this.getClass().getResource("/player/left2.png"));
-            right1 = ImageIO.read(this.getClass().getResource("/player/right1.png"));
-            right2 = ImageIO.read(this.getClass().getResource("/player/right2.png"));
+            up1 = imageLoader.loadImage("/player/up1.png");
+            up2 = imageLoader.loadImage("/player/up2.png");
+            down1 = imageLoader.loadImage("/player/down1.png");
+            down2 = imageLoader.loadImage("/player/down2.png");
+            left1 = imageLoader.loadImage("/player/left1.png");
+            left2 = imageLoader.loadImage("/player/left2.png");
+            right1 = imageLoader.loadImage("/player/right1.png");
+            right2 =  imageLoader.loadImage("/player/right2.png");
 
         } catch (IOException e) {
             e.printStackTrace();

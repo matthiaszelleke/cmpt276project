@@ -42,7 +42,7 @@ public class Punishment extends Entity {
      * @param imagePath The path to the image file for the punishment's visual representation.
      */
     public Punishment(GamePanel gp, int worldX, int worldY, String imagePath){
-        this.gp = gp;
+        super(gp);
         setWorldPosY(worldY);
         setWorldPosX(worldX);
         this.imagePath = imagePath;
@@ -58,7 +58,7 @@ public class Punishment extends Entity {
         solidArea = new Rectangle(0, 0, gp.tileSize, gp.tileSize);
 
         try {
-            up1 = ImageIO.read(this.getClass().getResource(imagePath));
+            up1 = this.imageLoader.loadImage(imagePath);
         } catch (IOException e) {
             e.printStackTrace();
         }
