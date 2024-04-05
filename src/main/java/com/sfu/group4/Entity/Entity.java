@@ -1,6 +1,7 @@
 package com.sfu.group4.Entity;
 
 import com.sfu.group4.main.GamePanel;
+import com.sfu.group4.main.ImageLoader;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -22,6 +23,8 @@ public abstract class Entity {
      * This allows entities to access and interact with the wider game context.
      */
     protected GamePanel gp;
+
+    protected ImageLoader imageLoader;
 
     /**
      * The speed at which the entity moves.
@@ -58,6 +61,11 @@ public abstract class Entity {
      * The index of the initial sprite to display from an animation sequence.
      */
     public int spriteNum = 1;
+
+    public Entity(GamePanel gp){
+        this.gp = gp;
+        this.imageLoader = this.gp.getLoader();
+    }
 
     /**
      * Returns the current direction the entity is facing
