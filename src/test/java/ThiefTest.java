@@ -3,6 +3,7 @@ import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.main.CollisionChecker;
+import com.sfu.group4.main.ImageLoader;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,34 +11,42 @@ import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.sfu.group4.main.GamePanel;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ThiefTest {
 
-    private Thief thief;
+    @Mock
     private GamePanel mockGamePanel;
+    @Mock
     private Player mockPlayer;
-    private List<Thief> thievesList;
+    @Mock
+    private ImageLoader mockImageLoader;
+    @Mock
+    private Graphics2D mockGraphics;
+    @Mock
+    private BufferedImage mockImage;
 
+    @Mock
+    CollisionChecker mockCollisionChecker;
+    private List<Thief> thievesList;
+    private Thief thief;
 
     @BeforeEach
-    void setUp() {
-        mockGamePanel = mock(GamePanel.class);
-        CollisionChecker mockCollisionChecker = mock(CollisionChecker.class);
-        mockPlayer = mock(Player.class);
-        thievesList = new ArrayList<>();
+    void setUp() throws IOException {
+        MockitoAnnotations.openMocks(this);
 
-
-        // Ensure when the CollisionChecker is accessed, the mock is returned
+        when(mockGamePanel.getLoader()).thenReturn(mockImageLoader);
+        when(mockImageLoader.loadImage(anyString())).thenReturn(mockImage);
         when(mockGamePanel.getCk()).thenReturn(mockCollisionChecker);
 
-        // Mock any methods on mockCollisionChecker if needed
-        doNothing().when(mockCollisionChecker).checkTile(any(Entity.class));
-
+        thievesList = new ArrayList<>();
         thief = new Thief(mockGamePanel, mockPlayer, thievesList, 100, 100, 5);
     }
 
@@ -69,5 +78,88 @@ public class ThiefTest {
         Assertions.assertFalse(thief.checkCollisionWithOtherThieves(),
                 "Thief should not detect collision with another thief");
     }
+
+    @Test
+    void testThiefImageLoading() {
+        // This test assumes getThiefImage method does not throw exception
+        Assertions.assertDoesNotThrow(() -> thief.getThiefImage(),
+                "Loading thief images should not throw an exception");
+    }
+    @Test
+    void testDrawMethodCallsGraphicsDrawImageWithSprite_1() throws IOException {
+        // Mock different images for spriteNum 1 and 2
+        BufferedImage mockImage1 = mock(BufferedImage.class);
+        BufferedImage mockImage2 = mock(BufferedImage.class);
+        BufferedImage mockImage3 = mock(BufferedImage.class);
+        BufferedImage mockImage4 = mock(BufferedImage.class);
+
+        // Configure mockImageLoader to return different images based on the sprite path
+        when(mockImageLoader.loadImage("/thief/up1.png")).thenReturn(mockImage1);
+        when(mockImageLoader.loadImage("/thief/down1.png")).thenReturn(mockImage2);
+        when(mockImageLoader.loadImage("/thief/left1.png")).thenReturn(mockImage3);
+        when(mockImageLoader.loadImage("/thief/right1.png")).thenReturn(mockImage4);
+
+        // Update thief to load images with mock loader
+        thief.getThiefImage();
+
+        // Test drawing with spriteNum = 1
+        thief.setDirection(Direction.UP);
+        thief.spriteNum = 1;
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage1), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+
+        thief.setDirection(Direction.DOWN);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage2), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+        thief.setDirection(Direction.LEFT);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage3), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+
+        thief.setDirection(Direction.RIGHT);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage4), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+    }
+
+    @Test
+    void testDrawMethodCallsGraphicsDrawImageWithSprite_2() throws IOException {
+        // Mock different images for spriteNum 2
+        BufferedImage mockImage1 = mock(BufferedImage.class);
+        BufferedImage mockImage2 = mock(BufferedImage.class);
+        BufferedImage mockImage3 = mock(BufferedImage.class);
+        BufferedImage mockImage4 = mock(BufferedImage.class);
+
+        // Configure mockImageLoader to return different images based on the sprite path
+        when(mockImageLoader.loadImage("/thief/up2.png")).thenReturn(mockImage1);
+        when(mockImageLoader.loadImage("/thief/down2.png")).thenReturn(mockImage2);
+        when(mockImageLoader.loadImage("/thief/left2.png")).thenReturn(mockImage3);
+        when(mockImageLoader.loadImage("/thief/right2.png")).thenReturn(mockImage4);
+
+        // Update thief to load images with mock loader
+        thief.getThiefImage();
+
+        // Test drawing with spriteNum = 2
+        thief.setDirection(Direction.UP);
+        thief.spriteNum = 2;
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage1), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+
+        thief.setDirection(Direction.DOWN);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage2), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+        thief.setDirection(Direction.LEFT);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage3), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+
+        thief.setDirection(Direction.RIGHT);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage4), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+    }
+
 
 }
