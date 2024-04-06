@@ -23,7 +23,7 @@ public class ScoreboardManager {
     /**
      * Path to the CSV file where game scores are saved.
      */
-    private static final String scoresFile = "scores.csv";
+    private static final String scoresFile = "src/main/java/res/scores/scores.csv";
 
     public static boolean scoresFileExists() {
         File file = new File(scoresFile);
@@ -44,7 +44,7 @@ public class ScoreboardManager {
      *
      * @param statistics The list of {@link Statistic} objects representing individual game scores and times.
      */
-    public static void saveScores(ArrayList<Statistic> statistics) {
+    public static void saveScore(Statistic statistic) {
         BufferedWriter bufferedWriter = null;
 
         try {
@@ -52,8 +52,9 @@ public class ScoreboardManager {
 
             if (times < 1) {
                 //save score in this format in csv, dont overwrite the file
-                Statistic mostRecentStatistic = statistics.get(statistics.size()-1);
-                bufferedWriter.write(mostRecentStatistic.getScore() + "," + mostRecentStatistic.getTime() + "\n");
+                bufferedWriter.write(statistic.getScore() + "," + statistic.getTime());
+                bufferedWriter.newLine();
+                bufferedWriter.flush();
                 times++;
             }
         } catch (IOException e) { //if there's an issue writing to the file

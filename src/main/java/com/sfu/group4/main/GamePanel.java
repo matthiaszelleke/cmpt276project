@@ -11,6 +11,11 @@ import javax.swing.JPanel;
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.*;
+import com.sfu.group4.Screens.EndScreen;
+import com.sfu.group4.Screens.PauseScreen;
+import com.sfu.group4.Screens.PlayScreen;
+import com.sfu.group4.Screens.Screen;
+import com.sfu.group4.Screens.TitleScreen;
 import com.sfu.group4.resLoader.FileImageLoader;
 import com.sfu.group4.resLoader.ImageLoader;
 import com.sfu.group4.tile.tilemanager;
@@ -53,7 +58,7 @@ public class GamePanel extends JPanel implements Runnable{
     Thief thief1 = new Thief(this, player, allThieves, 300, 300, 1);
     Thief thief2 = new Thief(this, player, allThieves, 700, 200, 1);
 
-    boolean thiefCaughtPlayer = false;
+    public boolean thiefCaughtPlayer = false;
 
     public ArrayList<Punishment> punishments = new ArrayList<>();
 
@@ -67,13 +72,16 @@ public class GamePanel extends JPanel implements Runnable{
 
     private CollisionChecker ck = new CollisionChecker(this);
 
-    public Screens screen = new Screens(this);
+    public TitleScreen titleScreen;
+    public PlayScreen playScreen;
+    public EndScreen endScreen;
+    public PauseScreen pauseScreen;
 
     public Timer timer = new Timer(this);
 
     public Sound sound = new Sound();
 
-    int maxNumOfStatistics = 3;
+    public int maxNumOfStatistics = 3;
 
     public ArrayList<Statistic> mostRecentStatistics = new ArrayList<>(maxNumOfStatistics);
 
@@ -126,7 +134,7 @@ public class GamePanel extends JPanel implements Runnable{
         diamonds.clear();
         tileM.loadMap();
         timer.playTime = 0;
-        Screens.rewardsLeft = goldCoins.size();
+        Screen.rewardsLeft = goldCoins.size();
         thief1.setPosition(300, 300);
         thief2.setPosition(700, 200); 
         gameState = 1;
@@ -199,15 +207,20 @@ public class GamePanel extends JPanel implements Runnable{
 
         Graphics2D g2 = (Graphics2D)g;
 
+        titleScreen = new TitleScreen(this, g2);
+        playScreen = new PlayScreen(this, g2);
+        endScreen = new EndScreen(this, g2);
+        pauseScreen = new PauseScreen(this, g2);
+
         if(gameState == 1){
-            screen.draw(g2);
+            titleScreen.draw();
         }
         else if(gameState == 3){
             //set the background to be white
             g2.setColor(Color.WHITE);
             g2.fillRect(0, 0, getWidth(), getHeight());
 
-            screen.draw(g2);
+            endScreen.draw();
         }
 
         else{
@@ -236,11 +249,14 @@ public class GamePanel extends JPanel implements Runnable{
 
             player.draw(g2);
         
-            screen.draw(g2);
+            if (gameState == 4) {
+                pauseScreen.draw();
+            } else if (gameState == 2) {
+                playScreen.draw();
+            }
 
             timer.draw(g2);
     
-
             thief1.draw(g2);
 
             thief2.draw(g2);
@@ -322,7 +338,7 @@ public class GamePanel extends JPanel implements Runnable{
     }
 
     private void endPointUpdate(){
-        if(player.checkCollisionWith(endPoint) && Screens.rewardsLeft == 0){
+        if(player.checkCollisionWith(endPoint) && Screen.rewardsLeft == 0){
             sound.setFile(5); // For game over
             sound.play();
             gameState = 3;
