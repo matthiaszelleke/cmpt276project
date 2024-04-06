@@ -177,67 +177,13 @@ public class GamePanel extends JPanel implements Runnable{
         if(gameState == 2){
             player.update();
             thief1.update();
-            if (player.checkCollisionWith(thief1) || player.checkCollisionWith(thief2)){
-                sound.setFile(2); // For game over
-                sound.play();
-                gameState = 3;
-                thiefCaughtPlayer = true;
-                sound.setFile(0);
-                sound.stop();
-            }
-            for(Punishment punishment: punishments) {
-                if (player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()) {
-                    
-                    player.setScore(player.getScore() - punishment.getPenalty());
-                    //add a condition to check if score is negative and then end the game
-                    sound.setFile(3); // For passing through punishment
-                    sound.play();
-                    punishment.setPunishmentApplied(true);
-                }
-            }
+            thiefUpdate();
             thief2.update();
-
-            for (GoldCoin goldCoin: goldCoins){
-                if(player.checkCollisionWith(goldCoin) && !goldCoin.isCollected()){
-                    sound.setFile(1); // For collecting coins
-                    sound.play();
-                    player.setScore(player.getScore() + goldCoin.getScore());
-                    goldCoin.setCollected(true);
-                }
-            }
-
-            for (Diamond diamond: diamonds){
-
-
-                if(player.checkCollisionWith(diamond) && !diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
-                    player.setScore(player.getScore() + diamond.getScore());
-                    sound.setFile(4); // For collecting diamonds as bonus reward
-                    sound.play();
-                    diamond.setCollected(true);
-                }
-
-
-            }
-
-
-            if(player.checkCollisionWith(endPoint) && Screens.rewardsLeft == 0){
-                sound.setFile(5); // For game over
-                sound.play();
-                gameState = 3;
-                thiefCaughtPlayer = false;
-                sound.setFile(0);
-                sound.stop();
-            }
-
-            if(player.getScore() < 0){
-                sound.setFile(2); // For game over
-                sound.play();
-                gameState = 3;
-                thiefCaughtPlayer = false;
-                sound.setFile(0);
-                sound.stop();
-            }
-
+            PunishmentUpdate();   
+            goldCoinUpdate();
+            DiamondUpdate();
+            endPointUpdate();
+            scoreLessThanZeroUpdate();
 
         }
     }
@@ -264,9 +210,6 @@ public class GamePanel extends JPanel implements Runnable{
             screen.draw(g2);
         }
 
-        else if(gameState == 4){
-            
-        }
         else{
         
             tileM.draw(g2);
@@ -284,13 +227,9 @@ public class GamePanel extends JPanel implements Runnable{
             }
 
             for(Diamond diamond: diamonds){
-                
-
                 if (!diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
                 diamond.draw(g2);
                 }
-
-                
             }
 
             endPoint.draw(g2);
@@ -336,4 +275,87 @@ public class GamePanel extends JPanel implements Runnable{
     public ImageLoader getLoader(){
         return this.imageLoader;
     }
+
+    private void goldCoinUpdate(){
+        
+        for (GoldCoin goldCoin: goldCoins){
+            if(player.checkCollisionWith(goldCoin) && !goldCoin.isCollected()){
+                sound.setFile(1); // For collecting coins
+                sound.play();
+                player.setScore(player.getScore() + goldCoin.getScore());
+                goldCoin.setCollected(true);
+            }
+        }
+
+    }
+
+    private void DiamondUpdate(){
+
+        for (Diamond diamond: diamonds){
+
+
+            if(player.checkCollisionWith(diamond) && !diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
+                player.setScore(player.getScore() + diamond.getScore());
+                sound.setFile(4); // For collecting diamonds as bonus reward
+                sound.play();
+                diamond.setCollected(true);
+            }
+
+
+        }
+
+
+    }
+
+    private void PunishmentUpdate(){
+        for(Punishment punishment: punishments) {
+            if (player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()) {
+                
+                player.setScore(player.getScore() - punishment.getPenalty());
+                //add a condition to check if score is negative and then end the game
+                sound.setFile(3); // For passing through punishment
+                sound.play();
+                punishment.setPunishmentApplied(true);
+            }
+        }
+
+    }
+
+    private void endPointUpdate(){
+        if(player.checkCollisionWith(endPoint) && Screens.rewardsLeft == 0){
+            sound.setFile(5); // For game over
+            sound.play();
+            gameState = 3;
+            thiefCaughtPlayer = false;
+            sound.setFile(0);
+            sound.stop();
+        }
+
+
+    }
+
+    private void scoreLessThanZeroUpdate(){
+        if(player.getScore() < 0){
+            sound.setFile(2); // For game over
+            sound.play();
+            gameState = 3;
+            thiefCaughtPlayer = false;
+            sound.setFile(0);
+            sound.stop();
+        }
+
+    }
+
+    private void thiefUpdate(){
+        if (player.checkCollisionWith(thief1) || player.checkCollisionWith(thief2)){
+            sound.setFile(2); // For game over
+            sound.play();
+            gameState = 3;
+            thiefCaughtPlayer = true;
+            sound.setFile(0);
+            sound.stop();
+        }
+    }
+
+    
 }
