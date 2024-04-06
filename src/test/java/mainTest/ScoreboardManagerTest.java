@@ -1,3 +1,4 @@
+package mainTest;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.ScoreboardManager;
 import com.sfu.group4.main.Statistic;
@@ -24,6 +25,7 @@ public class ScoreboardManagerTest {
     private String scoresFile;
     private BufferedReader bufferedReader;
     private BufferedWriter bufferedWriter;
+    private FileWriter fileWriter;
     private ArrayList<String> expectedCsvLines;
     private ArrayList<String> resultCsvLines;
     private ArrayList<Statistic> resultCsvStatistics;
@@ -36,6 +38,10 @@ public class ScoreboardManagerTest {
         try {
             bufferedReader = new BufferedReader(new FileReader(scoresFile));
             bufferedWriter = new BufferedWriter(new FileWriter(scoresFile, true));
+            fileWriter = new FileWriter(scoresFile);
+
+            fileWriter.write("");
+            fileWriter.close();
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {

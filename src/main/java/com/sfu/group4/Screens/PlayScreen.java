@@ -15,7 +15,7 @@ public class PlayScreen extends Screen {
     public void draw() {
         g2.setColor(Color.WHITE);
         g2.setFont(FontFactory.createFont(20));
-        g2.drawString("Score = "+ gp.player.score,25,35);
+        g2.drawString("Score = "+ gp.player.getScore(),25,35);
         g2.drawString("Coins Remaining: " + rewardsLeft, 25,65 );
 
         for(int i = 0; i < gp.goldCoins.size(); i++){

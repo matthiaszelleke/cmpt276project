@@ -11,7 +11,11 @@ public class Statistic {
 
     public Statistic(int score, double time) {
         this.score = score;
-        this.time = time;
+        if (time >= 0) {
+            this.time = time;
+        } else {
+            this.time = 0;
+        }
     }
 
     public void setScore(int score) {
@@ -23,7 +27,11 @@ public class Statistic {
     }
 
     public void setTime(double time) {
-        this.time = time;
+        if (time >= 0) {
+            this.time = time;
+        } else {
+            this.time = 0;
+        }
     }
 
     public double getTime() {
