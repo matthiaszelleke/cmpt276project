@@ -1,8 +1,6 @@
 target
 target/*
 **/.DS_Store
-<<<<<<< HEAD
 .vscode
 .vscode/*
-=======
->>>>>>> refs/remotes/origin/Matthias-Zelleke
+scores.csv

@@ -1,0 +1,235 @@
+package EntityTest.movingTest;
+
+import com.sfu.group4.Entity.Direction;
+import com.sfu.group4.Entity.Entity;
+import com.sfu.group4.Entity.moving.Player;
+import com.sfu.group4.Entity.moving.Thief;
+import com.sfu.group4.main.CollisionChecker;
+import com.sfu.group4.resLoader.ImageLoader;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.sfu.group4.main.GamePanel;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ThiefTest {
+
+    @Mock
+    private GamePanel mockGamePanel;
+    @Mock
+    private Player mockPlayer;
+    @Mock
+    private ImageLoader mockImageLoader;
+    @Mock
+    private Graphics2D mockGraphics;
+    @Mock
+    private BufferedImage mockImage;
+
+    @Mock
+    CollisionChecker mockCollisionChecker;
+    private List<Thief> thievesList;
+    private Thief thief;
+
+    @BeforeEach
+    void setUp() throws IOException {
+        MockitoAnnotations.openMocks(this);
+
+        when(mockGamePanel.getLoader()).thenReturn(mockImageLoader);
+        when(mockImageLoader.loadImage(anyString())).thenReturn(mockImage);
+        when(mockGamePanel.getCk()).thenReturn(mockCollisionChecker);
+
+        thievesList = new ArrayList<>();
+        thief = new Thief(mockGamePanel, mockPlayer, thievesList, 100, 100, 5);
+    }
+
+    @Test
+    void testDirectionChangeTowardsPlayer() {
+        // Set up player's position to simulate different scenarios
+        when(mockPlayer.getWorldPosX()).thenReturn(120);
+        when(mockPlayer.getWorldPosY()).thenReturn(100);
+
+        // Force the thief to update its direction towards the player
+        thief.update();
+
+        // Verify the thief's new direction is towards the player
+        Assertions.assertEquals(Direction.RIGHT, thief.getDirection(),
+                "Thief should move RIGHT towards the player");
+    }
+
+    @Test
+    void testCollisionWithOtherThieves() {
+        // Add another thief in the same position to simulate collision
+        Thief collidingThief = new Thief(mockGamePanel, mockPlayer, thievesList, 100, 100, 5);
+        Assertions.assertTrue(thief.checkCollisionWithOtherThieves(),
+                "Thief should detect collision with another thief");
+    }
+    @Test
+    void testNoCollisionWithOtherThieves() {
+        // Add another thief in the same position to simulate collision
+        Thief collidingThief = new Thief(mockGamePanel, mockPlayer, thievesList, 200, 100, 5);
+        Assertions.assertFalse(thief.checkCollisionWithOtherThieves(),
+                "Thief should not detect collision with another thief");
+    }
+
+    @Test
+    void testThiefImageLoading() {
+        // This test assumes getThiefImage method does not throw exception
+        Assertions.assertDoesNotThrow(() -> thief.getThiefImage(),
+                "Loading thief images should not throw an exception");
+    }
+    @Test
+    void testDrawMethodCallsGraphicsDrawImageWithSprite_1() throws IOException {
+        // Mock different images for spriteNum 1 and 2
+        BufferedImage mockImage1 = mock(BufferedImage.class);
+        BufferedImage mockImage2 = mock(BufferedImage.class);
+        BufferedImage mockImage3 = mock(BufferedImage.class);
+        BufferedImage mockImage4 = mock(BufferedImage.class);
+
+        // Configure mockImageLoader to return different images based on the sprite path
+        when(mockImageLoader.loadImage("/thief/up1.png")).thenReturn(mockImage1);
+        when(mockImageLoader.loadImage("/thief/down1.png")).thenReturn(mockImage2);
+        when(mockImageLoader.loadImage("/thief/left1.png")).thenReturn(mockImage3);
+        when(mockImageLoader.loadImage("/thief/right1.png")).thenReturn(mockImage4);
+
+        // Update thief to load images with mock loader
+        thief.getThiefImage();
+
+        // Test drawing with spriteNum = 1
+        thief.setDirection(Direction.UP);
+        thief.spriteNum = 1;
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage1), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+
+        thief.setDirection(Direction.DOWN);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage2), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+        thief.setDirection(Direction.LEFT);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage3), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+
+        thief.setDirection(Direction.RIGHT);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage4), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+    }
+
+    @Test
+    void testDrawMethodCallsGraphicsDrawImageWithSprite_2() throws IOException {
+        // Mock different images for spriteNum 2
+        BufferedImage mockImage1 = mock(BufferedImage.class);
+        BufferedImage mockImage2 = mock(BufferedImage.class);
+        BufferedImage mockImage3 = mock(BufferedImage.class);
+        BufferedImage mockImage4 = mock(BufferedImage.class);
+
+        // Configure mockImageLoader to return different images based on the sprite path
+        when(mockImageLoader.loadImage("/thief/up2.png")).thenReturn(mockImage1);
+        when(mockImageLoader.loadImage("/thief/down2.png")).thenReturn(mockImage2);
+        when(mockImageLoader.loadImage("/thief/left2.png")).thenReturn(mockImage3);
+        when(mockImageLoader.loadImage("/thief/right2.png")).thenReturn(mockImage4);
+
+        // Update thief to load images with mock loader
+        thief.getThiefImage();
+
+        // Test drawing with spriteNum = 2
+        thief.setDirection(Direction.UP);
+        thief.spriteNum = 2;
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage1), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+
+        thief.setDirection(Direction.DOWN);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage2), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+        thief.setDirection(Direction.LEFT);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage3), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+
+
+        thief.setDirection(Direction.RIGHT);
+        thief.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage4), anyInt(), anyInt(), eq(mockGamePanel.tileSize), eq(mockGamePanel.tileSize), any());
+    }
+
+    @Test
+    void testSetPositionUpdatesThiefCoordinates() {
+        int newX = 200;
+        int newY = 300;
+        thief.setPosition(newX, newY);
+
+        // Assert: Verify that the thief's position is updated correctly
+        assertEquals(newX, thief.getWorldPosX(), "Thief's X position should be updated to the new value");
+        assertEquals(newY, thief.getWorldPosY(), "Thief's Y position should be updated to the new value");
+    }
+
+    @Test
+    void testApplyDirectionToPositionMovesThiefCorrectly() {
+        // Arrange
+        int originalX = thief.getWorldPosX();
+        int originalY = thief.getWorldPosY();
+        int speed = thief.getSpeed();
+
+        // Act & Assert - Move UP
+        thief.setDirection(Direction.UP);
+        thief.update(); // Assuming update calls applyDirectionToPosition
+        Assertions.assertEquals(originalY - speed, thief.getWorldPosY(), "Thief should move up by its speed amount");
+
+        // Reset position
+        thief.setPosition(originalX, originalY);
+
+        // DOWN
+        thief.setDirection(Direction.DOWN);
+        thief.update();
+        Assertions.assertEquals(originalY + speed, thief.getWorldPosY(), "Thief should move down by its speed amount");
+
+        // Reset position
+        thief.setPosition(originalX, originalY);
+
+        // LEFT
+        thief.setDirection(Direction.LEFT);
+        thief.update();
+        Assertions.assertEquals(originalX - speed, thief.getWorldPosX(), "Thief should move left by its speed amount");
+
+        // Reset position
+        thief.setPosition(originalX, originalY);
+
+        // RIGHT
+        thief.setDirection(Direction.RIGHT);
+        thief.update();
+        Assertions.assertEquals(originalX + speed, thief.getWorldPosX(), "Thief should move right by its speed amount");
+    }
+
+    @Test
+    void findAlternativeDirectionAvoidsCollision() {
+        // Configure the mock to simulate a collision for a specific direction
+        doAnswer(invocation -> {
+            Entity entity = invocation.getArgument(0);
+            // Simulate a collision when the entity is moving UP
+            if (entity.getDirection() == Direction.UP) {
+                entity.setCollisionOn(true);
+            }
+            return null;
+        }).when(mockCollisionChecker).checkTile(any(Entity.class));
+
+        // Set the thief's direction to UP and trigger the update process
+        thief.setDirection(Direction.UP);
+        thief.update(); // This should internally attempt to find an alternative direction
+
+        // Assert that the direction is changed from UP to avoid collision
+        assertNotEquals(Direction.UP, thief.getDirection(), "Thief should find an alternative direction to avoid collision.");
+    }
+
+
+}

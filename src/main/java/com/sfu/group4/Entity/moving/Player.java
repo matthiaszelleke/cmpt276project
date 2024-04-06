@@ -3,33 +3,50 @@ package com.sfu.group4.Entity.moving;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
-
-import javax.imageio.ImageIO;
 
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.Direction;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.KeyHandler;
 
+/**
+ * Represents the player character in the game, handling input, movement,
+ * animation, and collision detection.
+ * <p>
+ * The player responds to keyboard inputs for movement
+ * and displays the appropriate sprite based on the direction and movement state.
+ * </p>
+ */
 public class Player extends Entity {
 
-    // for game usage
-    GamePanel gp;
+    /**
+     * Key handler for processing player input.
+     */
     KeyHandler keyH;
 
+    /**
+     * Horizontal and vertical screen positions used to draw the player at the center of the screen.
+     */
     public final int screenX;
     public final int screenY;
 
-    public int score;
+    /**
+     * The player's score.
+     */
+    private int score;
 
+    /**
+     * Constructs a Player instance, initializing key components for player control and representation.
+     *
+     * @param gp The main game panel
+     * @param keyH The key handler for processing input
+     */
     public Player(GamePanel gp, KeyHandler keyH) {
-        // setup player
-        this.gp = gp;
+        super(gp);
         this.keyH = keyH;
 
-        this.score = 0; // initialize score is 0
+        this.score = 0; // initialize score as 0
 
         solidArea = new Rectangle();
         solidArea.x = 9;
@@ -41,36 +58,38 @@ public class Player extends Entity {
         screenY = gp.screenHeight / 2 - gp.tileSize / 2;
 
         setDefaultValues(); // set player position, speed, direction
-        getPlayerImage(); // load player image, currently the default is a single image for all direaction
-                          // of the player
+        getPlayerImage(); // load player image
     }
 
+    /**
+     * Sets default values for the player's attributes.
+     */
     public void setDefaultValues() {
 
-        // set player default position
-        // at tile (2,2) on world map (near top left corner)
-        WorldPosX = 90;
-        WorldPosY = 80;
-
-        speed = 4; // set player moving speed
+        setWorldPosX(48);
+        setWorldPosY(48);
+        setSpeed(4);
         this.direction = Direction.DOWN; // set player default direction
         this.score = 0;
 
     }
 
+    /**
+     * Updates the player's state, including handling keyboard input for movement and updating sprite animation.
+     */
     public void update() {
 
         // keyboard input
         // W A S D for movement
-        if (keyH.upPressed == true || keyH.downPressed == true || keyH.leftPressed == true
-                || keyH.rightPressed == true) {
-            if (keyH.upPressed == true) {
+        if (keyH.upPressed || keyH.downPressed || keyH.leftPressed
+                || keyH.rightPressed) {
+            if (keyH.upPressed) {
                 this.direction = Direction.UP;
-            } else if (keyH.downPressed == true) {
+            } else if (keyH.downPressed) {
                 this.direction = Direction.DOWN;
-            } else if (keyH.leftPressed == true) {
+            } else if (keyH.leftPressed) {
                 this.direction = Direction.LEFT;
-            } else if (keyH.rightPressed == true) {
+            } else if (keyH.rightPressed) {
                 this.direction = Direction.RIGHT;
             }
 
@@ -88,23 +107,23 @@ public class Player extends Entity {
 
             // check collision for the player
             // if hit the wall, stop moving
-            collisionOn = false;
-            gp.ck.checkTile(this);
+            setCollisionOn(false);
+            gp.getCk().checkTile(this);
 
             // if not hit the wall, keep moving
-            if (collisionOn == false) {
+            if (!isCollisionOn()) {
                 switch (this.direction) {
                     case UP:
-                        WorldPosY -= speed;
+                        setWorldPosY(getWorldPosY() - getSpeed());
                         break;
                     case LEFT:
-                        WorldPosX -= speed;
+                        setWorldPosX(getWorldPosX() - getSpeed());
                         break;
                     case RIGHT:
-                        WorldPosX += speed;
+                        setWorldPosX(getWorldPosX() + getSpeed());
                         break;
                     case DOWN:
-                        WorldPosY += speed;
+                        setWorldPosY(getWorldPosY() + getSpeed());
                         break;
                 }
             }
@@ -113,6 +132,11 @@ public class Player extends Entity {
 
     }
 
+    /**
+     * Draws the player's current sprite on the screen based on the player's direction and animation state.
+     *
+     * @param g2 The {@link Graphics2D} object used for drawing the entity.
+     */
     public void draw(Graphics2D g2) {
 
         BufferedImage image = null;
@@ -154,27 +178,31 @@ public class Player extends Entity {
         g2.drawImage(image, screenX, screenY, gp.tileSize, gp.tileSize, null);
     }
 
+    /**
+     * Loads the player's sprite images from the resource directory.
+     */
     public void getPlayerImage() {
         try {
-            up1 = ImageIO.read(new File("src/main/java/res/player/up1.png"));
-            up2 = ImageIO.read(new File("src/main/java/res/player/up2.png"));
-            down1 = ImageIO.read(new File("src/main/java/res/player/down1.png"));
-            down2 = ImageIO.read(new File("src/main/java/res/player/down2.png"));
-            left1 = ImageIO.read(new File("src/main/java/res/player/left1.png"));
-            left2 = ImageIO.read(new File("src/main/java/res/player/left2.png"));
-            right1 = ImageIO.read(new File("src/main/java/res/player/right1.png"));
-            right2 = ImageIO.read(new File("src/main/java/res/player/right2.png"));
+            up1 = imageLoader.loadImage("/player/up1.png");
+            up2 = imageLoader.loadImage("/player/up2.png");
+            down1 = imageLoader.loadImage("/player/down1.png");
+            down2 = imageLoader.loadImage("/player/down2.png");
+            left1 = imageLoader.loadImage("/player/left1.png");
+            left2 = imageLoader.loadImage("/player/left2.png");
+            right1 = imageLoader.loadImage("/player/right1.png");
+            right2 =  imageLoader.loadImage("/player/right2.png");
 
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    public boolean checkCollisionWith(Entity entity) {
-        // Simple collision detection based on position overlap
-        Rectangle playerRect = new Rectangle(this.WorldPosX, this.WorldPosY, this.solidArea.width, this.solidArea.height);
-        Rectangle entityRect = new Rectangle(entity.WorldPosX, entity.WorldPosY, entity.solidArea.width, entity.solidArea.height);
-        // Check if the rectangles overlap
-        return playerRect.intersects(entityRect);
+    public int getScore(){
+        return this.score;
     }
+
+    public void setScore(int score){
+        this.score = score;
+    }
+
 }
