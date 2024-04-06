@@ -23,7 +23,7 @@ public class ScoreboardManager {
     /**
      * Path to the CSV file where game scores are saved.
      */
-    private static final String scoresFile = "src/main/java/res/scores/scores.csv";
+    private static final String scoresFile = "src/main/resources/scores/scores.csv";
 
     public static boolean scoresFileExists() {
         File file = new File(scoresFile);
@@ -42,7 +42,7 @@ public class ScoreboardManager {
     /**
      * Saves a list of game statistics to a CSV file, appending to existing data without overwriting.
      *
-     * @param statistics The list of {@link Statistic} objects representing individual game scores and times.
+     * @param statistic The list of {@link Statistic} objects representing individual game scores and times.
      */
     public static void saveScore(Statistic statistic) {
         BufferedWriter bufferedWriter = null;
