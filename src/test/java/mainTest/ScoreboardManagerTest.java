@@ -33,7 +33,7 @@ public class ScoreboardManagerTest {
 
     @BeforeEach
     void setup() {
-        scoresFile = "src/main/java/res/scores/scores.csv";
+        scoresFile = "src/main/resources/scores/scores.csv";
 
         try {
             bufferedReader = new BufferedReader(new FileReader(scoresFile));
