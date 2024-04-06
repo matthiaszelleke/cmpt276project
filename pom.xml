@@ -35,8 +35,8 @@
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
-      <artifactId>junit-jupiter-api</artifactId>
-      <version>5.10.2</version>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.8.0</version> <!-- Or the latest version available -->
       <scope>test</scope>
     </dependency>
   </dependencies>
