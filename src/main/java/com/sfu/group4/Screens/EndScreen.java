@@ -16,7 +16,7 @@ public class EndScreen extends Screen {
     }
 
     public void draw() {
-        if (gp.thiefCaughtPlayer || gp.player.getScore() <= 0) {
+        if (gp.getThiefCaughtPlayer() || gp.player.getScore() <= 0) {
             drawGameLost();
         } else {
             drawGameWon();
@@ -26,7 +26,7 @@ public class EndScreen extends Screen {
     public void drawGameLost() {
         drawYouLostMessage();
         
-        if (gp.thiefCaughtPlayer) {
+        if (gp.getThiefCaughtPlayer()) {
             drawThiefCaughtPlayer();
         } else if (gp.player.getScore() < 0){
             drawGotNegativeScore();
@@ -112,9 +112,9 @@ public class EndScreen extends Screen {
 
     public void drawYouWonMessage() {
         g2.setFont(FontFactory.createFont(64));
-        g2.setColor(Color.BLACK);
+        g2.setColor(Color.WHITE);
             
-        String youWonText = "You Won";
+        String youWonText = "You Won!!!";
         int x = getXforCentre(youWonText);
         int y = gp.screenHeight / 5; // Position the text a quarter down the screen
         g2.drawString(youWonText, x, y);

@@ -17,7 +17,7 @@ public abstract class Screen {
     public Screen(GamePanel gp, Graphics2D g2) {
         this.gp = gp;
         this.g2 = g2;
-        rewardsLeft = gp.goldCoins.size();
+        rewardsLeft = gp.getEntityManager().getRewards().size();
         rewardsTaken = 0;
     }
 

@@ -17,7 +17,7 @@ public class TitleScreen extends Screen {
     public void draw() {
         g2.setColor(Color.WHITE);
         g2.setFont(FontFactory.createFont(64));
-        String text = "Starving Heros Adventure";
+        String text = "! Gold Rush Escape !";
         int x = getXforCentre(text);
         int y = gp.tileSize*3;
         g2.drawString(text,x,y);
