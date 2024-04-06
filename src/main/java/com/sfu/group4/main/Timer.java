@@ -9,7 +9,7 @@ public class Timer{
     GamePanel gp;
     Font Arial_20;
     double playTime;
-    DecimalFormat dFormat = new DecimalFormat("#0.00");
+    public DecimalFormat dFormat = new DecimalFormat("#0.00");
 
     public Timer(GamePanel gp){
         this.gp = gp;

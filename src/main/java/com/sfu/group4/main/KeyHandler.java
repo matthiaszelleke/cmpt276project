@@ -26,22 +26,22 @@ public class KeyHandler implements KeyListener {
 
         if(gp.gameState == 1){
             if(code == KeyEvent.VK_W){
-                gp.screen.commandNum--;
-                if(gp.screen.commandNum < 0){
-                    gp.screen.commandNum = 1;
+                gp.titleScreen.commandNum--;
+                if(gp.titleScreen.commandNum < 0){
+                    gp.titleScreen.commandNum = 1;
                 }
             }
             if(code == KeyEvent.VK_S){
-                gp.screen.commandNum++;
-                if(gp.screen.commandNum > 1){
-                    gp.screen.commandNum = 0;
+                gp.titleScreen.commandNum++;
+                if(gp.titleScreen.commandNum > 1){
+                    gp.titleScreen.commandNum = 0;
                 }
             }
             if(code == KeyEvent.VK_ENTER){
-                if(gp.screen.commandNum == 0){
+                if(gp.titleScreen.commandNum == 0){
                     gp.gameState = 2;
                 }
-                if(gp.screen.commandNum == 1){
+                if(gp.titleScreen.commandNum == 1){
                     System.exit(0);
                 }
                 

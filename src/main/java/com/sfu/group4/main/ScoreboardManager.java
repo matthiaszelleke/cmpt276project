@@ -11,11 +11,11 @@ import java.util.ArrayList;
 
 public class ScoreboardManager {
 
-    private static int times = 0;
+    public static int times = 0;
 
     private static final String scoresFile = "src/main/java/res/scores/scores.csv";
 
-    public static void saveScores(ArrayList<Statistic> statistics) {
+    public static void saveScore(Statistic statistic) {
         BufferedWriter bufferedWriter = null;
 
         try {
@@ -23,8 +23,9 @@ public class ScoreboardManager {
 
             if (times < 1) {
                 //save score in this format in csv, dont overwrite the file
-                Statistic mostRecentStatistic = statistics.get(statistics.size()-1);
-                bufferedWriter.write(mostRecentStatistic.getScore() + "," + mostRecentStatistic.getTime() + "\n");
+                bufferedWriter.write(statistic.getScore() + "," + statistic.getTime());
+                bufferedWriter.newLine();
+                bufferedWriter.flush();
                 times++;
             }
         } catch (IOException e) { //if there's an issue writing to the file
