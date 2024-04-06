@@ -1,3 +1,5 @@
+package EntityTest.movingTest;
+
 import com.sfu.group4.Entity.Direction;
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.moving.Player;
