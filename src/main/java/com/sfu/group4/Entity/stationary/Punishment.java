@@ -1,9 +1,10 @@
 package com.sfu.group4.Entity.stationary;
 
 import com.sfu.group4.Entity.Entity;
+import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.main.GamePanel;
+import com.sfu.group4.main.Sound;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.io.IOException;
 
@@ -16,7 +17,7 @@ import java.io.IOException;
  * utilizing its structure while adding specific behaviors like penalties.
  * </p>
  */
-public class Punishment extends Entity {
+public class Punishment extends Entity implements Interacts {
 
     /**
      * Indicates whether the punishment has been applied to the player.
@@ -115,5 +116,26 @@ public class Punishment extends Entity {
      */
     public void setPenalty(int penalty) {
         this.penalty = penalty;
+    }
+
+    @Override
+    public void interact(Player player, Sound sound) {
+        if (!this.isPunishmentApplied()) {
+
+            player.setScore(player.getScore() - this.getPenalty());
+            //add a condition to check if score is negative and then end the game
+            sound.setFile(3); // For passing through punishment
+            sound.play();
+            this.setPunishmentApplied(true);
+        }
+    }
+    @Override
+    public boolean shouldDraw() {
+        return !isPunishmentApplied();
+    }
+
+    @Override
+    public boolean shouldInteract(){
+        return (gp.player.checkCollisionWith(this) && !this.isPunishmentApplied());
     }
 }
