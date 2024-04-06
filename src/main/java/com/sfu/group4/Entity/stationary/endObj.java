@@ -16,7 +16,7 @@ public class endObj extends Reward implements Interacts{
     }
     @Override
     public void interact(Player player, Sound sound) {
-        if(player.checkCollisionWith(this) && Screen.rewardsLeft <= 20){
+        if(player.checkCollisionWith(this) && Screen.rewardsLeft == 0){
             sound.setFile(5); // For game over
             sound.play();
             gp.setCurrent_state(GameState.END_STATE);
