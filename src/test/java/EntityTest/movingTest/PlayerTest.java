@@ -31,7 +31,7 @@ import java.util.List;
 public class PlayerTest {
 
 
-    
+
     private GamePanel gp;
     @Mock
     private CollisionChecker ck;
@@ -39,10 +39,10 @@ public class PlayerTest {
     private GoldCoin mockCoin;
 
     private KeyHandler kh;
-    
+
     private List<Thief> thievesList;
 
-   
+
     private Thief thief;
 
 
@@ -108,7 +108,7 @@ public class PlayerTest {
     void testGoldCoinInteraction(){
         mockCoin.setWorldPosX(100);
         mockCoin.setWorldPosY(100);
-        
+
 
         player.setWorldPosX(100);
         player.setWorldPosY(100);
@@ -116,7 +116,7 @@ public class PlayerTest {
         player.setScore(0);
 
 
-        
+
         System.out.println(player.getScore());
         player.checkCollisionWith(mockCoin);
         mockCoin.setCollected(false);
@@ -126,7 +126,7 @@ public class PlayerTest {
 
         assertTrue(player.checkCollisionWith(mockCoin));
         assertTrue(player.getScore() == 0);
-        
+
     }
 
     @Test
@@ -136,7 +136,7 @@ public class PlayerTest {
         player.setWorldPosX(100);
         player.setWorldPosY(100);
 
-        player.update();
+        player.positionUpdate();
 
         assertTrue(player.checkCollisionWith(diamond));
         ///assertTrue(player.getScore() == 500);
@@ -150,7 +150,7 @@ public class PlayerTest {
         player.setWorldPosY(100);
         player.setScore(100);
 
-        player.update();
+        player.positionUpdate();
 
         assertTrue(player.checkCollisionWith(puddle));
         ///assertTrue(player.getScore() == 0);
@@ -164,7 +164,7 @@ public class PlayerTest {
         player.setWorldPosY(100);
         player.setScore(200);
 
-        player.update();
+        player.positionUpdate();
 
         assertTrue(player.checkCollisionWith(pithole));
        /// assertTrue(player.getScore() == 0);
@@ -178,7 +178,7 @@ public class PlayerTest {
 
         player.setCollisionOn(false);
 
-        player.update();
+        player.positionUpdate();
 
         assertTrue(player.getDirection() == Direction.UP);
         assertTrue(player.getWorldPosY() == 96);
@@ -192,7 +192,7 @@ public class PlayerTest {
 
         player.setCollisionOn(true);
 
-        player.update();
+        player.positionUpdate();
 
         assertTrue(player.getDirection() == Direction.DOWN);
         assertTrue(player.getWorldPosY() == 100);
