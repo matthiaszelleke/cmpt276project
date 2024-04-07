@@ -150,8 +150,8 @@ public class Thief extends Entity implements Interacts, Moves{
         /**
          * Screen X and Y coordinates for drawing the Thief relative to the player's position.
          */
-        int screenX = this.getWorldPosX() - player.getWorldPosX() + this.player.screenX;
-        int screenY = this.getWorldPosY() - player.getWorldPosY() + this.player.screenY;
+        int screenX = this.getWorldPosX() - player.getWorldPosX() + this.player.getScreenX();
+        int screenY = this.getWorldPosY() - player.getWorldPosY() + this.player.getScreenY();
         g2.drawImage(image, screenX, screenY, gp.tileSize, gp.tileSize, null);
     }
 
@@ -248,7 +248,7 @@ public class Thief extends Entity implements Interacts, Moves{
      *
      * @return An alternative direction that doesn't lead to a collision, or null if no such direction exists.
      */
-    private Direction findAlternativeDirection() {
+    public Direction findAlternativeDirection() {
         // Convert the array of directions to a list for easy manipulation
         List<Direction> directions = new ArrayList<>(Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT));
         directions.remove(this.direction);
@@ -256,7 +256,6 @@ public class Thief extends Entity implements Interacts, Moves{
         // Shuffle the list to randomize the order of directions
         Collections.shuffle(directions);
 
-        // No need to shuffle since we're checking all remaining directions
         for (Direction possibleDirection : directions) {
             int originalX = getWorldPosX();
             int originalY = getWorldPosY();
@@ -271,7 +270,7 @@ public class Thief extends Entity implements Interacts, Moves{
             setWorldPosY(originalY);
 
             // If no collision, this direction is a viable alternative
-            if (!isCollisionOn() && !checkCollisionWithOtherThieves()) {
+            if (!this.isCollisionOn() && !this.checkCollisionWithOtherThieves()) {
                 return possibleDirection;
             }
         }
@@ -309,7 +308,6 @@ public class Thief extends Entity implements Interacts, Moves{
             sound.setFile(2); // For game over
             sound.play();
             this.gp.setCurrent_state(GameState.END_STATE);
-//            gameState = 3;
             this.gp.setThiefCaughtPlayer(true);
             sound.setFile(0);
             sound.stop();
@@ -318,9 +316,9 @@ public class Thief extends Entity implements Interacts, Moves{
     public boolean shouldInteract(){
         return (gp.getPlayer().checkCollisionWith(this));
     }
-    private void updateSpriteAnimation() {
+    public void updateSpriteAnimation() {
         spriteCount++;
-        if (spriteCount > 12) {
+        if (spriteCount >= 12) {
             spriteNum = spriteNum == 1 ? 2 : 1;
             spriteCount = 0;
         }

@@ -73,8 +73,8 @@ public class Punishment extends Entity implements Interacts {
      */
     @Override
     public void draw(Graphics2D g2) {
-        int screenX = this.getWorldPosX() - gp.getPlayer().getWorldPosX() + gp.getPlayer().screenX;
-        int screenY = this.getWorldPosY() - gp.getPlayer().getWorldPosY() + gp.getPlayer().screenY;
+        int screenX = this.getWorldPosX() - gp.getPlayer().getWorldPosX() + gp.getPlayer().getScreenX();
+        int screenY = this.getWorldPosY() - gp.getPlayer().getWorldPosY() + gp.getPlayer().getScreenY();
 
         if(screenX + gp.tileSize > 0 && screenY + gp.tileSize > 0 &&
                 screenX < gp.screenWidth && screenY < gp.screenHeight) {
