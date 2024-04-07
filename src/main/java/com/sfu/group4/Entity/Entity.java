@@ -147,4 +147,10 @@ public abstract class Entity {
     public boolean shouldInteract(){
         return false;
     }
+    public int getSpriteCount(){
+        return spriteCount;
+    }
+    public void setSpriteCount(int count){
+        this.spriteCount = count;
+    }
 }
