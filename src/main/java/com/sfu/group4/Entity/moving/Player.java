@@ -28,8 +28,8 @@ public class Player extends Entity implements Moves{
     /**
      * Horizontal and vertical screen positions used to draw the player at the center of the screen.
      */
-    public final int screenX;
-    public final int screenY;
+    private final int screenX;
+    private final int screenY;
 
     /**
      * The player's score.
@@ -211,4 +211,11 @@ public class Player extends Entity implements Moves{
         this.score = score;
     }
 
+    public int getScreenX() {
+        return screenX;
+    }
+
+    public int getScreenY() {
+        return screenY;
+    }
 }
