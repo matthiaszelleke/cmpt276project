@@ -42,6 +42,6 @@ public class Diamond extends BonusReward implements Interacts {
     }
     @Override
     public boolean shouldInteract(){
-        return (gp.player.checkCollisionWith(this) && !this.isCollected() && this.isSpawned(gp.timer.getPlayTime()));
+        return (gp.getPlayer().checkCollisionWith(this) && !this.isCollected() && this.isSpawned(gp.timer.getPlayTime()));
     }
 }

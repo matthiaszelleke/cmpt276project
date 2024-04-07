@@ -27,6 +27,6 @@ public class endObj extends Reward implements Interacts{
     }
     @Override
     public boolean shouldInteract(){
-        return (gp.player.checkCollisionWith(this) && !this.isCollected());
+        return (gp.getPlayer().checkCollisionWith(this) && !this.isCollected());
     }
 }

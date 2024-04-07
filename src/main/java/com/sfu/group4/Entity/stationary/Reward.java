@@ -67,8 +67,8 @@ public class Reward extends Entity {
      */
     @Override
     public void draw(Graphics2D g2) {
-        int screenX = this.getWorldPosX() - gp.player.getWorldPosX() + gp.player.screenX;
-        int screenY = this.getWorldPosY() - gp.player.getWorldPosY() + gp.player.screenY;
+        int screenX = this.getWorldPosX() - gp.getPlayer().getWorldPosX() + gp.getPlayer().screenX;
+        int screenY = this.getWorldPosY() - gp.getPlayer().getWorldPosY() + gp.getPlayer().screenY;
 
         if(screenX + gp.tileSize > 0 && screenY + gp.tileSize > 0 &&
                 screenX < gp.screenWidth && screenY < gp.screenHeight) {
