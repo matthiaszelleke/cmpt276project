@@ -1,7 +1,6 @@
 package EntityTest.stationaryTest;
 
 import com.sfu.group4.Entity.moving.Player;
-import com.sfu.group4.Entity.stationary.Punishment;
 import com.sfu.group4.Entity.stationary.Reward;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.Sound;
