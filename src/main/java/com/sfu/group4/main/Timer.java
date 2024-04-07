@@ -21,11 +21,11 @@ public class Timer{
         g2.setFont(Arial_20);
         g2.setColor(Color.white);
         // g2.drawImage(object,gp.tilesize/2,gp.tilesize/2,gp.tilesize,gp.tilesize,null)
-        if(gp.gameState == 2){
+        if(gp.getCurrent_state() == GameState.PLAY_STATE){
             playTime += (double)1/60;
             g2.drawString("Time: "+ dFormat.format(playTime),gp.tileSize*14,35);
         }
-        if(gp.gameState == 4){
+        if(gp.getCurrent_state() == GameState.PAUSE_STATE){
 
         }
 

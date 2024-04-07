@@ -13,7 +13,10 @@ import java.io.IOException;
 
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.Direction;
+import com.sfu.group4.Entity.stationary.Interacts;
 import com.sfu.group4.main.GamePanel;
+import com.sfu.group4.main.GameState;
+import com.sfu.group4.main.Sound;
 
 /**
  * Representing a thief(moving enemy)entity in the game.
@@ -21,7 +24,7 @@ import com.sfu.group4.main.GamePanel;
  * This class extends the Entity class, utilizing its basic entity structure while
  * adding specific behaviors like periodic direction change and collision handling.
  */
-public class Thief extends Entity{
+public class Thief extends Entity implements Interacts, Moves{
 
     private List<Thief> allThieves;
 
@@ -155,7 +158,8 @@ public class Thief extends Entity{
     /**
      * Updates the Thief's state, including handling direction changes and collision detection.
      */
-    public void update() {
+    @Override
+    public void positionUpdate() {
         Direction newDirection = null;
 
         if ((System.currentTimeMillis() - time_since_last_direction_change) > interval_between_direction_change) {
@@ -305,5 +309,21 @@ public class Thief extends Entity{
 
     public void setDirection(Direction direction) {
         this.direction = direction;
+    }
+
+    @Override
+    public void interact(Player player, Sound sound) {
+        if (player.checkCollisionWith(this)){
+            sound.setFile(2); // For game over
+            sound.play();
+            this.gp.setCurrent_state(GameState.END_STATE);
+//            gameState = 3;
+            this.gp.setThiefCaughtPlayer(true);
+            sound.setFile(0);
+            sound.stop();
+        }
+    }
+    public boolean shouldInteract(){
+        return (gp.player.checkCollisionWith(this));
     }
 }

@@ -18,7 +18,7 @@ import com.sfu.group4.main.KeyHandler;
  * and displays the appropriate sprite based on the direction and movement state.
  * </p>
  */
-public class Player extends Entity {
+public class Player extends Entity implements Moves{
 
     /**
      * Key handler for processing player input.
@@ -77,7 +77,8 @@ public class Player extends Entity {
     /**
      * Updates the player's state, including handling keyboard input for movement and updating sprite animation.
      */
-    public void update() {
+    @Override
+    public void positionUpdate() {
 
         // keyboard input
         // W A S D for movement
@@ -107,7 +108,7 @@ public class Player extends Entity {
 
             // check collision for the player
             // if hit the wall, stop moving
-            setCollisionOn(false);
+            //setCollisionOn(false);
             gp.getCk().checkTile(this);
 
             // if not hit the wall, keep moving
@@ -128,7 +129,12 @@ public class Player extends Entity {
                 }
             }
 
+            else{
+                setCollisionOn(false);
+            }
+
         }
+        
 
     }
 

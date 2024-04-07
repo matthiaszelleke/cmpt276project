@@ -59,7 +59,7 @@ public class ThiefTest {
         when(mockPlayer.getWorldPosY()).thenReturn(100);
 
         // Force the thief to update its direction towards the player
-        thief.update();
+        thief.positionUpdate();
 
         // Verify the thief's new direction is towards the player
         Assertions.assertEquals(Direction.RIGHT, thief.getDirection(),
@@ -183,7 +183,7 @@ public class ThiefTest {
 
         // Act & Assert - Move UP
         thief.setDirection(Direction.UP);
-        thief.update(); // Assuming update calls applyDirectionToPosition
+        thief.positionUpdate(); // Assuming update calls applyDirectionToPosition
         Assertions.assertEquals(originalY - speed, thief.getWorldPosY(), "Thief should move up by its speed amount");
 
         // Reset position
@@ -191,7 +191,7 @@ public class ThiefTest {
 
         // DOWN
         thief.setDirection(Direction.DOWN);
-        thief.update();
+        thief.positionUpdate();
         Assertions.assertEquals(originalY + speed, thief.getWorldPosY(), "Thief should move down by its speed amount");
 
         // Reset position
@@ -199,7 +199,7 @@ public class ThiefTest {
 
         // LEFT
         thief.setDirection(Direction.LEFT);
-        thief.update();
+        thief.positionUpdate();
         Assertions.assertEquals(originalX - speed, thief.getWorldPosX(), "Thief should move left by its speed amount");
 
         // Reset position
@@ -207,7 +207,7 @@ public class ThiefTest {
 
         // RIGHT
         thief.setDirection(Direction.RIGHT);
-        thief.update();
+        thief.positionUpdate();
         Assertions.assertEquals(originalX + speed, thief.getWorldPosX(), "Thief should move right by its speed amount");
     }
 
@@ -225,7 +225,7 @@ public class ThiefTest {
 
         // Set the thief's direction to UP and trigger the update process
         thief.setDirection(Direction.UP);
-        thief.update(); // This should internally attempt to find an alternative direction
+        thief.positionUpdate(); // This should internally attempt to find an alternative direction
 
         // Assert that the direction is changed from UP to avoid collision
         assertNotEquals(Direction.UP, thief.getDirection(), "Thief should find an alternative direction to avoid collision.");

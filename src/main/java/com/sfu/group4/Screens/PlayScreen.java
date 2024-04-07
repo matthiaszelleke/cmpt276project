@@ -1,10 +1,11 @@
 package com.sfu.group4.Screens;
 
+import com.sfu.group4.Entity.stationary.Reward;
 import com.sfu.group4.main.GamePanel;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics2D;
+import java.util.List;
 
 public class PlayScreen extends Screen {
 
@@ -18,12 +19,13 @@ public class PlayScreen extends Screen {
         g2.drawString("Score = "+ gp.player.getScore(),25,35);
         g2.drawString("Coins Remaining: " + rewardsLeft, 25,65 );
 
-        for(int i = 0; i < gp.goldCoins.size(); i++){
-            if(gp.goldCoins.get(i).isCollected() == true){
-                gp.goldCoins.remove(i);
+        for(int i = 0; i < gp.getEntityManager().getRewards().size(); i++){
+                gp.getEntityManager().removeRewards();
                 rewardsLeft--;
                 rewardsTaken++;
-            }
+
         }
+
     }
+
 }

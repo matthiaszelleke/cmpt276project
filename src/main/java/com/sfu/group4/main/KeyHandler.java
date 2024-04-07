@@ -46,7 +46,7 @@ public class KeyHandler implements KeyListener {
 
         // TITLE STATE
 
-        if(gp.gameState == 1){
+        if(gp.getCurrent_state() == GameState.TITLE_STATE){
             if(code == KeyEvent.VK_W){
                 gp.titleScreen.commandNum--;
                 if(gp.titleScreen.commandNum < 0){
@@ -61,7 +61,7 @@ public class KeyHandler implements KeyListener {
             }
             if(code == KeyEvent.VK_ENTER){
                 if(gp.titleScreen.commandNum == 0){
-                    gp.gameState = 2;
+                    gp.setCurrent_state(GameState.PLAY_STATE);
                 }
                 if(gp.titleScreen.commandNum == 1){
                     System.exit(0);
@@ -69,7 +69,7 @@ public class KeyHandler implements KeyListener {
                 
             }
         }
-        if(gp.gameState == 3){
+        if(gp.getCurrent_state() == GameState.END_STATE){
             if(code == KeyEvent.VK_ENTER){
                gp.resetGame();
             }
@@ -89,11 +89,11 @@ public class KeyHandler implements KeyListener {
         }
         if(code == KeyEvent.VK_P){
             /// 2 = play state
-            if(gp.gameState == 2){
-                gp.gameState = 4;
+            if(gp.getCurrent_state() == GameState.PLAY_STATE){
+                gp.setCurrent_state(GameState.PAUSE_STATE);
             }
-            else if(gp.gameState == 4){
-                gp.gameState = 2;
+            else if(gp.getCurrent_state() == GameState.PAUSE_STATE){
+                gp.setCurrent_state(GameState.PLAY_STATE);
             }
         }
     }
