@@ -253,6 +253,20 @@ public class ThiefTest {
         when(mockPlayer.checkCollisionWith(thief)).thenReturn(true);
         Assertions.assertTrue(thief.shouldInteract());
     }
+    @Test
+    void testUpdateSpriteAnimation() {
+        // Initialize spriteCount to 11 for immediate increment
+        thief.setSpriteCount(11);
+        thief.spriteNum = 1;
 
+        thief.updateSpriteAnimation();
 
+        assertEquals(0, thief.getSpriteCount(), "Sprite count should reset to 0");
+        assertEquals(2, thief.spriteNum, "Sprite number should toggle to 2");
+
+        // Call again to test toggle back
+        thief.setSpriteCount(11);// Prepare for next increment
+        thief.updateSpriteAnimation();
+        assertEquals(1, thief.spriteNum, "Sprite number should toggle back to 1");
+    }
 }
