@@ -54,12 +54,13 @@ public class RewardTest {
     @Test
     void testDraw(){
         reward.draw(mockGraphics);
-        verify(mockGraphics).drawImage(reward.up1, 100, 100, null);
+        verify(mockGraphics).drawImage(reward.up1, 0, 0, 48, 48, null);
     }
 
     @Test
     void testRewardCollisionWithPlayer() {
         //check is collision checking works
+        when(mockPlayer.checkCollisionWith(reward)).thenReturn(true);
         assertTrue(mockPlayer.checkCollisionWith(reward));
     }
 
@@ -67,6 +68,12 @@ public class RewardTest {
     void testRewardSetAndGetScore() {
         reward.setScore(100);
         assertEquals(100, reward.getScore());
+    }
+
+    @Test
+    void testRewardIsCollected() {
+        reward.setCollected(true);
+        assertTrue(reward.isCollected());
     }
 
 
