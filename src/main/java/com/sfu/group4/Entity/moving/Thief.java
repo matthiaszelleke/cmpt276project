@@ -13,7 +13,10 @@ import java.io.IOException;
 
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.Direction;
+import com.sfu.group4.Entity.stationary.Interacts;
 import com.sfu.group4.main.GamePanel;
+import com.sfu.group4.main.GameState;
+import com.sfu.group4.main.Sound;
 
 /**
  * Representing a thief(moving enemy)entity in the game.
@@ -21,7 +24,7 @@ import com.sfu.group4.main.GamePanel;
  * This class extends the Entity class, utilizing its basic entity structure while
  * adding specific behaviors like periodic direction change and collision handling.
  */
-public class Thief extends Entity{
+public class Thief extends Entity implements Interacts, Moves{
 
     private List<Thief> allThieves;
 
@@ -147,15 +150,16 @@ public class Thief extends Entity{
         /**
          * Screen X and Y coordinates for drawing the Thief relative to the player's position.
          */
-        int screenX = this.getWorldPosX() - player.getWorldPosX() + this.player.screenX;
-        int screenY = this.getWorldPosY() - player.getWorldPosY() + this.player.screenY;
+        int screenX = this.getWorldPosX() - player.getWorldPosX() + this.player.getScreenX();
+        int screenY = this.getWorldPosY() - player.getWorldPosY() + this.player.getScreenY();
         g2.drawImage(image, screenX, screenY, gp.tileSize, gp.tileSize, null);
     }
 
     /**
      * Updates the Thief's state, including handling direction changes and collision detection.
      */
-    public void update() {
+    @Override
+    public void positionUpdate() {
         Direction newDirection = null;
 
         if ((System.currentTimeMillis() - time_since_last_direction_change) > interval_between_direction_change) {
@@ -170,16 +174,8 @@ public class Thief extends Entity{
             int originalY = this.getWorldPosY();
             applyDirectionToPosition(newDirection);
 
-            spriteCount++;
-            if(spriteCount > 12){
-                if(spriteNum == 1){
-                    spriteNum = 2;
-                }
-                else if(spriteNum == 2){
-                    spriteNum = 1;
-                }
-                spriteCount = 0;
-            }
+            updateSpriteAnimation();
+
             gp.getCk().checkTile(this);
 
             if(isCollisionOn() || checkCollisionWithOtherThieves()) {
@@ -252,7 +248,7 @@ public class Thief extends Entity{
      *
      * @return An alternative direction that doesn't lead to a collision, or null if no such direction exists.
      */
-    private Direction findAlternativeDirection() {
+    public Direction findAlternativeDirection() {
         // Convert the array of directions to a list for easy manipulation
         List<Direction> directions = new ArrayList<>(Arrays.asList(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT));
         directions.remove(this.direction);
@@ -260,7 +256,6 @@ public class Thief extends Entity{
         // Shuffle the list to randomize the order of directions
         Collections.shuffle(directions);
 
-        // No need to shuffle since we're checking all remaining directions
         for (Direction possibleDirection : directions) {
             int originalX = getWorldPosX();
             int originalY = getWorldPosY();
@@ -275,7 +270,7 @@ public class Thief extends Entity{
             setWorldPosY(originalY);
 
             // If no collision, this direction is a viable alternative
-            if (!isCollisionOn() && !checkCollisionWithOtherThieves()) {
+            if (!this.isCollisionOn() && !this.checkCollisionWithOtherThieves()) {
                 return possibleDirection;
             }
         }
@@ -305,5 +300,27 @@ public class Thief extends Entity{
 
     public void setDirection(Direction direction) {
         this.direction = direction;
+    }
+
+    @Override
+    public void interact(Player player, Sound sound) {
+        if (player.checkCollisionWith(this)){
+            sound.setFile(2); // For game over
+            sound.play();
+            this.gp.setCurrent_state(GameState.END_STATE);
+            this.gp.setThiefCaughtPlayer(true);
+            sound.setFile(0);
+            sound.stop();
+        }
+    }
+    public boolean shouldInteract(){
+        return (gp.getPlayer().checkCollisionWith(this));
+    }
+    public void updateSpriteAnimation() {
+        spriteCount++;
+        if (spriteCount >= 12) {
+            spriteNum = spriteNum == 1 ? 2 : 1;
+            spriteCount = 0;
+        }
     }
 }

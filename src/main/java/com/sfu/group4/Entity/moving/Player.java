@@ -18,7 +18,7 @@ import com.sfu.group4.main.KeyHandler;
  * and displays the appropriate sprite based on the direction and movement state.
  * </p>
  */
-public class Player extends Entity {
+public class Player extends Entity implements Moves{
 
     /**
      * Key handler for processing player input.
@@ -28,8 +28,8 @@ public class Player extends Entity {
     /**
      * Horizontal and vertical screen positions used to draw the player at the center of the screen.
      */
-    public final int screenX;
-    public final int screenY;
+    private final int screenX;
+    private final int screenY;
 
     /**
      * The player's score.
@@ -77,7 +77,8 @@ public class Player extends Entity {
     /**
      * Updates the player's state, including handling keyboard input for movement and updating sprite animation.
      */
-    public void update() {
+    @Override
+    public void positionUpdate() {
 
         // keyboard input
         // W A S D for movement
@@ -210,4 +211,11 @@ public class Player extends Entity {
         this.score = score;
     }
 
+    public int getScreenX() {
+        return screenX;
+    }
+
+    public int getScreenY() {
+        return screenY;
+    }
 }

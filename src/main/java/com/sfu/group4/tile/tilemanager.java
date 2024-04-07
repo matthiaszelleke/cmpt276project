@@ -35,39 +35,22 @@ public class tilemanager {
             
             try {
                 tile[0] = new tile(imageLoader.loadImage("/tiles/grass-tile.png"), false);
-                //tile[0].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile.png").toURI().toURL());
 
                 tile[1] = new tile(imageLoader.loadImage("/tiles/wall.png"), true);
-                //tile[1].image = ImageIO.read(this.getClass().getResource("/tiles/wall.png").toURI().toURL());
-                //tile[1].collision = true;
 
                 tile[2] = new tile(imageLoader.loadImage("/tiles/grass-tile-bush.png"), true);
-//                tile[2].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile-bush.png").toURI().toURL());
-//                tile[2].collision = true;
 
                 tile[3] = new tile(imageLoader.loadImage("/tiles/grass-tile-dead-tree.png"), true);
-//                tile[3].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile-dead-tree.png").toURI().toURL());
-//                tile[3].collision = true;
 
                 tile[4] = new tile(imageLoader.loadImage("/tiles/grass-tile-tree.png"), true);
-//                tile[4].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile-tree.png").toURI().toURL());
-//                tile[4].collision = true;
 
                 tile[5] = new tile(imageLoader.loadImage("/tiles/stone_walk.png"), true);
-//                tile[5].image = ImageIO.read(this.getClass().getResource("/tiles/stone_walk.png").toURI().toURL());
-//                tile[5].collision = true;
 
                 tile[6] = new tile(imageLoader.loadImage("/tiles/grass-tile-fence-horizontal.png"), true);
-//                tile[6].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile-fence-horizontal.png").toURI().toURL());
-//                tile[6].collision = true;
 
                 tile[7] = new tile(imageLoader.loadImage("/tiles/grass-tile-fence-vertical.png"), true);
-//                tile[7].image = ImageIO.read(this.getClass().getResource("/tiles/grass-tile-fence-vertical.png").toURI().toURL());
-//                tile[7].collision = true;
 
                 tile[8] = new tile(imageLoader.loadImage("/tiles/black-tile.png"), true);
-//                tile[8].image = ImageIO.read(this.getClass().getResource("/tiles/black-tile.png").toURI().toURL());
-//                tile[8].collision = true;
 
 
             } catch (Exception e) {
@@ -90,13 +73,13 @@ public class tilemanager {
                     char cellType = cells[col].charAt(0);
                     switch (cellType) {
                         case 'P': // Puddle
-                            gp.punishments.add(new Puddle(gp, col * gp.tileSize, row * gp.tileSize));
+                            gp.getEntityManager().addEntity(new Puddle(gp, col * gp.tileSize, row * gp.tileSize));
                             break;
                         case 'H': // Pithole
-                            gp.punishments.add(new Pithole(gp, col * gp.tileSize, row * gp.tileSize));
+                            gp.getEntityManager().addEntity(new Pithole(gp, col * gp.tileSize, row * gp.tileSize));
                             break;
                         case 'G'://gold coins
-                            gp.goldCoins.add(new GoldCoin(gp, col * gp.tileSize, row * gp.tileSize));
+                            gp.getEntityManager().addEntity(new GoldCoin(gp, col * gp.tileSize, row * gp.tileSize));
                             break;
                         case 'D':
                             spawnAndDespawnTime = br2.readLine();
@@ -107,10 +90,10 @@ public class tilemanager {
                             }
 
                             String[] spawnAndDespawnTimeArray = spawnAndDespawnTime.split(",");
-                            gp.diamonds.add(new Diamond(gp, col * gp.tileSize, row * gp.tileSize, Double.parseDouble(spawnAndDespawnTimeArray[0]), Double.parseDouble(spawnAndDespawnTimeArray[1])));
+                            gp.getEntityManager().addEntity(new Diamond(gp, col * gp.tileSize, row * gp.tileSize, Double.parseDouble(spawnAndDespawnTimeArray[0]), Double.parseDouble(spawnAndDespawnTimeArray[1])));
                             break;
                         case 'E':
-                            gp.endPoint = new endObj(gp, col * gp.tileSize, row * gp.tileSize);
+                            gp.getEntityManager().addEntity(new endObj(gp, col * gp.tileSize, row * gp.tileSize));
                             break;
                         default:
                             int tileNum = Integer.parseInt(cells[col]);
@@ -138,15 +121,15 @@ public class tilemanager {
 
             int worldX = worldCol * gp.tileSize;
             int worldY = worldRow * gp.tileSize;
-            int screenPosX = worldX - gp.player.getWorldPosX() + gp.player.screenX;
-            int screenPosY = worldY - gp.player.getWorldPosY() + gp.player.screenY;
+            int screenPosX = worldX - gp.getPlayer().getWorldPosX() + gp.getPlayer().getScreenX();
+            int screenPosY = worldY - gp.getPlayer().getWorldPosY() + gp.getPlayer().getScreenY();
 
             // Creates Boundary for loading tiles so not all tiles are loaded at once.
 
-            if(worldX + gp.tileSize > gp.player.getWorldPosX() - gp.player.screenX &&
-               worldX - gp.tileSize < gp.player.getWorldPosX() + gp.player.screenX &&
-               worldY + gp.tileSize > gp.player.getWorldPosY() - gp.player.screenY &&
-               worldY - gp.tileSize < gp.player.getWorldPosY() + gp.player.screenY) {
+            if(worldX + gp.tileSize > gp.getPlayer().getWorldPosX() - gp.getPlayer().getScreenX() &&
+               worldX - gp.tileSize < gp.getPlayer().getWorldPosX() + gp.getPlayer().getScreenX() &&
+               worldY + gp.tileSize > gp.getPlayer().getWorldPosY() - gp.getPlayer().getScreenY() &&
+               worldY - gp.tileSize < gp.getPlayer().getWorldPosY() + gp.getPlayer().getScreenY()) {
                 g2.drawImage(tile[tileNum].image, screenPosX, screenPosY, gp.tileSize, gp.tileSize, null);
             }
             worldCol++;

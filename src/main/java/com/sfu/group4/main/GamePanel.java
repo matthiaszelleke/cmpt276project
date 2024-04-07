@@ -11,6 +11,11 @@ import javax.swing.JPanel;
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.*;
+import com.sfu.group4.Screens.EndScreen;
+import com.sfu.group4.Screens.PauseScreen;
+import com.sfu.group4.Screens.PlayScreen;
+import com.sfu.group4.Screens.Screen;
+import com.sfu.group4.Screens.TitleScreen;
 import com.sfu.group4.resLoader.FileImageLoader;
 import com.sfu.group4.resLoader.ImageLoader;
 import com.sfu.group4.tile.tilemanager;
@@ -43,37 +48,29 @@ public class GamePanel extends JPanel implements Runnable{
     KeyHandler keyH = new KeyHandler(this);
 
     private final ImageLoader imageLoader = new FileImageLoader();
+    private Player player = new Player(this, keyH);
 
-    public Player  player = new Player(this,keyH);
-
-    // Create a list to hold all thieves
+    private EntityManager entityManager;
     List<Thief> allThieves = new ArrayList<>();
 
-    // Create Thief instances and pass the list of all thieves
-    Thief thief1 = new Thief(this, player, allThieves, 300, 300, 1);
-    Thief thief2 = new Thief(this, player, allThieves, 700, 200, 1);
 
-    boolean thiefCaughtPlayer = false;
 
-    public ArrayList<Punishment> punishments = new ArrayList<>();
+    private boolean thiefCaughtPlayer = false;
 
-    public ArrayList<GoldCoin> goldCoins = new ArrayList<>();
-
-    public ArrayList<Diamond> diamonds = new ArrayList<>();
-
-    public endObj endPoint; //for end Tile of the game in bottom right
-
-    tilemanager tileM = new tilemanager(this);
+    tilemanager tileM;
 
     private CollisionChecker ck = new CollisionChecker(this);
 
-    public Screens screen = new Screens(this);
+    public TitleScreen titleScreen;
+    public PlayScreen playScreen;
+    public EndScreen endScreen;
+    public PauseScreen pauseScreen;
 
     public Timer timer = new Timer(this);
 
     public Sound sound = new Sound();
 
-    int maxNumOfStatistics = 3;
+    public int maxNumOfStatistics = 3;
 
     public ArrayList<Statistic> mostRecentStatistics = new ArrayList<>(maxNumOfStatistics);
 
@@ -81,7 +78,8 @@ public class GamePanel extends JPanel implements Runnable{
     //Tile screen = gamestate = 1,
     // Playstate = gamestate = 2,
     // Endstate = gamestate = 3
-    public int gameState = 2;
+    private GameState current_state;
+    //private int gameState = 2;
 
     // FPS
     int FPS = 60;
@@ -93,11 +91,28 @@ public class GamePanel extends JPanel implements Runnable{
      * game world dimensions. It also sets up key listeners and other initial states.
      */
     public GamePanel(){
+        entityManager = new EntityManager(this);
+        current_state = GameState.TITLE_STATE;
+
         this.setPreferredSize(new Dimension(screenWidth,screenHeight));
         this.setBackground(Color.BLACK);
         this.setDoubleBuffered(true);
         this.addKeyListener(keyH);
         this.setFocusable(true);
+
+        tileM = new tilemanager(this);
+        initializeEntities();
+
+    }
+
+    private void initializeEntities() {
+        Thief thief1 = new Thief(this, player, allThieves,300, 300, 1);
+        Thief thief2 = new Thief(this, player, allThieves, 700, 200, 1);
+
+        entityManager.addEntity(this.player);
+        this.player.setDefaultValues();
+        entityManager.addEntity(thief1);
+        entityManager.addEntity(thief2);
     }
 
     /**
@@ -112,7 +127,8 @@ public class GamePanel extends JPanel implements Runnable{
      * Sets up the game by initializing game state and playing background music.
      */
     public void setupGame(){
-        gameState = 1;
+        setCurrent_state(GameState.TITLE_STATE);
+        //gameState = 1;
         playMusic(0);
     }
 
@@ -120,16 +136,13 @@ public class GamePanel extends JPanel implements Runnable{
      * Resets the game to its initial state for a new game.
      */
     public void resetGame(){
-        player.setDefaultValues();
-        goldCoins.clear();
-        punishments.clear();
-        diamonds.clear();
+        entityManager.resetEntities();
         tileM.loadMap();
+        initializeEntities();
         timer.playTime = 0;
-        Screens.rewardsLeft = goldCoins.size();
-        thief1.setPosition(300, 300);
-        thief2.setPosition(700, 200); 
-        gameState = 1;
+        Screen.rewardsLeft = entityManager.getRewards().size();
+        setCurrent_state(GameState.TITLE_STATE);
+        //gameState = 1;
         ScoreboardManager.times = 0;
     }
 
@@ -174,15 +187,8 @@ public class GamePanel extends JPanel implements Runnable{
      * and game state changes.
      */
     public void update(){
-        if(gameState == 2){
-            player.update();
-            thief1.update();
-            thiefUpdate();
-            thief2.update();
-            PunishmentUpdate();   
-            goldCoinUpdate();
-            DiamondUpdate();
-            endPointUpdate();
+        if(current_state == GameState.PLAY_STATE){
+            entityManager.updateEntities();
             scoreLessThanZeroUpdate();
 
         }
@@ -196,55 +202,33 @@ public class GamePanel extends JPanel implements Runnable{
     public void paintComponent(Graphics g){
 
         super.paintComponent(g);
-
         Graphics2D g2 = (Graphics2D)g;
+        titleScreen = new TitleScreen(this, g2);
+        playScreen = new PlayScreen(this, g2);
+        endScreen = new EndScreen(this, g2);
+        pauseScreen = new PauseScreen(this, g2);
 
-        if(gameState == 1){
-            screen.draw(g2);
+        if(current_state == GameState.TITLE_STATE){
+            titleScreen.draw();
         }
-        else if(gameState == 3){
+        else if(current_state == GameState.END_STATE){
             //set the background to be white
-            g2.setColor(Color.WHITE);
+            g2.setColor(Color.BLACK);
             g2.fillRect(0, 0, getWidth(), getHeight());
 
-            screen.draw(g2);
+            endScreen.draw();
         }
 
         else{
-        
             tileM.draw(g2);
-
-            for(Punishment punishment: punishments){
-                if(!punishment.isPunishmentApplied()) {
-                    punishment.draw(g2);
-                }
-            }
-
-            for(GoldCoin goldCoin: goldCoins){
-                if (!goldCoin.isCollected()){
-                goldCoin.draw(g2);
-                }
-            }
-
-            for(Diamond diamond: diamonds){
-                if (!diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
-                diamond.draw(g2);
-                }
-            }
-
-            endPoint.draw(g2);
-
-            player.draw(g2);
+            entityManager.drawEntities(g2);
         
-            screen.draw(g2);
-
+            if (current_state == GameState.PAUSE_STATE) {
+                pauseScreen.draw();
+            } else if (current_state == GameState.PLAY_STATE) {
+                playScreen.draw();
+            }
             timer.draw(g2);
-    
-
-            thief1.draw(g2);
-
-            thief2.draw(g2);
-
         g2.dispose();
         }
 
@@ -276,86 +260,37 @@ public class GamePanel extends JPanel implements Runnable{
         return this.imageLoader;
     }
 
-    private void goldCoinUpdate(){
-        
-        for (GoldCoin goldCoin: goldCoins){
-            if(player.checkCollisionWith(goldCoin) && !goldCoin.isCollected()){
-                sound.setFile(1); // For collecting coins
-                sound.play();
-                player.setScore(player.getScore() + goldCoin.getScore());
-                goldCoin.setCollected(true);
-            }
-        }
-
-    }
-
-    private void DiamondUpdate(){
-
-        for (Diamond diamond: diamonds){
-
-
-            if(player.checkCollisionWith(diamond) && !diamond.isCollected() && diamond.isSpawned(timer.getPlayTime())){
-                player.setScore(player.getScore() + diamond.getScore());
-                sound.setFile(4); // For collecting diamonds as bonus reward
-                sound.play();
-                diamond.setCollected(true);
-            }
-
-
-        }
-
-
-    }
-
-    private void PunishmentUpdate(){
-        for(Punishment punishment: punishments) {
-            if (player.checkCollisionWith(punishment) && !punishment.isPunishmentApplied()) {
-                
-                player.setScore(player.getScore() - punishment.getPenalty());
-                //add a condition to check if score is negative and then end the game
-                sound.setFile(3); // For passing through punishment
-                sound.play();
-                punishment.setPunishmentApplied(true);
-            }
-        }
-
-    }
-
-    private void endPointUpdate(){
-        if(player.checkCollisionWith(endPoint) && Screens.rewardsLeft == 0){
-            sound.setFile(5); // For game over
-            sound.play();
-            gameState = 3;
-            thiefCaughtPlayer = false;
-            sound.setFile(0);
-            sound.stop();
-        }
-
-
-    }
-
     private void scoreLessThanZeroUpdate(){
         if(player.getScore() < 0){
             sound.setFile(2); // For game over
             sound.play();
-            gameState = 3;
-            thiefCaughtPlayer = false;
+            setCurrent_state(GameState.END_STATE);
+            //gameState = 3;
+            setThiefCaughtPlayer(false);
             sound.setFile(0);
             sound.stop();
         }
 
     }
 
-    private void thiefUpdate(){
-        if (player.checkCollisionWith(thief1) || player.checkCollisionWith(thief2)){
-            sound.setFile(2); // For game over
-            sound.play();
-            gameState = 3;
-            thiefCaughtPlayer = true;
-            sound.setFile(0);
-            sound.stop();
-        }
+    public void setThiefCaughtPlayer(boolean thiefCaughtPlayer) {
+        this.thiefCaughtPlayer = thiefCaughtPlayer;
     }
 
-    
+    public boolean getThiefCaughtPlayer(){
+        return this.thiefCaughtPlayer;
+    }
+
+    public GameState getCurrent_state(){
+        return current_state;
+    }
+    public void setCurrent_state(GameState new_state){
+        this.current_state = new_state;
+    }
+    public EntityManager getEntityManager(){
+        return this.entityManager;
+    }
+    public Player getPlayer(){
+        return this.player;
+    }
 }

@@ -141,4 +141,16 @@ public abstract class Entity {
         // Check if the rectangles overlap
         return playerRect.intersects(entityRect);
     }
+    public boolean shouldDraw() {
+        return true;
+    }
+    public boolean shouldInteract(){
+        return false;
+    }
+    public int getSpriteCount(){
+        return spriteCount;
+    }
+    public void setSpriteCount(int count){
+        this.spriteCount = count;
+    }
 }

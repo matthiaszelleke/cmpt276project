@@ -5,6 +5,8 @@ import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.main.CollisionChecker;
+import com.sfu.group4.main.GameState;
+import com.sfu.group4.main.Sound;
 import com.sfu.group4.resLoader.ImageLoader;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,6 +38,9 @@ public class ThiefTest {
     private BufferedImage mockImage;
 
     @Mock
+    private Sound mockSound;
+
+    @Mock
     CollisionChecker mockCollisionChecker;
     private List<Thief> thievesList;
     private Thief thief;
@@ -47,6 +52,7 @@ public class ThiefTest {
         when(mockGamePanel.getLoader()).thenReturn(mockImageLoader);
         when(mockImageLoader.loadImage(anyString())).thenReturn(mockImage);
         when(mockGamePanel.getCk()).thenReturn(mockCollisionChecker);
+        when(mockGamePanel.getPlayer()).thenReturn(mockPlayer);
 
         thievesList = new ArrayList<>();
         thief = new Thief(mockGamePanel, mockPlayer, thievesList, 100, 100, 5);
@@ -59,7 +65,7 @@ public class ThiefTest {
         when(mockPlayer.getWorldPosY()).thenReturn(100);
 
         // Force the thief to update its direction towards the player
-        thief.update();
+        thief.positionUpdate();
 
         // Verify the thief's new direction is towards the player
         Assertions.assertEquals(Direction.RIGHT, thief.getDirection(),
@@ -73,6 +79,7 @@ public class ThiefTest {
         Assertions.assertTrue(thief.checkCollisionWithOtherThieves(),
                 "Thief should detect collision with another thief");
     }
+
     @Test
     void testNoCollisionWithOtherThieves() {
         // Add another thief in the same position to simulate collision
@@ -87,6 +94,7 @@ public class ThiefTest {
         Assertions.assertDoesNotThrow(() -> thief.getThiefImage(),
                 "Loading thief images should not throw an exception");
     }
+
     @Test
     void testDrawMethodCallsGraphicsDrawImageWithSprite_1() throws IOException {
         // Mock different images for spriteNum 1 and 2
@@ -183,7 +191,7 @@ public class ThiefTest {
 
         // Act & Assert - Move UP
         thief.setDirection(Direction.UP);
-        thief.update(); // Assuming update calls applyDirectionToPosition
+        thief.positionUpdate(); // Assuming update calls applyDirectionToPosition
         Assertions.assertEquals(originalY - speed, thief.getWorldPosY(), "Thief should move up by its speed amount");
 
         // Reset position
@@ -191,7 +199,7 @@ public class ThiefTest {
 
         // DOWN
         thief.setDirection(Direction.DOWN);
-        thief.update();
+        thief.positionUpdate();
         Assertions.assertEquals(originalY + speed, thief.getWorldPosY(), "Thief should move down by its speed amount");
 
         // Reset position
@@ -199,7 +207,7 @@ public class ThiefTest {
 
         // LEFT
         thief.setDirection(Direction.LEFT);
-        thief.update();
+        thief.positionUpdate();
         Assertions.assertEquals(originalX - speed, thief.getWorldPosX(), "Thief should move left by its speed amount");
 
         // Reset position
@@ -207,12 +215,13 @@ public class ThiefTest {
 
         // RIGHT
         thief.setDirection(Direction.RIGHT);
-        thief.update();
+        thief.positionUpdate();
         Assertions.assertEquals(originalX + speed, thief.getWorldPosX(), "Thief should move right by its speed amount");
     }
 
     @Test
     void findAlternativeDirectionAvoidsCollision() {
+        Thief spy = spy(thief);
         // Configure the mock to simulate a collision for a specific direction
         doAnswer(invocation -> {
             Entity entity = invocation.getArgument(0);
@@ -223,13 +232,103 @@ public class ThiefTest {
             return null;
         }).when(mockCollisionChecker).checkTile(any(Entity.class));
 
+        when(spy.checkCollisionWithOtherThieves()).thenReturn(false);
+
+
         // Set the thief's direction to UP and trigger the update process
-        thief.setDirection(Direction.UP);
-        thief.update(); // This should internally attempt to find an alternative direction
+        spy.setDirection(Direction.UP);
+        spy.positionUpdate(); // This should internally attempt to find an alternative direction
 
         // Assert that the direction is changed from UP to avoid collision
-        assertNotEquals(Direction.UP, thief.getDirection(), "Thief should find an alternative direction to avoid collision.");
+        assertNotEquals(Direction.UP, spy.getDirection(), "Thief should find an alternative direction to avoid collision.");
     }
 
+    @Test
+    void testInteract() {
+        when(mockPlayer.checkCollisionWith(thief)).thenReturn(true);
 
+        thief.interact(mockPlayer, mockSound);
+
+        verify(mockSound).setFile(2); // Checks if the correct sound file is set
+        verify(mockSound).play();     // Checks if the sound is played
+        verify(mockGamePanel).setCurrent_state(GameState.END_STATE); // Verifies game state change
+        verify(mockGamePanel).setThiefCaughtPlayer(true);            // Verifies the player is marked as caught
+    }
+
+    @Test
+    void testShouldInteract() {
+        when(mockPlayer.checkCollisionWith(thief)).thenReturn(true);
+        Assertions.assertTrue(thief.shouldInteract());
+    }
+
+    @Test
+    void testUpdateSpriteAnimation() {
+        // Initialize spriteCount to 11 for immediate increment
+        thief.setSpriteCount(11);
+        thief.spriteNum = 1;
+
+        thief.updateSpriteAnimation();
+
+        assertEquals(0, thief.getSpriteCount(), "Sprite count should reset to 0");
+        assertEquals(2, thief.spriteNum, "Sprite number should toggle to 2");
+
+        // Call again to test toggle back
+        thief.setSpriteCount(11);// Prepare for next increment
+        thief.updateSpriteAnimation();
+        assertEquals(1, thief.spriteNum, "Sprite number should toggle back to 1");
+    }
+
+    @Test
+    void testThiefChoosesAlternativePathDueToCollision() {
+        Thief testThief = spy(thief);
+
+        // And a collision checker that simulates collision when moving directly towards the player
+        doAnswer(invocation -> {
+            Entity entity = invocation.getArgument(0);
+            if (entity.getDirection() == Direction.RIGHT || entity.getDirection() == Direction.DOWN) {
+                entity.setCollisionOn(true);
+            } else {
+                entity.setCollisionOn(false); // No collision for other directions to allow alternative paths
+            }
+            return null;
+        }).when(mockCollisionChecker).checkTile(any(Entity.class));
+        when(testThief.checkCollisionWithOtherThieves()).thenReturn(false);
+        // Initial position
+        int originalPosX = testThief.getWorldPosX();
+        int originalPosY = testThief.getWorldPosY();
+
+        // When the thief updates its position
+        testThief.positionUpdate();
+
+        //assert that the thief has not moved RIGHT or DOWN, which were the collision directions
+        assertFalse(
+                testThief.getWorldPosX() > originalPosX && testThief.getWorldPosY() > originalPosY,
+                "Thief should not have moved RIGHT or DOWN due to simulated collision."
+        );
+    }
+
+    @Test
+    void testFindAlternativeDirection(){
+        Thief spy = spy(thief);
+        spy.setDirection(Direction.RIGHT);
+        setupCollision(Direction.RIGHT, true);
+        setupCollision(Direction.UP, false);
+        setupCollision(Direction.LEFT, false);
+        setupCollision(Direction.DOWN, false);
+        when(spy.checkCollisionWithOtherThieves()).thenReturn(false);
+
+        Direction result = spy.findAlternativeDirection();
+
+        assertNotNull(result);
+
+    }
+    private void setupCollision(Direction direction, boolean hasCollision) {
+        doAnswer(invocation -> {
+            Entity entity = invocation.getArgument(0);
+            if (entity.getDirection() == direction) {
+                entity.setCollisionOn(hasCollision);
+            }
+            return null;
+        }).when(mockCollisionChecker).checkTile(any(Entity.class));
+    }
 }
