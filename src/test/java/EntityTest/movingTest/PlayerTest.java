@@ -1,8 +1,6 @@
-package EntityTest.movingTest;
 
 package EntityTest.movingTest;
 import com.sfu.group4.Entity.Direction;
-import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.Diamond;
@@ -11,7 +9,6 @@ import com.sfu.group4.Entity.stationary.Pithole;
 import com.sfu.group4.Entity.stationary.Puddle;
 import com.sfu.group4.main.CollisionChecker;
 import com.sfu.group4.resLoader.ImageLoader;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
@@ -19,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.KeyHandler;
+import com.sfu.group4.main.Sound;
 
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -58,6 +56,10 @@ public class PlayerTest {
 
     private Player player;
 
+    @Mock
+
+    Sound sound;
+
 
     @BeforeEach
     void setup() throws IOException{
@@ -66,6 +68,7 @@ public class PlayerTest {
         gp = mock(GamePanel.class);
         ck = mock(CollisionChecker.class);
         mockCoin = mock(GoldCoin.class);
+        sound = mock(Sound.class);
         thievesList = new ArrayList<>();
 
         when(gp.getLoader()).thenReturn(mockImageLoader);
@@ -107,6 +110,9 @@ public class PlayerTest {
 
     @Test
     void testGoldCoinInteraction(){
+
+        player.setScore(0);
+
         mockCoin.setWorldPosX(100);
         mockCoin.setWorldPosY(100);
 
@@ -114,19 +120,15 @@ public class PlayerTest {
         player.setWorldPosX(100);
         player.setWorldPosY(100);
 
-        player.setScore(0);
+        
 
+        player.positionUpdate();
 
-
-        System.out.println(player.getScore());
-        player.checkCollisionWith(mockCoin);
-        mockCoin.setCollected(false);
-        gp.update();
-
-        System.out.println(player.getScore());
+        mockCoin.interact(player, sound);
+        
 
         assertTrue(player.checkCollisionWith(mockCoin));
-        assertTrue(player.getScore() == 0);
+        assertTrue(player.getScore() == 100);
 
     }
 
@@ -138,9 +140,10 @@ public class PlayerTest {
         player.setWorldPosY(100);
 
         player.positionUpdate();
+        diamond.interact(player, sound);
 
         assertTrue(player.checkCollisionWith(diamond));
-        ///assertTrue(player.getScore() == 500);
+        assertTrue(player.getScore() == 500);
     }
 
     @Test
@@ -152,9 +155,10 @@ public class PlayerTest {
         player.setScore(100);
 
         player.positionUpdate();
+        puddle.interact(player, sound);
 
         assertTrue(player.checkCollisionWith(puddle));
-        ///assertTrue(player.getScore() == 0);
+        assertTrue(player.getScore() == 0);
     }
 
     @Test
@@ -166,9 +170,10 @@ public class PlayerTest {
         player.setScore(200);
 
         player.positionUpdate();
+        pithole.interact(player, sound);
 
         assertTrue(player.checkCollisionWith(pithole));
-       /// assertTrue(player.getScore() == 0);
+        assertTrue(player.getScore() == 0);
     }
 
     @Test
