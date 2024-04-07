@@ -5,6 +5,8 @@ import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.main.CollisionChecker;
+import com.sfu.group4.main.GameState;
+import com.sfu.group4.main.Sound;
 import com.sfu.group4.resLoader.ImageLoader;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,6 +38,9 @@ public class ThiefTest {
     private BufferedImage mockImage;
 
     @Mock
+    private Sound mockSound;
+
+    @Mock
     CollisionChecker mockCollisionChecker;
     private List<Thief> thievesList;
     private Thief thief;
@@ -47,6 +52,7 @@ public class ThiefTest {
         when(mockGamePanel.getLoader()).thenReturn(mockImageLoader);
         when(mockImageLoader.loadImage(anyString())).thenReturn(mockImage);
         when(mockGamePanel.getCk()).thenReturn(mockCollisionChecker);
+        when(mockGamePanel.getPlayer()).thenReturn(mockPlayer);
 
         thievesList = new ArrayList<>();
         thief = new Thief(mockGamePanel, mockPlayer, thievesList, 100, 100, 5);
@@ -229,6 +235,23 @@ public class ThiefTest {
 
         // Assert that the direction is changed from UP to avoid collision
         assertNotEquals(Direction.UP, thief.getDirection(), "Thief should find an alternative direction to avoid collision.");
+    }
+    @Test
+    void testInteract() {
+        when(mockPlayer.checkCollisionWith(thief)).thenReturn(true);
+
+        thief.interact(mockPlayer, mockSound);
+
+        verify(mockSound).setFile(2); // Checks if the correct sound file is set
+        verify(mockSound).play();     // Checks if the sound is played
+        verify(mockGamePanel).setCurrent_state(GameState.END_STATE); // Verifies game state change
+        verify(mockGamePanel).setThiefCaughtPlayer(true);            // Verifies the player is marked as caught
+    }
+
+    @Test
+    void testShouldInteract(){
+        when(mockPlayer.checkCollisionWith(thief)).thenReturn(true);
+        Assertions.assertTrue(thief.shouldInteract());
     }
 
 
