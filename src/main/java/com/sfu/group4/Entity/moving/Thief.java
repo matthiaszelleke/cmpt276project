@@ -174,16 +174,8 @@ public class Thief extends Entity implements Interacts, Moves{
             int originalY = this.getWorldPosY();
             applyDirectionToPosition(newDirection);
 
-            spriteCount++;
-            if(spriteCount > 12){
-                if(spriteNum == 1){
-                    spriteNum = 2;
-                }
-                else if(spriteNum == 2){
-                    spriteNum = 1;
-                }
-                spriteCount = 0;
-            }
+            updateSpriteAnimation();
+
             gp.getCk().checkTile(this);
 
             if(isCollisionOn() || checkCollisionWithOtherThieves()) {
@@ -324,6 +316,13 @@ public class Thief extends Entity implements Interacts, Moves{
         }
     }
     public boolean shouldInteract(){
-        return (gp.player.checkCollisionWith(this));
+        return (gp.getPlayer().checkCollisionWith(this));
+    }
+    private void updateSpriteAnimation() {
+        spriteCount++;
+        if (spriteCount > 12) {
+            spriteNum = spriteNum == 1 ? 2 : 1;
+            spriteCount = 0;
+        }
     }
 }
