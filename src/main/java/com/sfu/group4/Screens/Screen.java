@@ -12,7 +12,6 @@ public abstract class Screen {
     Graphics2D g2;
     public static int rewardsLeft;
     public int rewardsTaken;
-    public int commandNum = 0;
 
     public Screen(GamePanel gp, Graphics2D g2) {
         this.gp = gp;

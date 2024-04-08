@@ -61,7 +61,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     private CollisionChecker ck = new CollisionChecker(this);
 
-    public TitleScreen titleScreen;
+    private TitleScreen titleScreen;
     public PlayScreen playScreen;
     public EndScreen endScreen;
     public PauseScreen pauseScreen;
@@ -203,10 +203,6 @@ public class GamePanel extends JPanel implements Runnable{
 
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D)g;
-        titleScreen = new TitleScreen(this, g2);
-        playScreen = new PlayScreen(this, g2);
-        endScreen = new EndScreen(this, g2);
-        pauseScreen = new PauseScreen(this, g2);
 
         if(current_state == GameState.TITLE_STATE){
             titleScreen.draw();
@@ -292,5 +288,12 @@ public class GamePanel extends JPanel implements Runnable{
     }
     public Player getPlayer(){
         return this.player;
+    }
+
+    public TitleScreen getTitleScreen(){
+        return this.titleScreen;
+    }
+    public void setTitleScreen(TitleScreen titleScreen){
+        this.titleScreen = titleScreen;
     }
 }
