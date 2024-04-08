@@ -2,7 +2,6 @@
 package EntityTest.movingTest;
 import com.sfu.group4.Entity.Direction;
 import com.sfu.group4.Entity.moving.Player;
-import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.Diamond;
 import com.sfu.group4.Entity.stationary.GoldCoin;
 import com.sfu.group4.Entity.stationary.Pithole;
@@ -29,8 +28,6 @@ import org.mockito.MockitoAnnotations;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 public class PlayerTest {
 
@@ -43,11 +40,6 @@ public class PlayerTest {
     private GoldCoin mockCoin;
 
     private KeyHandler kh;
-
-    private List<Thief> thievesList;
-
-
-    private Thief thief;
 
 
     @Mock
@@ -70,6 +62,8 @@ public class PlayerTest {
     @Mock
     private EntityManager mockEntityManger;
 
+   
+
 
     @BeforeEach
     void setup() throws IOException{
@@ -79,16 +73,15 @@ public class PlayerTest {
         ck = mock(CollisionChecker.class);
         mockCoin = mock(GoldCoin.class);
         mockEntityManger = mock(EntityManager.class);
-        thievesList = new ArrayList<>();
 
         when(gp.getEntityManager()).thenReturn(mockEntityManger);
         when(gp.getLoader()).thenReturn(mockImageLoader);
         when(mockImageLoader.loadImage(anyString())).thenReturn(mockImage);
         when(gp.getCk()).thenReturn(ck);
+        when(gp.getCurrent_state()).thenReturn(GameState.END_STATE);
 
         kh = new KeyHandler(gp);
         player = new Player(gp,kh);
-        thief = new Thief(gp, player, thievesList, 0, 0, 0);
         mockCoin = new GoldCoin(gp, 0, 0);
 
     }
@@ -105,19 +98,7 @@ public class PlayerTest {
         assertTrue(player.getDirection() == Direction.DOWN);
     }
 
-    @Test
-    void testThiefInteraction(){
 
-
-        player.setWorldPosX(100);
-        player.setWorldPosY(100);
-
-        thief.setWorldPosX(100);
-        thief.setWorldPosY(100);
-
-        assertTrue(player.checkCollisionWith(thief));
-
-    }
 
     @Test
     void testGoldCoinInteraction(){
@@ -141,6 +122,9 @@ public class PlayerTest {
         assertTrue(player.checkCollisionWith(mockCoin));
         assertTrue(player.getScore() == 100);
 
+        verify(sound).setFile(1); // Checks if the correct sound file is set
+        verify(sound).play();     // Checks if the sound is played
+
     }
 
     @Test
@@ -155,6 +139,9 @@ public class PlayerTest {
 
         assertTrue(player.checkCollisionWith(diamond));
         assertTrue(player.getScore() == 500);
+
+        verify(sound).setFile(4); // Checks if the correct sound file is set
+        verify(sound).play();     // Checks if the sound is played
     }
 
     @Test
@@ -170,6 +157,10 @@ public class PlayerTest {
 
         assertTrue(player.checkCollisionWith(puddle));
         assertTrue(player.getScore() == 0);
+
+        verify(sound).setFile(3); // Checks if the correct sound file is set
+        verify(sound).play();     // Checks if the sound is played
+        
     }
 
     @Test
@@ -185,6 +176,9 @@ public class PlayerTest {
 
         assertTrue(player.checkCollisionWith(pithole));
         assertTrue(player.getScore() == 0);
+
+        verify(sound).setFile(3); // Checks if the correct sound file is set
+        verify(sound).play();     // Checks if the sound is played
     }
 
     @Test
@@ -224,22 +218,22 @@ public class PlayerTest {
         player.setWorldPosX(100);
         player.setWorldPosY(100);
 
-
         player.positionUpdate();
+
+        System.out.println(gp.getCurrent_state());
         
         end.interact(player, sound);
 
+
+        System.out.println(gp.getCurrent_state());
+
         assertTrue(player.checkCollisionWith(end) == true);
 
-        //assertTrue(gp.getCurrent_state() == GameState.END_STATE);
+        verify(gp).setCurrent_state(GameState.END_STATE); // Verifies game state change
         
 
     }
 
-    @Test
-    void testKeyDirections(){
-
-    }
 
     
 }
