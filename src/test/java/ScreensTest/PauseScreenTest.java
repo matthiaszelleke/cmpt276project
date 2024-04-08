@@ -1,29 +1,28 @@
 package ScreensTest;
 
 import java.awt.FontMetrics;
+import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Screens.*;
+import com.sfu.group4.main.EntityManager;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.resLoader.ImageLoader;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.*;
 import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 
 import org.junit.jupiter.api.BeforeEach;
-import static org.junit.jupiter.api.Assertions.*;
 
 public class PauseScreenTest {
-
-    PauseScreen pauseScreen;
 
     @Mock
     private GamePanel mockGamePanel;
@@ -35,29 +34,45 @@ public class PauseScreenTest {
     private Graphics2D mockGraphics;
     @Mock
     private BufferedImage mockImage;
+    @Mock
+    private FontMetrics mockFontMetrics;
+    @Mock
+    private Rectangle2D mockBounds;
+    @Mock
+    private EntityManager entityManager;
+
+    PauseScreen pauseScreen;
+    String text;
 
     @BeforeEach
-    void setup() {
+    void setUp() {
+        text = "PAUSED";
 
         MockitoAnnotations.openMocks(this);
 
-        when(mockGamePanel.screenHeight).thenReturn(600); // Mock the screen height
-        when(mockGraphics.getFontMetrics()).thenReturn(mock(FontMetrics.class)); // Mock FontMetrics if needed
+        when(mockGraphics.getFontMetrics()).thenReturn(mockFontMetrics);
 
+        when(mockFontMetrics.getStringBounds(text, mockGraphics)).thenReturn(mockBounds);
+
+        mockBounds = mockFontMetrics.getStringBounds(text, mockGraphics);
+        when(mockFontMetrics.getStringBounds(anyString(), any(Graphics.class))).thenReturn(mockBounds);
+
+        when(mockBounds.getWidth()).thenReturn(49.00);
+
+        when(mockGamePanel.getEntityManager()).thenReturn(entityManager);
+        
         pauseScreen = new PauseScreen(mockGamePanel, mockGraphics);
     }
 
     @Test
     void testDraw() {
-        //     pauseScreen.draw();
+        pauseScreen.draw();
 
-        //     int expectedX = pauseScreen.getXforCentre("PAUSED");
-        //     int expectedY = mockGamePanel.screenHeight/2;
+        int expectedX = pauseScreen.getXforCentre(text);
+        int expectedY = mockGamePanel.screenHeight/2;
 
-        //     verify(mockGraphics).drawString(eq("PAUSED"), eq(expectedX), eq(expectedY));
-        // 
-
-        assertTrue(true);
+        verify(mockGraphics).drawString(eq(text), eq(expectedX), eq(expectedY));
+         
     }
 
 }
