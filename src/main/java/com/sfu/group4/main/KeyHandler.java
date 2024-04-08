@@ -71,6 +71,7 @@ public class KeyHandler implements KeyListener {
         }
         if(gp.getCurrent_state() == GameState.END_STATE){
             if(code == KeyEvent.VK_ENTER){
+                gp.setCurrent_state(GameState.TITLE_STATE);
                gp.resetGame();
             }
             if(code == KeyEvent.VK_ESCAPE){

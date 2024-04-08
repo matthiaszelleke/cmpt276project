@@ -97,12 +97,12 @@ public class KeyHandlerTest {
 
     @Test
     public void testGameTransitionFromPlayToPause() {
-        // Set the initial game state to TITLE_STATE
+        // Set the initial game state to PLAY_STATE
         when(mockGamePanel.getCurrent_state()).thenReturn(GameState.PLAY_STATE);
 
-        // Simulate pressing ENTER in the TITLE_STATE
-        KeyEvent pauseEvent = new KeyEvent(mockGamePanel, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), 0, KeyEvent.VK_P, 'P');
-        keyHandler.keyPressed(pauseEvent);
+        // Simulate pressing 'P' in the PLAY_STATE
+        KeyEvent playEvent = new KeyEvent(mockGamePanel, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), 0, KeyEvent.VK_P, 'P');
+        keyHandler.keyPressed(playEvent);
 
         // Verify that the game state transition logic is triggered
         verify(mockGamePanel).setCurrent_state(GameState.PAUSE_STATE);
@@ -110,17 +110,29 @@ public class KeyHandlerTest {
 
     @Test
     public void testGameTransitionFromPauseToPlay() {
-        // Set the initial game state to TITLE_STATE
+        // Set the initial game state to PAUSE_STATE
         when(mockGamePanel.getCurrent_state()).thenReturn(GameState.PAUSE_STATE);
 
-        // Simulate pressing ENTER in the TITLE_STATE
-        KeyEvent pauseEvent = new KeyEvent(mockGamePanel, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), 0, KeyEvent.VK_P, 'P');
-        keyHandler.keyPressed(pauseEvent);
+        // Simulate pressing 'P' in the PAUSE_STATE
+        KeyEvent event = new KeyEvent(mockGamePanel, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), 0, KeyEvent.VK_P, 'P');
+        keyHandler.keyPressed(event);
 
         // Verify that the game state transition logic is triggered
         verify(mockGamePanel).setCurrent_state(GameState.PLAY_STATE);
     }
 
+    @Test
+    public void testGameTransitionOnReset() {
+        // Set the initial game state to END_STATE
+        when(mockGamePanel.getCurrent_state()).thenReturn(GameState.END_STATE);
+
+        // Simulate pressing ENTER in the END_STATE
+        KeyEvent enterEvent = new KeyEvent(mockGamePanel, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), 0, KeyEvent.VK_ENTER, '\n');
+        keyHandler.keyPressed(enterEvent);
+
+        // Verify that the game state transition logic is triggered
+        verify(mockGamePanel).setCurrent_state(GameState.TITLE_STATE);
+    }
 
     @Test
     public void testKeyReleasedUP() {
