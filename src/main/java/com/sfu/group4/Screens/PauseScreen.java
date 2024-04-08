@@ -8,8 +8,8 @@ import java.awt.Color;
 
 public class PauseScreen extends Screen {
 
-    public PauseScreen(GamePanel gp) {
-        super(gp);
+    public PauseScreen(GamePanel gp, Graphics2D g2) {
+        super(gp, g2);
     }
 
     public void draw() {

@@ -7,8 +7,8 @@ import java.awt.Graphics2D;
 
 public class PlayScreen extends Screen {
 
-    public PlayScreen(GamePanel gp) {
-        super(gp);
+    public PlayScreen(GamePanel gp, Graphics2D g2) {
+        super(gp, g2);
     }
 
     public void draw() {

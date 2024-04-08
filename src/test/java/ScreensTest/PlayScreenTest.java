@@ -52,7 +52,7 @@ public class PlayScreenTest {
 
         //mockGamePanel.player = mockPlayer;
 
-        playScreen = new PlayScreen(mockGamePanel);
+        playScreen = new PlayScreen(mockGamePanel, mockGraphics);
     }
 
     @Test

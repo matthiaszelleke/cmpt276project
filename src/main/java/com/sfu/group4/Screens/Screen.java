@@ -6,8 +6,8 @@ import java.awt.Graphics2D;
 
 public abstract class Screen {
 
-    GamePanel gp;
-    Graphics2D g2;
+    public GamePanel gp;
+    public Graphics2D g2;
     public static int rewardsLeft;
     public int rewardsTaken;
 

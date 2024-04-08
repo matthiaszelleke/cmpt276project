@@ -201,6 +201,12 @@ public class GamePanel extends JPanel implements Runnable{
 
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D)g;
+        titleScreen = new TitleScreen(this, g2);
+        playScreen = new PlayScreen(this, g2);
+        endScreen = new EndScreen(this, g2);
+        pauseScreen = new PauseScreen(this, g2);
+        
+
         titleScreen.g2 = g2;
         endScreen.g2 = g2;
         playScreen.g2 = g2;
