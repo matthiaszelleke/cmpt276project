@@ -157,4 +157,11 @@ public abstract class Entity {
     public void setSpriteCount(int count){
         this.spriteCount = count;
     }
+    public void updateSpriteAnimation() {
+        spriteCount++;
+        if (spriteCount >= 12) {
+            spriteNum = spriteNum == 1 ? 2 : 1;
+            spriteCount = 0;
+        }
+    }
 }

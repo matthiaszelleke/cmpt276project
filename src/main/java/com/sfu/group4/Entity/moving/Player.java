@@ -95,17 +95,7 @@ public class Player extends Entity implements Moves{
             }
 
             /// player image changes every 12 frames
-            spriteCount++;
-            if(spriteCount > 12){
-                if(spriteNum == 1){
-                    spriteNum = 2;
-                }
-                else if(spriteNum == 2){
-                    spriteNum = 1;
-                }
-                spriteCount = 0;
-            }
-
+            updateSpriteAnimation();
             // check collision for the player
             // if hit the wall, stop moving
             //setCollisionOn(false);
