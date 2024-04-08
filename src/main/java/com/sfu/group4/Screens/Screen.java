@@ -2,19 +2,18 @@ package com.sfu.group4.Screens;
 
 import com.sfu.group4.main.GamePanel;
 
-import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics2D;
 
 public abstract class Screen {
 
     GamePanel gp;
-    public Graphics2D g2;
+    Graphics2D g2;
     public static int rewardsLeft;
     public int rewardsTaken;
 
-    public Screen(GamePanel gp) {
+    public Screen(GamePanel gp, Graphics2D g2) {
         this.gp = gp;
+        this.g2 = g2;
         rewardsLeft = gp.getEntityManager().getRewards().size();
         rewardsTaken = 0;
     }
@@ -25,6 +24,6 @@ public abstract class Screen {
         x = gp.screenWidth/2 - length/2;
         return x;
     }
-
+ 
     public abstract void draw();
 }
