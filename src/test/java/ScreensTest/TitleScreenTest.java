@@ -29,85 +29,62 @@ public class TitleScreenTest {
     @Mock
     private Player mockPlayer;
     @Mock
-    private ImageLoader mockImageLoader;
-    @Mock
     private Graphics2D mockGraphics;
-    @Mock
-    private BufferedImage mockImage;
     @Mock
     private FontMetrics mockFontMetrics;
     @Mock
-    private Rectangle2D mockBounds;
+    private Rectangle2D titleMockBounds;
+    @Mock
+    private Rectangle2D startMockBounds;
+    @Mock
+    private Rectangle2D promptMockBounds;
     @Mock
     private EntityManager entityManager;
 
     private TitleScreen titleScreen;
     private String titleText;
     private String startText;
-    private String quitText;
     private String promptCharacter;
+
 
     @BeforeEach
     void setUp() {
         titleText = "! Gold Rush Escape !";
         startText = "START";
-        quitText = "Quit";
         promptCharacter = ">";
 
         MockitoAnnotations.openMocks(this);
 
-        when(mockGamePanel.getEntityManager()).thenReturn(entityManager);
-
-        mockGamePanel.player = mockPlayer;
-
         when(mockGraphics.getFontMetrics()).thenReturn(mockFontMetrics);
 
-        when(mockFontMetrics.getStringBounds(anyString(), any(Graphics.class))).thenReturn(mockBounds);
-
+        when(mockFontMetrics.getStringBounds(titleText, mockGraphics)).thenReturn(titleMockBounds);
+        when(mockFontMetrics.getStringBounds(startText, mockGraphics)).thenReturn(startMockBounds);
+        when(mockFontMetrics.getStringBounds(promptCharacter, mockGraphics)).thenReturn(promptMockBounds);
         
+        when(mockGamePanel.getEntityManager()).thenReturn(entityManager);
 
-        titleScreen = new TitleScreen(mockGamePanel);
-        titleScreen.g2 = mockGraphics;
+        titleScreen = new TitleScreen(mockGamePanel, mockGraphics);
+
     }
 
     @Test
-    void testDrawTitle() {
-        mockBounds = mockFontMetrics.getStringBounds(titleText, mockGraphics);
-
-        titleScreen.drawTitle();
+    void testDrawTitleText() {
+        titleScreen.drawTitleText();
 
         int expectedX = titleScreen.getXforCentre(titleText);
         int expectedY = mockGamePanel.tileSize*3;
-        verify(mockGraphics).drawString(eq(titleText), eq(expectedX) ,eq(expectedY));
+        verify(mockGraphics).drawString(eq(titleText), eq(expectedX), eq(expectedY));
     }
 
     @Test
-    void testDrawStartOption() {
-        titleScreen.drawStartOption();
+    void testDrawStartText() {
+        titleScreen.drawStartText();
 
-        int expectedXStart = titleScreen.getXforCentre(startText);
-        int expectedYStart = mockGamePanel.tileSize*7;
-        verify(mockGraphics).drawString(eq(startText), eq(expectedXStart) ,eq(expectedYStart));
+        int expectedX = titleScreen.getXforCentre(startText);
+        int expectedY = mockGamePanel.tileSize*7;
+        verify(mockGraphics).drawString(eq(startText), eq(expectedX), eq(expectedY));
 
-        int expectedXPromptC = titleScreen.getXforCentre(promptCharacter) - mockGamePanel.tileSize;
-        int expectedYPromptC = mockGamePanel.tileSize*7;
-        verify(mockGraphics).drawString(eq(promptCharacter), eq(expectedXPromptC) ,eq(expectedYPromptC));
+        expectedX = expectedX - mockGamePanel.tileSize;
+        verify(mockGraphics).drawString(eq(promptCharacter), eq(expectedX), eq(expectedY));
     }
-
-    /*NOTE: Uncomment this once I pull the code from 
-             remote repo which fixes the Quit button on title screen
-    @Test
-    void testDrawQuitOption() {
-        titleScreen.drawQuitOption();
-
-        int expectedXQuit = titleScreen.getXforCentre(quitText);
-        int expectedYQuit = mockGamePanel.tileSize*9;
-        verify(mockGraphics).drawString(eq(quitText), eq(expectedXQuit) ,eq(expectedYQuit));
-
-        int expectedXPromptC = expectedXQuit - mockGamePanel.tileSize;
-        int expectedYPromptC = mockGamePanel.tileSize*9;
-        verify(mockGraphics).drawString(eq(promptCharacter), eq(expectedXPromptC) ,eq(expectedYPromptC));
-    }*/
-
-
 }
