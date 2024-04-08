@@ -43,7 +43,7 @@ public class EntityManager {
         for (Entity entity : entities) {
             if(entity instanceof Interacts){
                 if(entity.shouldInteract()){
-                    ((Interacts) entity).interact(this.gp.player, this.gp.sound);
+                    ((Interacts) entity).interact(this.gp.getPlayer(), this.gp.sound);
                 }
             }
             if(entity instanceof Moves){

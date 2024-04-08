@@ -48,7 +48,7 @@ public class GamePanel extends JPanel implements Runnable{
     KeyHandler keyH = new KeyHandler(this);
 
     private final ImageLoader imageLoader = new FileImageLoader();
-    public Player player = new Player(this, keyH);
+    private Player player = new Player(this, keyH);
 
     private EntityManager entityManager;
     List<Thief> allThieves = new ArrayList<>();
@@ -100,9 +100,8 @@ public class GamePanel extends JPanel implements Runnable{
         this.addKeyListener(keyH);
         this.setFocusable(true);
 
-        initializeEntities();
-
         tileM = new tilemanager(this);
+        initializeEntities();
 
     }
 
@@ -138,8 +137,8 @@ public class GamePanel extends JPanel implements Runnable{
      */
     public void resetGame(){
         entityManager.resetEntities();
-        initializeEntities();
         tileM.loadMap();
+        initializeEntities();
         timer.playTime = 0;
         Screen.rewardsLeft = entityManager.getRewards().size();
         setCurrent_state(GameState.TITLE_STATE);
@@ -290,5 +289,8 @@ public class GamePanel extends JPanel implements Runnable{
     }
     public EntityManager getEntityManager(){
         return this.entityManager;
+    }
+    public Player getPlayer(){
+        return this.player;
     }
 }
