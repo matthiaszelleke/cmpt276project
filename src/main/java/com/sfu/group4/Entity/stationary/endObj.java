@@ -1,7 +1,6 @@
 package com.sfu.group4.Entity.stationary;
 
 import com.sfu.group4.Entity.moving.Player;
-import com.sfu.group4.Screens.Screen;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.GameState;
 import com.sfu.group4.main.Sound;
@@ -16,7 +15,7 @@ public class endObj extends Reward implements Interacts{
     }
     @Override
     public void interact(Player player, Sound sound) {
-        if(player.checkCollisionWith(this) && Screen.rewardsLeft == 0){
+        if(player.checkCollisionWith(this) && gp.getEntityManager().getRewards().size() == 0){
             sound.setFile(5); // For game over
             sound.play();
             gp.setCurrent_state(GameState.END_STATE);
