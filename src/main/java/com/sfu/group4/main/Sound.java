@@ -26,23 +26,20 @@ public class Sound {
      * Constructs a Sound object and initializes it with sound files.
      * Sound files are loaded from the resources directory and converted into URLs.
      */
-    public Sound(){
+    public Sound() throws Exception{
         // Initialize the soundLoader before using it to load sound files
         soundLoader = new FileSoundLoader();
         loadSounds();
     }
 
-    private void loadSounds(){
-        try {
+    private void loadSounds() throws Exception{
             soundURLs.add(soundLoader.loadSound("/sound/title.wav"));
             soundURLs.add(soundLoader.loadSound("/sound/coin.wav"));
             soundURLs.add(soundLoader.loadSound("/sound/gameOver.wav"));
             soundURLs.add(soundLoader.loadSound("/sound/obstacle.wav"));
             soundURLs.add(soundLoader.loadSound("/sound/bonus.wav"));
             soundURLs.add(soundLoader.loadSound("/sound/win.wav"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    
     }
 
     /**

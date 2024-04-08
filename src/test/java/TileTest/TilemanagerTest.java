@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import com.sfu.group4.Entity.Entity;
+import com.sfu.group4.main.EntityManager;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.resLoader.ImageLoader;
 import com.sfu.group4.tile.tilemanager;
@@ -21,6 +23,8 @@ public class TilemanagerTest {
     @Mock
     GamePanel gp;
     @Mock
+    EntityManager em;
+    @Mock
     ImageLoader loader;
 
 
@@ -31,6 +35,7 @@ public class TilemanagerTest {
         gp = mock(GamePanel.class);
         loader = new FileImageLoader();
         when(gp.getLoader()).thenReturn(loader);
+        when(gp.getEntityManager()).thenReturn(em);
         tm = new tilemanager(gp);
 
     }
