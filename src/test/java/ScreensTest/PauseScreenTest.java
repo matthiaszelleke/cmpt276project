@@ -8,6 +8,8 @@ import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Screens.*;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.resLoader.ImageLoader;
+import com.sfu.group4.main.*;
+import java.util.ArrayList;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -35,15 +37,21 @@ public class PauseScreenTest {
     private Graphics2D mockGraphics;
     @Mock
     private BufferedImage mockImage;
+    @Mock
+    private EntityManager mockEntityManager;
 
     @BeforeEach
     void setup() {
 
         MockitoAnnotations.openMocks(this);
 
-        when(mockGamePanel.screenHeight).thenReturn(600); // Mock the screen height
+        //when(mockGamePanel.screenHeight).thenReturn(600); // Mock the screen height
         when(mockGraphics.getFontMetrics()).thenReturn(mock(FontMetrics.class)); // Mock FontMetrics if needed
-
+        mockGamePanel = mock(GamePanel.class);
+        mockGraphics = mock(Graphics2D.class);
+        mockEntityManager = mock(EntityManager.class);
+        when(mockGamePanel.getEntityManager()).thenReturn(mockEntityManager);
+        when(mockEntityManager.getRewards()).thenReturn(new ArrayList<>());
         pauseScreen = new PauseScreen(mockGamePanel, mockGraphics);
     }
 
