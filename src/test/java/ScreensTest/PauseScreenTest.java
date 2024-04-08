@@ -69,7 +69,7 @@ public class PauseScreenTest {
         pauseScreen.draw();
 
         int expectedX = pauseScreen.getXforCentre(text);
-        int expectedY = mockGamePanel.screenHeight/2;
+        int expectedY = mockGamePanel.screenHeight/3;
 
         verify(mockGraphics).drawString(eq(text), eq(expectedX), eq(expectedY));
          
