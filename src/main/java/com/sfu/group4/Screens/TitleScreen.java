@@ -47,7 +47,6 @@ public class TitleScreen extends Screen {
         int y = gp.tileSize*9;
         g2.drawString(text,x,y);
         if(commandNum == 1){
-            System.out.println(x-gp.tileSize + ", " + y);
             g2.drawString(">",x-gp.tileSize,y);
         }
     }
