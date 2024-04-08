@@ -81,6 +81,7 @@ public class PlayerTest {
         mockEntityManger = mock(EntityManager.class);
         thievesList = new ArrayList<>();
 
+        when(gp.getEntityManager()).thenReturn(mockEntityManger);
         when(gp.getLoader()).thenReturn(mockImageLoader);
         when(mockImageLoader.loadImage(anyString())).thenReturn(mockImage);
         when(gp.getCk()).thenReturn(ck);
@@ -226,11 +227,11 @@ public class PlayerTest {
 
         player.positionUpdate();
         
-        //end.interact(player, sound);
+        end.interact(player, sound);
 
         assertTrue(player.checkCollisionWith(end) == true);
 
-        // assertTrue(gp.getCurrent_state() == GameState.END_STATE);
+        //assertTrue(gp.getCurrent_state() == GameState.END_STATE);
         
 
     }
