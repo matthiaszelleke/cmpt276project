@@ -26,18 +26,10 @@ public class TitleScreen extends Screen {
         x = getXforCentre(text);
         y = gp.tileSize*7;
         g2.drawString(text,x,y);
-        if(commandNum == 0){
-            g2.drawString(">",x-gp.tileSize,y);
-        }
+        g2.drawString(">",x-gp.tileSize,y);
+        
 
-        g2.setFont(FontFactory.createFont(48));
-        text = "Quit";
-        x = getXforCentre(text);
-        y = gp.tileSize*9;
-        g2.drawString(text,x,y);
-        if(commandNum == 1){
-            g2.drawString(">",x-gp.tileSize,y);
-        }
+       
         
     }
 
