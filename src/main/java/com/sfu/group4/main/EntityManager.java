@@ -2,11 +2,8 @@ package com.sfu.group4.main;
 
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.moving.Moves;
-import com.sfu.group4.Entity.moving.Player;
-import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.GoldCoin;
 import com.sfu.group4.Entity.stationary.Interacts;
-import com.sfu.group4.Entity.stationary.Punishment;
 import com.sfu.group4.Entity.stationary.Reward;
 
 import java.awt.Graphics2D;
@@ -43,7 +40,7 @@ public class EntityManager {
         for (Entity entity : entities) {
             if(entity instanceof Interacts){
                 if(entity.shouldInteract()){
-                    ((Interacts) entity).interact(this.gp.player, this.gp.sound);
+                    ((Interacts) entity).interact(this.gp.getPlayer(), this.gp.sound);
                 }
             }
             if(entity instanceof Moves){
@@ -68,6 +65,10 @@ public class EntityManager {
                 rewards.remove((Reward) entity);
             }
         }
+    }
+
+    public List<Entity> getEntities(){
+        return entities;
     }
 
 }

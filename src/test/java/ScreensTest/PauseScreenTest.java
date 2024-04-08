@@ -11,7 +11,6 @@ import com.sfu.group4.Screens.*;
 import com.sfu.group4.main.EntityManager;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.resLoader.ImageLoader;
-
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -36,6 +35,7 @@ public class PauseScreenTest {
     private EntityManager entityManager;
 
     PauseScreen pauseScreen;
+    
     String text;
 
     @BeforeEach

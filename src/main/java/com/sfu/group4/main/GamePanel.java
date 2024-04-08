@@ -10,7 +10,6 @@ import javax.swing.JPanel;
 
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
-import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.Screens.EndScreen;
 import com.sfu.group4.Screens.PauseScreen;
 import com.sfu.group4.Screens.PlayScreen;
@@ -48,7 +47,7 @@ public class GamePanel extends JPanel implements Runnable{
     KeyHandler keyH = new KeyHandler(this);
 
     private final ImageLoader imageLoader = new FileImageLoader();
-    public Player player = new Player(this, keyH);
+    private Player player = new Player(this, keyH);
 
     private EntityManager entityManager = new EntityManager(this);
     List<Thief> allThieves = new ArrayList<>();
@@ -61,10 +60,10 @@ public class GamePanel extends JPanel implements Runnable{
 
     private CollisionChecker ck = new CollisionChecker(this);
 
-    public TitleScreen titleScreen = new TitleScreen(this);
-    public PlayScreen playScreen = new PlayScreen(this);
-    public EndScreen endScreen = new EndScreen(this);
-    public PauseScreen pauseScreen = new PauseScreen(this);
+    private TitleScreen titleScreen;
+    public PlayScreen playScreen;
+    public EndScreen endScreen;
+    public PauseScreen pauseScreen;
 
     public Timer timer = new Timer(this);
 
@@ -90,8 +89,8 @@ public class GamePanel extends JPanel implements Runnable{
      * Initializes the game panel with predefined settings, including screen size and
      * game world dimensions. It also sets up key listeners and other initial states.
      */
-    public GamePanel(){
-        //entityManager = new EntityManager(this);
+    public GamePanel() throws Exception{
+        entityManager = new EntityManager(this);
         current_state = GameState.TITLE_STATE;
 
         this.setPreferredSize(new Dimension(screenWidth,screenHeight));
@@ -100,9 +99,8 @@ public class GamePanel extends JPanel implements Runnable{
         this.addKeyListener(keyH);
         this.setFocusable(true);
 
-        initializeEntities();
-
         tileM = new tilemanager(this);
+        initializeEntities();
 
     }
 
@@ -138,11 +136,10 @@ public class GamePanel extends JPanel implements Runnable{
      */
     public void resetGame(){
         entityManager.resetEntities();
-        initializeEntities();
         tileM.loadMap();
+        initializeEntities();
         timer.playTime = 0;
         Screen.rewardsLeft = entityManager.getRewards().size();
-        setCurrent_state(GameState.TITLE_STATE);
         //gameState = 1;
         ScoreboardManager.times = 0;
     }
@@ -290,5 +287,15 @@ public class GamePanel extends JPanel implements Runnable{
     }
     public EntityManager getEntityManager(){
         return this.entityManager;
+    }
+    public Player getPlayer(){
+        return this.player;
+    }
+
+    public TitleScreen getTitleScreen(){
+        return this.titleScreen;
+    }
+    public void setTitleScreen(TitleScreen titleScreen){
+        this.titleScreen = titleScreen;
     }
 }

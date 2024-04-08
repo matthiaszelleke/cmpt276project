@@ -3,7 +3,6 @@ package com.sfu.group4.Entity.stationary;
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.main.GamePanel;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.io.IOException;
 
@@ -67,8 +66,8 @@ public class Reward extends Entity {
      */
     @Override
     public void draw(Graphics2D g2) {
-        int screenX = this.getWorldPosX() - gp.player.getWorldPosX() + gp.player.screenX;
-        int screenY = this.getWorldPosY() - gp.player.getWorldPosY() + gp.player.screenY;
+        int screenX = this.getWorldPosX() - gp.getPlayer().getWorldPosX() + gp.getPlayer().getScreenX();
+        int screenY = this.getWorldPosY() - gp.getPlayer().getWorldPosY() + gp.getPlayer().getScreenY();
 
         if(screenX + gp.tileSize > 0 && screenY + gp.tileSize > 0 &&
                 screenX < gp.screenWidth && screenY < gp.screenHeight) {

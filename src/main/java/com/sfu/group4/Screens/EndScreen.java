@@ -5,7 +5,6 @@ import com.sfu.group4.main.ScoreboardManager;
 import com.sfu.group4.main.Statistic;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
 
@@ -16,7 +15,7 @@ public class EndScreen extends Screen {
     }
 
     public void draw() {
-        if (gp.getThiefCaughtPlayer() || gp.player.getScore() <= 0) {
+        if (gp.getThiefCaughtPlayer() || gp.getPlayer().getScore() <= 0) {
             drawGameLost();
         } else {
             drawGameWon();
@@ -28,7 +27,7 @@ public class EndScreen extends Screen {
         
         if (gp.getThiefCaughtPlayer()) {
             drawThiefCaughtPlayer();
-        } else if (gp.player.getScore() < 0){
+        } else if (gp.getPlayer().getScore() < 0){
             drawGotNegativeScore();
         }
 
@@ -92,7 +91,7 @@ public class EndScreen extends Screen {
 
     public void drawFinalScore() {
 
-        String finalScoreMessage = "Your Score: " + gp.player.getScore();
+        String finalScoreMessage = "Your Score: " + gp.getPlayer().getScore();
 
         int finalScoreMessageX = getXforCentre(finalScoreMessage);
         int finalScoreMessageY = (int) (0.6 * gp.screenHeight);
@@ -130,7 +129,7 @@ public class EndScreen extends Screen {
         Color brown = new Color(153, 102, 0);
         drawScoreboardBackground(brown);
 
-        Statistic mostRecentStatistic = new Statistic(gp.player.getScore(), gp.timer.getPlayTime());
+        Statistic mostRecentStatistic = new Statistic(gp.getPlayer().getScore(), gp.timer.getPlayTime());
 
         gp.mostRecentStatistics.add(mostRecentStatistic);
         saveScore(mostRecentStatistic);
@@ -152,7 +151,7 @@ public class EndScreen extends Screen {
         drawBestTimeMessage(bestTime);
 
         double playerTime = gp.timer.getPlayTime();
-        drawPlayerScoreAndTimeMessage(gp.player.getScore(), playerTime);
+        drawPlayerScoreAndTimeMessage(gp.getPlayer().getScore(), playerTime);
 
         drawMostRecentScoresAndTimes(numOfStatistics);
     }
@@ -236,7 +235,7 @@ public class EndScreen extends Screen {
     public void drawPlayerScoreAndTimeMessage(int score, double time) {
         g2.setFont(FontFactory.createFont(20));
         g2.setColor(Color.BLACK);
-        String yourStatisticMessage = "Your Score: " + gp.player.getScore() + ", Your Time: " + gp.timer.dFormat.format(time);
+        String yourStatisticMessage = "Your Score: " + gp.getPlayer().getScore() + ", Your Time: " + gp.timer.dFormat.format(time);
 
         int yourStatisticMessageX = getXforCentre(yourStatisticMessage);
         int yourStatisticMessageY = (int) (0.55 * gp.screenHeight);
