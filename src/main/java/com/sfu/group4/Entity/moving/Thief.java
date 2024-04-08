@@ -298,10 +298,6 @@ public class Thief extends Entity implements Interacts, Moves{
         return false;
     }
 
-    public void setDirection(Direction direction) {
-        this.direction = direction;
-    }
-
     @Override
     public void interact(Player player, Sound sound) {
         if (player.checkCollisionWith(this)){

@@ -141,6 +141,10 @@ public abstract class Entity {
         // Check if the rectangles overlap
         return playerRect.intersects(entityRect);
     }
+
+    public void setDirection(Direction direction) {
+        this.direction = direction;
+    }
     public boolean shouldDraw() {
         return true;
     }
