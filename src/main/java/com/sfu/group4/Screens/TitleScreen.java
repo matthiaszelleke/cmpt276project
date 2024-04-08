@@ -10,8 +10,8 @@ public class TitleScreen extends Screen {
 
     public int commandNum = 0;
 
-    public TitleScreen(GamePanel gp, Graphics2D g2) {
-        super(gp, g2);
+    public TitleScreen(GamePanel gp) {
+        super(gp);
     }
 
     public void draw() {

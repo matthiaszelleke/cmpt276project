@@ -9,8 +9,8 @@ import java.util.List;
 
 public class PlayScreen extends Screen {
 
-    public PlayScreen(GamePanel gp, Graphics2D g2) {
-        super(gp, g2);
+    public PlayScreen(GamePanel gp) {
+        super(gp);
     }
 
     public void draw() {

@@ -11,8 +11,8 @@ import java.util.ArrayList;
 
 public class EndScreen extends Screen {
 
-    public EndScreen(GamePanel gp, Graphics2D g2) {
-        super(gp, g2);
+    public EndScreen(GamePanel gp) {
+        super(gp);
     }
 
     public void draw() {

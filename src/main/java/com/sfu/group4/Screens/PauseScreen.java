@@ -8,8 +8,8 @@ import java.awt.Graphics2D;
 
 public class PauseScreen extends Screen {
 
-    public PauseScreen(GamePanel gp, Graphics2D g2) {
-        super(gp, g2);
+    public PauseScreen(GamePanel gp) {
+        super(gp);
     }
 
     public void draw() {

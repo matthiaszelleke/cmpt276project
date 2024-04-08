@@ -66,7 +66,8 @@ public class TitleScreenTest {
 
         
 
-        titleScreen = new TitleScreen(mockGamePanel, mockGraphics);
+        titleScreen = new TitleScreen(mockGamePanel);
+        titleScreen.g2 = mockGraphics;
     }
 
     @Test

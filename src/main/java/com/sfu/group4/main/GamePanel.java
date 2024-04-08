@@ -50,7 +50,7 @@ public class GamePanel extends JPanel implements Runnable{
     private final ImageLoader imageLoader = new FileImageLoader();
     public Player player = new Player(this, keyH);
 
-    private EntityManager entityManager;
+    private EntityManager entityManager = new EntityManager(this);
     List<Thief> allThieves = new ArrayList<>();
 
 
@@ -61,10 +61,10 @@ public class GamePanel extends JPanel implements Runnable{
 
     private CollisionChecker ck = new CollisionChecker(this);
 
-    public TitleScreen titleScreen;
-    public PlayScreen playScreen;
-    public EndScreen endScreen;
-    public PauseScreen pauseScreen;
+    public TitleScreen titleScreen = new TitleScreen(this);
+    public PlayScreen playScreen = new PlayScreen(this);
+    public EndScreen endScreen = new EndScreen(this);
+    public PauseScreen pauseScreen = new PauseScreen(this);
 
     public Timer timer = new Timer(this);
 
@@ -91,7 +91,7 @@ public class GamePanel extends JPanel implements Runnable{
      * game world dimensions. It also sets up key listeners and other initial states.
      */
     public GamePanel(){
-        entityManager = new EntityManager(this);
+        //entityManager = new EntityManager(this);
         current_state = GameState.TITLE_STATE;
 
         this.setPreferredSize(new Dimension(screenWidth,screenHeight));
@@ -204,10 +204,10 @@ public class GamePanel extends JPanel implements Runnable{
 
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D)g;
-        titleScreen = new TitleScreen(this, g2);
-        playScreen = new PlayScreen(this, g2);
-        endScreen = new EndScreen(this, g2);
-        pauseScreen = new PauseScreen(this, g2);
+        titleScreen.g2 = g2;
+        endScreen.g2 = g2;
+        playScreen.g2 = g2;
+        pauseScreen.g2 = g2;
 
         if(current_state == GameState.TITLE_STATE){
             titleScreen.draw();

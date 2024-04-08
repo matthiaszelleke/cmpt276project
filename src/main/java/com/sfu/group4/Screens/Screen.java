@@ -9,14 +9,12 @@ import java.awt.Graphics2D;
 public abstract class Screen {
 
     GamePanel gp;
-    Graphics2D g2;
+    public Graphics2D g2;
     public static int rewardsLeft;
     public int rewardsTaken;
-    public int commandNum = 0;
 
-    public Screen(GamePanel gp, Graphics2D g2) {
+    public Screen(GamePanel gp) {
         this.gp = gp;
-        this.g2 = g2;
         rewardsLeft = gp.getEntityManager().getRewards().size();
         rewardsTaken = 0;
     }
