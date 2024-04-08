@@ -13,7 +13,7 @@ public class App {
      *
      * @param args Command line arguments (not used in this).
      */
-    public static void main( String[] args )
+    public static void main( String[] args ) throws Exception
     {
         // Create the main game window (JFrame) and set its basic properties
         JFrame window = new JFrame();

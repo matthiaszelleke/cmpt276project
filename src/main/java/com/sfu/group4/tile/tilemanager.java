@@ -2,7 +2,7 @@ package com.sfu.group4.tile;
 
 import java.awt.Graphics2D;
 import java.io.BufferedReader;
-
+import java.io.IOException;
 
 import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.main.GamePanel;
@@ -16,11 +16,11 @@ public class tilemanager {
     public int mapTileNumber[][];
     private ImageLoader imageLoader;
 
-    public tilemanager(GamePanel gp){
+    public tilemanager(GamePanel gp) throws Exception{
         this.gp = gp;
         this.imageLoader = gp.getLoader();
 
-        tile = new tile[10];
+        tile = new tile[9];
 
 
         mapTileNumber = new int[gp.maxWorldCol][gp.maxWorldRow];
@@ -30,10 +30,9 @@ public class tilemanager {
         loadMap();
     }
 
-    public void getTileImage(){
+    public void getTileImage() throws IOException{
         
             
-            try {
                 tile[0] = new tile(imageLoader.loadImage("/tiles/grass-tile.png"), false);
 
                 tile[1] = new tile(imageLoader.loadImage("/tiles/wall.png"), true);
@@ -51,11 +50,6 @@ public class tilemanager {
                 tile[7] = new tile(imageLoader.loadImage("/tiles/grass-tile-fence-vertical.png"), true);
 
                 tile[8] = new tile(imageLoader.loadImage("/tiles/black-tile.png"), true);
-
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
             
         
     }

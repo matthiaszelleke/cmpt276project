@@ -90,7 +90,7 @@ public class GamePanel extends JPanel implements Runnable{
      * Initializes the game panel with predefined settings, including screen size and
      * game world dimensions. It also sets up key listeners and other initial states.
      */
-    public GamePanel(){
+    public GamePanel() throws Exception{
         entityManager = new EntityManager(this);
         current_state = GameState.TITLE_STATE;
 
