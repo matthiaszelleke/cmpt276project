@@ -15,30 +15,40 @@ public class TitleScreen extends Screen {
     }
 
     public void draw() {
+        drawTitle();
+        drawStartOption();
+        drawQuitOption();   
+    }
+
+    public void drawTitle() {
         g2.setColor(Color.WHITE);
         g2.setFont(FontFactory.createFont(64));
         String text = "! Gold Rush Escape !";
         int x = getXforCentre(text);
         int y = gp.tileSize*3;
         g2.drawString(text,x,y);
+    }
 
+    public void drawStartOption() {
         g2.setFont(FontFactory.createFont(48));
-        text = "START";
-        x = getXforCentre(text);
-        y = gp.tileSize*7;
+        String text = "START";
+        int x = getXforCentre(text);
+        int y = gp.tileSize*7;
         g2.drawString(text,x,y);
         if(commandNum == 0){
             g2.drawString(">",x-gp.tileSize,y);
         }
+    }
 
+    public void drawQuitOption() {
         g2.setFont(FontFactory.createFont(48));
-        text = "Quit";
-        x = getXforCentre(text);
-        y = gp.tileSize*9;
+        String text = "Quit";
+        int x = getXforCentre(text);
+        int y = gp.tileSize*9;
         g2.drawString(text,x,y);
         if(commandNum == 1){
+            System.out.println(x-gp.tileSize + ", " + y);
             g2.drawString(">",x-gp.tileSize,y);
         }
-        
     }
 }
