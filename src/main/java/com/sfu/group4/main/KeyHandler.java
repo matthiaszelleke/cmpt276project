@@ -47,27 +47,17 @@ public class KeyHandler implements KeyListener {
         // TITLE STATE
 
         if(gp.getCurrent_state() == GameState.TITLE_STATE){
-            if(code == KeyEvent.VK_W){
-                gp.getTitleScreen().setCommandNum(gp.getTitleScreen().getCommandNum() - 1);
-                if(gp.getTitleScreen().getCommandNum() < 0){
-                    gp.getTitleScreen().setCommandNum(1);
-                }
-            }
-            if(code == KeyEvent.VK_S){
-                gp.getTitleScreen().setCommandNum(gp.getTitleScreen().getCommandNum() + 1);
-                if(gp.getTitleScreen().getCommandNum() > 1){
-                    gp.getTitleScreen().setCommandNum(0);
-                }
-            }
+            
             if(code == KeyEvent.VK_ENTER){
-                if(gp.getTitleScreen().getCommandNum() == 0){
-                    gp.setCurrent_state(GameState.PLAY_STATE);
-                }
-                if(gp.getTitleScreen().getCommandNum() == 1){
+                gp.setCurrent_state(GameState.PLAY_STATE);
+                
+            }
+ 
+            if(code == KeyEvent.VK_ESCAPE){
                     System.exit(0);
                 }
                 
-            }
+            
         }
         if(gp.getCurrent_state() == GameState.END_STATE){
             if(code == KeyEvent.VK_ENTER){
