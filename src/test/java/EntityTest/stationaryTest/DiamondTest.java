@@ -41,6 +41,7 @@ public class DiamondTest {
         when(mockPlayer.getWorldPosY()).thenReturn(10);
         when(mockGamePanel.getLoader()).thenReturn(mockImageLoader);
         when(mockGamePanel.getPlayer()).thenReturn(mockPlayer);
+        mockGamePanel.timer = mock(com.sfu.group4.main.Timer.class);
         when(mockGamePanel.timer.getPlayTime()).thenReturn(3.0);
         diamond = new Diamond(mockGamePanel, 100, 100, 0, 10);
         diamond.up1 = mockImage;
@@ -72,6 +73,33 @@ public class DiamondTest {
 
         assertFalse(diamond.shouldDraw());
     }
+
+    @Test
+    void testShouldInteractWhenPlayerCollides() {
+        when(mockPlayer.checkCollisionWith(diamond)).thenReturn(true);
+        diamond.setCollected(true);
+
+        assertFalse(diamond.shouldInteract());
+    }
+
+    @Test
+    void testShouldNotInteractWhenPlayerDoesNotCollide() {
+        when(mockPlayer.checkCollisionWith(diamond)).thenReturn(false);
+        diamond.setCollected(false);
+
+        assertFalse(diamond.shouldInteract());
+    }
+
+    @Test
+    void testShouldInteractWhenPlayerCollidesAndNotCollected() {
+        when(mockPlayer.checkCollisionWith(diamond)).thenReturn(true);
+        diamond.setCollected(false);
+
+        assertTrue(diamond.shouldInteract());
+    }
+
+
+
 
 
     
