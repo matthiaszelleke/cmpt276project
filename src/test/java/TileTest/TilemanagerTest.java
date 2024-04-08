@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.main.EntityManager;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.resLoader.ImageLoader;
