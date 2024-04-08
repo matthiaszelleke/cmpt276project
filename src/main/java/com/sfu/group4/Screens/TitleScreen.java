@@ -7,7 +7,7 @@ import java.awt.Graphics2D;
 
 public class TitleScreen extends Screen {
 
-    public int commandNum = 0;
+    private int commandNum = 0;
 
     public TitleScreen(GamePanel gp, Graphics2D g2) {
         super(gp, g2);
@@ -39,5 +39,13 @@ public class TitleScreen extends Screen {
             g2.drawString(">",x-gp.tileSize,y);
         }
         
+    }
+
+    public int getCommandNum() {
+        return commandNum;
+    }
+
+    public void setCommandNum(int cmd){
+        this.commandNum = cmd;
     }
 }

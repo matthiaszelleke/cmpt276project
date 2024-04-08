@@ -60,7 +60,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     private CollisionChecker ck = new CollisionChecker(this);
 
-    public TitleScreen titleScreen;
+    private TitleScreen titleScreen;
     public PlayScreen playScreen;
     public EndScreen endScreen;
     public PauseScreen pauseScreen;
@@ -140,7 +140,6 @@ public class GamePanel extends JPanel implements Runnable{
         initializeEntities();
         timer.playTime = 0;
         Screen.rewardsLeft = entityManager.getRewards().size();
-        setCurrent_state(GameState.TITLE_STATE);
         //gameState = 1;
         ScoreboardManager.times = 0;
     }
@@ -291,5 +290,12 @@ public class GamePanel extends JPanel implements Runnable{
     }
     public Player getPlayer(){
         return this.player;
+    }
+
+    public TitleScreen getTitleScreen(){
+        return this.titleScreen;
+    }
+    public void setTitleScreen(TitleScreen titleScreen){
+        this.titleScreen = titleScreen;
     }
 }
