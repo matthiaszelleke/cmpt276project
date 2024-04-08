@@ -7,14 +7,19 @@ import com.sfu.group4.Entity.stationary.Diamond;
 import com.sfu.group4.Entity.stationary.GoldCoin;
 import com.sfu.group4.Entity.stationary.Pithole;
 import com.sfu.group4.Entity.stationary.Puddle;
+import com.sfu.group4.Entity.stationary.endObj;
 import com.sfu.group4.main.CollisionChecker;
+import com.sfu.group4.main.EntityManager;
 import com.sfu.group4.resLoader.ImageLoader;
+import com.sfu.group4.resLoader.SoundLoader;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.sfu.group4.main.GamePanel;
+import com.sfu.group4.main.GameState;
 import com.sfu.group4.main.KeyHandler;
 import com.sfu.group4.main.Sound;
 
@@ -57,8 +62,13 @@ public class PlayerTest {
     private Player player;
 
     @Mock
+    private Sound sound;
 
-    Sound sound;
+    @Mock
+    private SoundLoader mockSoundLoader;
+
+    @Mock
+    private EntityManager mockEntityManger;
 
 
     @BeforeEach
@@ -68,9 +78,10 @@ public class PlayerTest {
         gp = mock(GamePanel.class);
         ck = mock(CollisionChecker.class);
         mockCoin = mock(GoldCoin.class);
-        sound = mock(Sound.class);
+        mockEntityManger = mock(EntityManager.class);
         thievesList = new ArrayList<>();
 
+        when(gp.getEntityManager()).thenReturn(mockEntityManger);
         when(gp.getLoader()).thenReturn(mockImageLoader);
         when(mockImageLoader.loadImage(anyString())).thenReturn(mockImage);
         when(gp.getCk()).thenReturn(ck);
@@ -192,16 +203,43 @@ public class PlayerTest {
 
     @Test
     void testImpassableTileInteraction(){
-        player.setWorldPosY(100);
+        player.setWorldPosX(100);
 
-        kh.downPressed = true;
+        kh.rightPressed = true;
 
         player.setCollisionOn(true);
 
         player.positionUpdate();
 
-        assertTrue(player.getDirection() == Direction.DOWN);
-        assertTrue(player.getWorldPosY() == 100);
+        assertTrue(player.getDirection() == Direction.RIGHT);
+        assertTrue(player.getWorldPosX() == 100);
 
     }
+
+    @Test
+    void testEndObjInteraction(){
+
+        endObj end = new endObj(gp, 100, 100);
+
+        player.setWorldPosX(100);
+        player.setWorldPosY(100);
+
+
+        player.positionUpdate();
+        
+        end.interact(player, sound);
+
+        assertTrue(player.checkCollisionWith(end) == true);
+
+        //assertTrue(gp.getCurrent_state() == GameState.END_STATE);
+        
+
+    }
+
+    @Test
+    void testKeyDirections(){
+
+    }
+
+    
 }
