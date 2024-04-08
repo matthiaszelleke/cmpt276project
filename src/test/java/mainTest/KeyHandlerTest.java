@@ -63,4 +63,112 @@ public class KeyHandlerTest {
         Assertions.assertTrue(keyHandler.rightPressed);
     }
 
+    @Test
+    public void testGameTransitionFromTitleToPlay() {
+        // Set the initial game state to TITLE_STATE
+        when(mockGamePanel.getCurrent_state()).thenReturn(GameState.TITLE_STATE);
+
+        // Simulate pressing ENTER in the TITLE_STATE
+        KeyEvent enterEvent = new KeyEvent(mockGamePanel, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), 0, KeyEvent.VK_ENTER, '\n');
+        keyHandler.keyPressed(enterEvent);
+
+        // Assuming the "START" command (commandNum = 0) is selected
+        when(mockGamePanel.getTitleScreen().getCommandNum()).thenReturn(0);
+
+        // Verify that the game state transition logic is triggered
+        verify(mockGamePanel).setCurrent_state(GameState.PLAY_STATE);
+    }
+
+//    @Test
+//    public void testGameTransitionFromTitleToQuit() {
+//        // Set the initial game state to TITLE_STATE
+//        when(mockGamePanel.getCurrent_state()).thenReturn(GameState.TITLE_STATE);
+//
+//        // Simulate pressing ENTER in the TITLE_STATE
+//        KeyEvent enterEvent = new KeyEvent(mockGamePanel, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), 0, KeyEvent.VK_ENTER, '\n');
+//        keyHandler.keyPressed(enterEvent);
+//
+//        // Assuming the "START" command (commandNum = 0) is selected
+//        when(mockGamePanel.getTitleScreen().getCommandNum()).thenReturn(1);
+//
+//        // Verify that the game state transition logic is triggered
+//        verify(mockGamePanel).setCurrent_state(GameState.END_STATE);
+//    }
+
+    @Test
+    public void testGameTransitionFromPlayToPause() {
+        // Set the initial game state to TITLE_STATE
+        when(mockGamePanel.getCurrent_state()).thenReturn(GameState.PLAY_STATE);
+
+        // Simulate pressing ENTER in the TITLE_STATE
+        KeyEvent pauseEvent = new KeyEvent(mockGamePanel, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), 0, KeyEvent.VK_P, 'P');
+        keyHandler.keyPressed(pauseEvent);
+
+        // Verify that the game state transition logic is triggered
+        verify(mockGamePanel).setCurrent_state(GameState.PAUSE_STATE);
+    }
+
+    @Test
+    public void testGameTransitionFromPauseToPlay() {
+        // Set the initial game state to TITLE_STATE
+        when(mockGamePanel.getCurrent_state()).thenReturn(GameState.PAUSE_STATE);
+
+        // Simulate pressing ENTER in the TITLE_STATE
+        KeyEvent pauseEvent = new KeyEvent(mockGamePanel, KeyEvent.KEY_PRESSED, System.currentTimeMillis(), 0, KeyEvent.VK_P, 'P');
+        keyHandler.keyPressed(pauseEvent);
+
+        // Verify that the game state transition logic is triggered
+        verify(mockGamePanel).setCurrent_state(GameState.PLAY_STATE);
+    }
+
+
+    @Test
+    public void testKeyReleasedUP() {
+
+        // Set the initial game state to TITLE_STATE
+        when(mockGamePanel.getCurrent_state()).thenReturn(GameState.PLAY_STATE);
+
+        // Simulate pressing ENTER in the TITLE_STATE
+        KeyEvent e = new KeyEvent(mockGamePanel, KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_W, 'W');
+        keyHandler.keyReleased(e);
+
+        Assertions.assertFalse(keyHandler.upPressed);
+    }
+    @Test
+    public void testKeyReleasedDown() {
+
+        // Set the initial game state to TITLE_STATE
+        when(mockGamePanel.getCurrent_state()).thenReturn(GameState.PLAY_STATE);
+
+        // Simulate pressing ENTER in the TITLE_STATE
+        KeyEvent e = new KeyEvent(mockGamePanel, KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_S, 'S');
+        keyHandler.keyReleased(e);
+
+        Assertions.assertFalse(keyHandler.downPressed);
+    }
+    @Test
+    public void testKeyReleasedLeft() {
+
+        // Set the initial game state to TITLE_STATE
+        when(mockGamePanel.getCurrent_state()).thenReturn(GameState.PLAY_STATE);
+
+        // Simulate pressing ENTER in the TITLE_STATE
+        KeyEvent e = new KeyEvent(mockGamePanel, KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_A, 'A');
+        keyHandler.keyReleased(e);
+
+        Assertions.assertFalse(keyHandler.leftPressed);
+    }
+    @Test
+    public void testKeyReleasedRight() {
+
+        // Set the initial game state to TITLE_STATE
+        when(mockGamePanel.getCurrent_state()).thenReturn(GameState.PLAY_STATE);
+
+        // Simulate pressing ENTER in the TITLE_STATE
+        KeyEvent e = new KeyEvent(mockGamePanel, KeyEvent.KEY_RELEASED, System.currentTimeMillis(), 0, KeyEvent.VK_D, 'D');
+        keyHandler.keyReleased(e);
+
+        Assertions.assertFalse(keyHandler.rightPressed);
+    }
+
 }
