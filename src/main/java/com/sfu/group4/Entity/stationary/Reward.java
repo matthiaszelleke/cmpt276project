@@ -3,7 +3,6 @@ package com.sfu.group4.Entity.stationary;
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.main.GamePanel;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.io.IOException;
 

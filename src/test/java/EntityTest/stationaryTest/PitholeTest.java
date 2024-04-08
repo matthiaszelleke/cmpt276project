@@ -1,7 +1,6 @@
 package EntityTest.stationaryTest;
 
 import com.sfu.group4.Entity.stationary.Pithole;
-import com.sfu.group4.Entity.stationary.Puddle;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.resLoader.ImageLoader;
 import org.junit.jupiter.api.Assertions;

@@ -5,7 +5,6 @@ import com.sfu.group4.main.ScoreboardManager;
 import com.sfu.group4.main.Statistic;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
 

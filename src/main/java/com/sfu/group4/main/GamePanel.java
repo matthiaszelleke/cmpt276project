@@ -10,7 +10,6 @@ import javax.swing.JPanel;
 
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
-import com.sfu.group4.Entity.stationary.*;
 import com.sfu.group4.Screens.EndScreen;
 import com.sfu.group4.Screens.PauseScreen;
 import com.sfu.group4.Screens.PlayScreen;

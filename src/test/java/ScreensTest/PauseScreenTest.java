@@ -11,9 +11,6 @@ import com.sfu.group4.Screens.*;
 import com.sfu.group4.main.EntityManager;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.resLoader.ImageLoader;
-import com.sfu.group4.main.*;
-import java.util.ArrayList;
-
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;

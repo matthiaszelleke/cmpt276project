@@ -1,11 +1,9 @@
 package com.sfu.group4.Screens;
 
-import com.sfu.group4.Entity.stationary.Reward;
 import com.sfu.group4.main.GamePanel;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.util.List;
 
 public class PlayScreen extends Screen {
 

@@ -2,11 +2,8 @@ package com.sfu.group4.main;
 
 import com.sfu.group4.Entity.Entity;
 import com.sfu.group4.Entity.moving.Moves;
-import com.sfu.group4.Entity.moving.Player;
-import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.Entity.stationary.GoldCoin;
 import com.sfu.group4.Entity.stationary.Interacts;
-import com.sfu.group4.Entity.stationary.Punishment;
 import com.sfu.group4.Entity.stationary.Reward;
 
 import java.awt.Graphics2D;

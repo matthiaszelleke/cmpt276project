@@ -1,9 +1,5 @@
 package mainTest;
-import com.sfu.group4.main.GamePanel;
-import com.sfu.group4.main.ScoreboardManager;
 import com.sfu.group4.main.Statistic;
-import com.sfu.group4.main.App;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;

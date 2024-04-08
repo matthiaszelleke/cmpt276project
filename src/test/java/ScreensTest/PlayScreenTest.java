@@ -15,8 +15,6 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import static org.mockito.Mockito.*;
-import static org.mockito.ArgumentMatchers.eq;
-
 import org.junit.jupiter.api.BeforeEach;
 
 public class PlayScreenTest {
@@ -38,7 +36,6 @@ public class PlayScreenTest {
     @Mock
     private EntityManager entityManager;
 
-    private PlayScreen playScreen;
     String scoreText;
     String coinsText;
 
@@ -53,7 +50,7 @@ public class PlayScreenTest {
 
         //mockGamePanel.player = mockPlayer;
 
-        playScreen = new PlayScreen(mockGamePanel, mockGraphics);
+        new PlayScreen(mockGamePanel, mockGraphics);
     }
 
     @Test
