@@ -56,7 +56,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     private boolean thiefCaughtPlayer = false;
 
-    tilemanager tileM;
+    public tilemanager tileM;
 
     private CollisionChecker ck = new CollisionChecker(this);
 
