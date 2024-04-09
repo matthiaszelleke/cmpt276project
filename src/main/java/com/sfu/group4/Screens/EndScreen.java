@@ -27,7 +27,7 @@ public class EndScreen extends Screen {
         
         if (gp.getThiefCaughtPlayer()) {
             drawThiefCaughtPlayer();
-        } else if (gp.getPlayer().getScore() < 0){
+        } else{
             drawGotNegativeScore();
         }
 
@@ -153,6 +153,7 @@ public class EndScreen extends Screen {
         double playerTime = gp.timer.getPlayTime();
         drawPlayerScoreAndTimeMessage(gp.getPlayer().getScore(), playerTime);
 
+        System.out.println("Most recent statistics: " + numOfStatistics);
         drawMostRecentScoresAndTimes(numOfStatistics);
     }
 
