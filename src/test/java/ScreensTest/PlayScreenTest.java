@@ -5,6 +5,8 @@ import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 
+import javax.swing.JFrame;
+
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.stationary.GoldCoin;
 import com.sfu.group4.Screens.*;
@@ -75,6 +77,8 @@ public class PlayScreenTest {
         verify(mockGraphics).drawString(eq(scoreText + mockGamePanel.getPlayer().getScore()), eq(25) ,eq(35));
         verify(mockGraphics).drawString(eq(coinsText + Screen.rewardsLeft), eq(25) ,eq(65));
     }
+
+
 
 
 }
