@@ -42,7 +42,7 @@ public class GamePanel extends JPanel implements Runnable{
     public final int WorldWidth = tileSize * maxWorldCol;
     public final int WorldHeight = tileSize * maxWorldRow; 
 
-    Thread gameThread;
+    public Thread gameThread;
 
     KeyHandler keyH = new KeyHandler(this);
 
