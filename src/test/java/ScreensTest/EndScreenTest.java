@@ -108,6 +108,36 @@ public class EndScreenTest {
     
     }
 
+    @Test
+    public void testDrawEndScreen4() {
+        //draw game won, with previous statistics
+        when(rewards.size()).thenReturn(0);  // 0 rewards left
+        when(player.getScore()).thenReturn(300);   // player score is 300
+        when(gamePanel.getThiefCaughtPlayer()).thenReturn(false); // theif did not caught the player
+        gamePanel.mostRecentStatistics = new ArrayList<Statistic>();
+        Statistic stat = new Statistic(300, 100.0);
+        gamePanel.mostRecentStatistics.add(stat);
+        endScreen.draw();
+    
+    }
+
+    @Test
+    public void testDrawEndScreen5() {
+        //draw game won, with previous statistics
+        when(rewards.size()).thenReturn(0);  // 0 rewards left
+        when(player.getScore()).thenReturn(300);   // player score is 300
+        when(gamePanel.getThiefCaughtPlayer()).thenReturn(false); // theif did not caught the player
+        gamePanel.maxNumOfStatistics = 5;
+
+        gamePanel.mostRecentStatistics = new ArrayList<Statistic>();
+        Statistic stat = new Statistic(300, 100.0);
+        gamePanel.mostRecentStatistics.add(stat);
+        Statistic stat2 = new Statistic(400, 90.0);
+        gamePanel.mostRecentStatistics.add(stat2);
+        endScreen.draw();
+    
+    }
+
 
     
    
