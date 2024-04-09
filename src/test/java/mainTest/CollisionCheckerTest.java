@@ -85,6 +85,83 @@ public class CollisionCheckerTest {
 
     @Test
     void testCheckTileForPlayer() {
+        when(player.getDirection()).thenReturn(Direction.LEFT);
+        when(player.getSpeed()).thenReturn(4);
+        leftWorldX = player.getWorldPosX() + player.getSolidArea().x;
+        rightWorldX = player.getWorldPosX() + player.getSolidArea().x + player.getSolidArea().width;
+        topWorldY = player.getWorldPosY() + player.getSolidArea().y;
+        botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
+
+        int leftWorldXCol = leftWorldX/gp.tileSize;
+        int rightWorldXCol = rightWorldX/gp.tileSize;
+        int topWorldYRow = topWorldY/gp.tileSize;
+        int botWorldYRow = botWorldY/gp.tileSize;
+
+        tileNum1 = gp.tileM.mapTileNumber[leftWorldXCol][topWorldYRow];
+        tileNum2 = gp.tileM.mapTileNumber[leftWorldXCol][botWorldYRow];
+        gp.tileM.tile[tileNum1] = tile1;
+        gp.tileM.tile[tileNum2] = tile2;
+    
+
+        collision = true;
+        cc.checkTile(player);
+        verify(player).setCollisionOn(eq(true));
+    }
+
+    @Test
+    void testCheckTileForPlayer1() {
+        when(player.getDirection()).thenReturn(Direction.RIGHT);
+        when(player.getSpeed()).thenReturn(4);
+        leftWorldX = player.getWorldPosX() + player.getSolidArea().x;
+        rightWorldX = player.getWorldPosX() + player.getSolidArea().x + player.getSolidArea().width;
+        topWorldY = player.getWorldPosY() + player.getSolidArea().y;
+        botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
+
+        int leftWorldXCol = leftWorldX/gp.tileSize;
+        int rightWorldXCol = rightWorldX/gp.tileSize;
+        int topWorldYRow = topWorldY/gp.tileSize;
+        int botWorldYRow = botWorldY/gp.tileSize;
+
+        tileNum1 = gp.tileM.mapTileNumber[leftWorldXCol][topWorldYRow];
+        tileNum2 = gp.tileM.mapTileNumber[leftWorldXCol][botWorldYRow];
+        gp.tileM.tile[tileNum1] = tile1;
+        gp.tileM.tile[tileNum2] = tile2;
+    
+
+        collision = true;
+        cc.checkTile(player);
+        verify(player).setCollisionOn(eq(true));
+    }
+
+    @Test
+    void testCheckTileForPlayer2() {
+        when(player.getDirection()).thenReturn(Direction.UP);
+        when(player.getSpeed()).thenReturn(4);
+        leftWorldX = player.getWorldPosX() + player.getSolidArea().x;
+        rightWorldX = player.getWorldPosX() + player.getSolidArea().x + player.getSolidArea().width;
+        topWorldY = player.getWorldPosY() + player.getSolidArea().y;
+        botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
+
+        int leftWorldXCol = leftWorldX/gp.tileSize;
+        int rightWorldXCol = rightWorldX/gp.tileSize;
+        int topWorldYRow = topWorldY/gp.tileSize;
+        int botWorldYRow = botWorldY/gp.tileSize;
+
+        tileNum1 = gp.tileM.mapTileNumber[leftWorldXCol][topWorldYRow];
+        tileNum2 = gp.tileM.mapTileNumber[leftWorldXCol][botWorldYRow];
+        gp.tileM.tile[tileNum1] = tile1;
+        gp.tileM.tile[tileNum2] = tile2;
+    
+
+        collision = true;
+        cc.checkTile(player);
+        verify(player).setCollisionOn(eq(true));
+    }
+
+    @Test
+    void testCheckTileForPlayer3() {
+        when(player.getDirection()).thenReturn(Direction.DOWN);
+        when(player.getSpeed()).thenReturn(4);
         leftWorldX = player.getWorldPosX() + player.getSolidArea().x;
         rightWorldX = player.getWorldPosX() + player.getSolidArea().x + player.getSolidArea().width;
         topWorldY = player.getWorldPosY() + player.getSolidArea().y;
