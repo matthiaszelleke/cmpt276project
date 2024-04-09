@@ -5,6 +5,7 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.geom.Rectangle2D;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.sfu.group4.Entity.moving.Player;
@@ -12,6 +13,7 @@ import com.sfu.group4.Entity.stationary.Reward;
 import com.sfu.group4.Screens.*;
 import com.sfu.group4.main.EntityManager;
 import com.sfu.group4.main.GamePanel;
+import com.sfu.group4.main.Statistic;
 import com.sfu.group4.main.Timer;
 
 import org.junit.jupiter.api.Test;
@@ -95,15 +97,17 @@ public class EndScreenTest {
     
     }
 
+    @Test
     public void testDrawEndScreen3() {
         //draw game won
         when(rewards.size()).thenReturn(0);  // 0 rewards left
         when(player.getScore()).thenReturn(300);   // player score is 300
         when(gamePanel.getThiefCaughtPlayer()).thenReturn(false); // theif did not caught the player
+        gamePanel.mostRecentStatistics = new ArrayList<Statistic>();
         endScreen.draw();
     
     }
-    
+
 
     
    
