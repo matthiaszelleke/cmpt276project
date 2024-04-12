@@ -7,7 +7,11 @@ public class tile {
     public BufferedImage image;
     public boolean collision;
 
-    // Constructor to set image and collision
+    /**
+     * Constructor for tile
+     * @param image
+     * @param collision
+     */
     public tile(BufferedImage image, boolean collision) {
         this.image = image;
         this.collision = collision;

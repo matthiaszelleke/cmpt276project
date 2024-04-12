@@ -19,14 +19,10 @@ public class BonusReward extends Reward{
     double despawnTime = 0;
 
     /**
-     * Constructs a new BonusReward instance with specified position, image, spawn time, and despawn time.
-     *
-     * @param gp The {@link GamePanel} instance.
-     * @param worldX The x-coordinate of the bonus reward's position in the game world.
-     * @param worldY worldY The y-coordinate of the bonus reward's position in the game world.
-     * @param imagePath The path to the image file for the bonus reward's visual representation.
-     * @param spawnTime The timestamp when the bonus reward appears in the game.
-     * @param despawnTime The timestamp when the bonus reward disappears from the game.
+     * Constructs a new BonusReward instance with specified position, spawn time, and despawn time.
+     * @param gp
+     * @param data
+     * @param imagePath
      */
     public BonusReward(GamePanel gp, BonusRewardData data, String imagePath){
         super(gp, data, imagePath);

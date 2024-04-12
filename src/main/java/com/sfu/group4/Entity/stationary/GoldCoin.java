@@ -22,6 +22,9 @@ public class GoldCoin extends Reward implements Interacts {
         //Set the score value for collecting a gold coin.
         this.setScore(100);
     }
+    /**
+     * This method is called when the player interacts with the gold coin.
+     */
     @Override
     public void interact(Player player, Sound sound) {
         if (!isCollected()) {
@@ -31,11 +34,20 @@ public class GoldCoin extends Reward implements Interacts {
             setCollected(true);
         }
     }
+
+    /**
+     * This method is called to check if the gold coin should be drawn.
+     * @return True if the gold coin should be drawn, false otherwise.
+     */
     @Override
     public boolean shouldDraw() {
         return !isCollected();
     }
 
+    /**
+     * This method is called to check if the gold coin should be interacted with.
+     * @return True if the gold coin should be interacted with, false otherwise.
+     */
     @Override
     public boolean shouldInteract(){
         return (gp.getPlayer().checkCollisionWith(this) && !this.isCollected());

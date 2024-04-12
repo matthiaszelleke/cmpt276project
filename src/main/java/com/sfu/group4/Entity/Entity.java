@@ -76,42 +76,82 @@ public abstract class Entity {
         return this.direction;
     }
 
+    /**
+     * Returns the X coordinate of the entity's position in the game world.
+     * @return The X coordinate of the entity's position
+     */
     public int getWorldPosX() {
         return WorldPosX;
     }
 
+    /**
+     * Sets the X coordinate of the entity's position in the game world.
+     * @param worldPosX The X coordinate of the entity's position
+     */
     public void setWorldPosX(int worldPosX) {
         this.WorldPosX = worldPosX;
-    }
+    }   
 
+    /**
+     * Returns the Y coordinate of the entity's position in the game world.
+     * @return The Y coordinate of the entity's position
+     */
     public int getWorldPosY() {
         return WorldPosY;
     }
 
+    /**
+     * Sets the Y coordinate of the entity's position in the game world.
+     * @param worldPosY
+     */
     public void setWorldPosY(int worldPosY) {
         this.WorldPosY = worldPosY;
     }
 
+    /**
+     * Returns the speed at which the entity moves.
+     * @return The speed of the entity
+     */
     public int getSpeed() {
         return speed;
     }
 
+    /**
+     * Sets the speed at which the entity moves.
+     * @param speed
+     */
     public void setSpeed(int speed) {
         this.speed = speed;
     }
 
+    /**
+     * Returns whether the entity is currently experiencing a collision with another object.
+     * @return {@code true} if the entity is colliding with another object, {@code false} otherwise.
+     */
     public boolean isCollisionOn() {
         return collisionOn;
     }
 
+    /**
+     * Sets whether the entity is currently experiencing a collision with another object.
+     * @param collisionOn {@code true} if the entity is colliding with another object, {@code false} otherwise.
+     */
     public void setCollisionOn(boolean collisionOn) {
         this.collisionOn = collisionOn;
     }
 
+    /**
+     * Returns the solid area of the entity that can collide with other objects.
+     * @return The solid area of the entity
+     */
     public Rectangle getSolidArea(){
         return solidArea;
     }
 
+    /**
+     * Sets the solid area of the entity that can collide with other objects.
+     * @param x The solid area of the entity
+     */
     public void setSolidArea(Rectangle x){
         this.solidArea = x;
     }
@@ -142,21 +182,51 @@ public abstract class Entity {
         return playerRect.intersects(entityRect);
     }
 
+    /**
+     * Sets the direction that the entity is facing.
+     * @param direction
+     */
     public void setDirection(Direction direction) {
         this.direction = direction;
     }
+
+    /**
+     * An abstract method to update the entity's position and state.
+     * This method is called once per game loop iteration.
+     * Subclasses should implement their own logic for updating their position and state.
+     */
     public boolean shouldDraw() {
         return true;
     }
+
+    /**
+     * An abstract method to update the entity's position and state.
+     * This method is called once per game loop iteration.
+     * Subclasses should implement their own logic for updating their position and state.
+     */
     public boolean shouldInteract(){
         return false;
     }
+
+    /**
+     * Returns the current sprite number for the entity.
+     * @return The current sprite number
+     */
     public int getSpriteCount(){
         return spriteCount;
     }
+
+    /**
+     * Sets the current sprite number for the entity.
+     * @param count The current sprite number
+     */
     public void setSpriteCount(int count){
         this.spriteCount = count;
     }
+
+    /**
+     * Updates the sprite animation for the entity.
+     */
     public void updateSpriteAnimation() {
         spriteCount++;
         if (spriteCount >= 12) {

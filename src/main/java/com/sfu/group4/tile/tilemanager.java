@@ -34,6 +34,10 @@ public class tilemanager {
 
         loadMap();
     }
+    /**
+     * Loads all the tile images into the tile array
+     * @throws IOException
+     */
 
     public void getTileImage() throws IOException{
         

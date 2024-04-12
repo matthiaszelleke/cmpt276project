@@ -117,7 +117,12 @@ public class Punishment extends Entity implements Interacts {
     public void setPenalty(int penalty) {
         this.penalty = penalty;
     }
-
+    
+    /**
+     * Determines whether the punishment should be drawn on the game panel.
+     *
+     * @return true if the punishment should be drawn, false otherwise.
+     */
     @Override
     public void interact(Player player, Sound sound) {
         if (!this.isPunishmentApplied()) {
@@ -129,11 +134,20 @@ public class Punishment extends Entity implements Interacts {
             this.setPunishmentApplied(true);
         }
     }
+
+    /**
+     * This method is called to check if the punishment should be drawn.
+     * @return True if the punishment should be drawn, false otherwise.
+     */
     @Override
     public boolean shouldDraw() {
         return !isPunishmentApplied();
     }
 
+    /**
+     * This method is called to check if the punishment should be interacted with.
+     * @return True if the punishment should be interacted with, false otherwise.
+     */
     @Override
     public boolean shouldInteract(){
         return (gp.getPlayer().checkCollisionWith(this) && !this.isPunishmentApplied());

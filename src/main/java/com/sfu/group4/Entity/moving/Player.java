@@ -192,19 +192,34 @@ public class Player extends Entity implements Moves{
             e.printStackTrace();
         }
     }
-
+    /**
+     * Returns the player's score.
+     * @return
+     */
     public int getScore(){
         return this.score;
     }
 
+    /**
+     * Sets the player's score.
+     * @param score The player's score
+     */
     public void setScore(int score){
         this.score = score;
     }
 
+    /**
+     * Returns the player's horizontal screen position.
+     * @return 
+     */
     public int getScreenX() {
         return screenX;
     }
 
+    /**
+     * Returns the player's vertical screen position.
+     * @return 
+     */
     public int getScreenY() {
         return screenY;
     }

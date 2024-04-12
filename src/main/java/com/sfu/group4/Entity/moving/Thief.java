@@ -289,6 +289,10 @@ public class Thief extends Entity implements Interacts, Moves{
         setWorldPosY(startY);
     }
 
+    /**
+     * Checks if the Thief collides with another Thief entity.
+     * @return True if a collision is detected, false otherwise.
+     */
     public boolean checkCollisionWithOtherThieves() {
         for (Thief otherThief : allThieves) {
             if (otherThief != this && checkCollisionWith(otherThief)) {
@@ -298,6 +302,12 @@ public class Thief extends Entity implements Interacts, Moves{
         return false;
     }
 
+    /**
+     * Interacts with the player entity, triggering a game over if the player collides with the Thief.
+     *
+     * @param player The player entity to interact with.
+     * @param sound The sound object to play sound effects.
+     */
     @Override
     public void interact(Player player, Sound sound) {
         if (player.checkCollisionWith(this)){
@@ -309,6 +319,11 @@ public class Thief extends Entity implements Interacts, Moves{
             sound.stop();
         }
     }
+    /**
+     * Checks if the Thief should interact with the player entity.
+     *
+     * @return True if the Thief should interact with the player, false otherwise.
+     */
     public boolean shouldInteract(){
         return (gp.getPlayer().checkCollisionWith(this));
     }

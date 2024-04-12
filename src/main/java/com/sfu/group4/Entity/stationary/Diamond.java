@@ -13,14 +13,10 @@ import com.sfu.group4.main.Sound;
 public class Diamond extends BonusReward implements Interacts {
 
     /**
-     * Constructs a new Diamond instance with specified position, spawn time, and despawn time.
-     * Initializes the diamond with a high score value and sets its unique image.
+     * Constructs a new Diamond instance with specified position and bonus reward data.
      *
-     * @param gp The {@link GamePanel} instance for accessing game utilities and state.
-     * @param worldX The x-coordinate of the diamond's position in the game world.
-     * @param worldY The y-coordinate of the diamond's position in the game world.
-     * @param spawnTime The timestamp when the diamond appears in the game.
-     * @param despawnTime The timestamp when the diamond disappears from the game.
+     * @param gp The game panel instance.
+     * @param data The bonus reward data for the diamond.
      */
     public Diamond(GamePanel gp, BonusRewardData data){
         super(gp, data,"/rewards/diamond.png");
