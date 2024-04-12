@@ -14,23 +14,26 @@ public class TitleScreen extends Screen {
     }
 
     public void draw() {
+        drawTitleText();
+        drawStartText();
+    }
+
+    public void drawTitleText() {
         g2.setColor(Color.WHITE);
         g2.setFont(FontFactory.createFont(64));
         String text = "! Gold Rush Escape !";
         int x = getXforCentre(text);
         int y = gp.tileSize*3;
         g2.drawString(text,x,y);
+    }
 
+    public void drawStartText() {
         g2.setFont(FontFactory.createFont(48));
-        text = "START";
-        x = getXforCentre(text);
-        y = gp.tileSize*7;
+        String text = "START";
+        int x = getXforCentre(text);
+        int y = gp.tileSize*7;
         g2.drawString(text,x,y);
         g2.drawString(">",x-gp.tileSize,y);
-        
-
-       
-        
     }
 
     public int getCommandNum() {

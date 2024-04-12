@@ -242,7 +242,83 @@ public class PlayerTest {
         
 
     }
+    @Test
+    void testDrawMethodCallsGraphicsDrawImageWithSprite_1() throws IOException {
+        // Mock different images for spriteNum 1 and 2
+        BufferedImage mockImage1 = mock(BufferedImage.class);
+        BufferedImage mockImage2 = mock(BufferedImage.class);
+        BufferedImage mockImage3 = mock(BufferedImage.class);
+        BufferedImage mockImage4 = mock(BufferedImage.class);
+
+        // Configure mockImageLoader to return different images based on the sprite path
+        when(mockImageLoader.loadImage("/player/up1.png")).thenReturn(mockImage1);
+        when(mockImageLoader.loadImage("/player/down1.png")).thenReturn(mockImage2);
+        when(mockImageLoader.loadImage("/player/left1.png")).thenReturn(mockImage3);
+        when(mockImageLoader.loadImage("/player/right1.png")).thenReturn(mockImage4);
+
+        // Update thief to load images with mock loader
+        player.getPlayerImage();
+
+        // Test drawing with spriteNum = 1
+        player.setDirection(Direction.UP);
+        player.spriteNum = 1;
+        player.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage1), anyInt(), anyInt(), eq(gp.tileSize), eq(gp.tileSize), any());
 
 
-    
+        player.setDirection(Direction.DOWN);
+        player.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage2), anyInt(), anyInt(), eq(gp.tileSize), eq(gp.tileSize), any());
+
+        player.setDirection(Direction.LEFT);
+        player.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage3), anyInt(), anyInt(), eq(gp.tileSize), eq(gp.tileSize), any());
+
+
+        player.setDirection(Direction.RIGHT);
+        player.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage4), anyInt(), anyInt(), eq(gp.tileSize), eq(gp.tileSize), any());
+    }
+
+    @Test
+    void testDrawMethodCallsGraphicsDrawImageWithSprite_2() throws IOException {
+        // Mock different images for spriteNum 1 and 2
+        BufferedImage mockImage1 = mock(BufferedImage.class);
+        BufferedImage mockImage2 = mock(BufferedImage.class);
+        BufferedImage mockImage3 = mock(BufferedImage.class);
+        BufferedImage mockImage4 = mock(BufferedImage.class);
+
+        // Configure mockImageLoader to return different images based on the sprite path
+        when(mockImageLoader.loadImage("/player/up2.png")).thenReturn(mockImage1);
+        when(mockImageLoader.loadImage("/player/down2.png")).thenReturn(mockImage2);
+        when(mockImageLoader.loadImage("/player/left2.png")).thenReturn(mockImage3);
+        when(mockImageLoader.loadImage("/player/right2.png")).thenReturn(mockImage4);
+
+        // Update thief to load images with mock loader
+        player.getPlayerImage();
+
+        // Test drawing with spriteNum = 1
+        player.setDirection(Direction.UP);
+        player.spriteNum = 2;
+        player.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage1), anyInt(), anyInt(), eq(gp.tileSize), eq(gp.tileSize), any());
+
+
+        player.setDirection(Direction.DOWN);
+        player.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage2), anyInt(), anyInt(), eq(gp.tileSize), eq(gp.tileSize), any());
+
+        player.setDirection(Direction.LEFT);
+        player.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage3), anyInt(), anyInt(), eq(gp.tileSize), eq(gp.tileSize), any());
+
+
+        player.setDirection(Direction.RIGHT);
+        player.draw(mockGraphics);
+        verify(mockGraphics).drawImage(eq(mockImage4), anyInt(), anyInt(), eq(gp.tileSize), eq(gp.tileSize), any());
+    }
+
+
+
+
 }

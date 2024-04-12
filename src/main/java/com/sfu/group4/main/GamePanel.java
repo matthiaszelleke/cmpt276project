@@ -42,21 +42,21 @@ public class GamePanel extends JPanel implements Runnable{
     public final int WorldWidth = tileSize * maxWorldCol;
     public final int WorldHeight = tileSize * maxWorldRow; 
 
-    Thread gameThread;
+    public Thread gameThread;
 
     KeyHandler keyH = new KeyHandler(this);
 
     private final ImageLoader imageLoader = new FileImageLoader();
     private Player player = new Player(this, keyH);
 
-    private EntityManager entityManager;
+    private EntityManager entityManager = new EntityManager(this);
     List<Thief> allThieves = new ArrayList<>();
 
 
 
     private boolean thiefCaughtPlayer = false;
 
-    tilemanager tileM;
+    public tilemanager tileM;
 
     private CollisionChecker ck = new CollisionChecker(this);
 
@@ -205,6 +205,12 @@ public class GamePanel extends JPanel implements Runnable{
         playScreen = new PlayScreen(this, g2);
         endScreen = new EndScreen(this, g2);
         pauseScreen = new PauseScreen(this, g2);
+        
+
+        titleScreen.g2 = g2;
+        endScreen.g2 = g2;
+        playScreen.g2 = g2;
+        pauseScreen.g2 = g2;
 
         if(current_state == GameState.TITLE_STATE){
             titleScreen.draw();
