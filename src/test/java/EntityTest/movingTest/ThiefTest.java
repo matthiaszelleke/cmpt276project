@@ -74,6 +74,9 @@ public class ThiefTest {
 
     @Test
     void testCollisionWithOtherThieves() {
+        // Add another thief to the list
+        Thief otherThief = new Thief(mockGamePanel, mockPlayer, thievesList, 100, 100, 5);
+        thievesList.add(otherThief);
         Assertions.assertTrue(thief.checkCollisionWithOtherThieves(),
                 "Thief should detect collision with another thief");
     }
