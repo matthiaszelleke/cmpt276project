@@ -2,6 +2,7 @@ package EntityTest.stationaryTest;
 
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.stationary.BonusReward;
+import com.sfu.group4.Entity.stationary.BonusRewardData;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.Sound;
 import com.sfu.group4.resLoader.ImageLoader;
@@ -40,7 +41,8 @@ public class BonusRewardTest {
         when(mockPlayer.getWorldPosY()).thenReturn(100);
         when(mockGamePanel.getLoader()).thenReturn(mockImageLoader);
         when(mockGamePanel.getPlayer()).thenReturn(mockPlayer);
-        bonusReward = new BonusReward(mockGamePanel, 100, 100, "/path/to/image", 0, 8); //make a bouns reward that spawn at 0 sec and despwan at 8 sec
+        BonusRewardData data = new BonusRewardData(100, 100, 0, 8);
+        bonusReward = new BonusReward(mockGamePanel, data, "/path/to/image"); //make a bouns reward that spawn at 0 sec and despwan at 8 sec
         bonusReward.up1 = mockImage;
 
     }

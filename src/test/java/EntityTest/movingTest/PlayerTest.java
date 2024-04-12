@@ -2,10 +2,14 @@
 package EntityTest.movingTest;
 import com.sfu.group4.Entity.Direction;
 import com.sfu.group4.Entity.moving.Player;
+import com.sfu.group4.Entity.stationary.BonusReward;
+import com.sfu.group4.Entity.stationary.BonusRewardData;
 import com.sfu.group4.Entity.stationary.Diamond;
 import com.sfu.group4.Entity.stationary.GoldCoin;
 import com.sfu.group4.Entity.stationary.Pithole;
 import com.sfu.group4.Entity.stationary.Puddle;
+import com.sfu.group4.Entity.stationary.Reward;
+import com.sfu.group4.Entity.stationary.RewardData;
 import com.sfu.group4.Entity.stationary.endObj;
 import com.sfu.group4.main.CollisionChecker;
 import com.sfu.group4.main.EntityManager;
@@ -82,7 +86,8 @@ public class PlayerTest {
 
         kh = new KeyHandler(gp);
         player = new Player(gp,kh);
-        mockCoin = new GoldCoin(gp, 0, 0);
+        RewardData data = new RewardData(0,0);
+        mockCoin = new GoldCoin(gp, data);
 
     }
 
@@ -129,7 +134,8 @@ public class PlayerTest {
 
     @Test
     void testDiamondInteraction(){
-        Diamond diamond = new Diamond(gp,100,100,0, 50);
+        BonusRewardData bonusData = new BonusRewardData(100,100,0, 50);
+        Diamond diamond = new Diamond(gp, bonusData);
 
         player.setWorldPosX(100);
         player.setWorldPosY(100);
@@ -212,8 +218,8 @@ public class PlayerTest {
 
     @Test
     void testEndObjInteraction(){
-
-        endObj end = new endObj(gp, 100, 100);
+        RewardData data = new RewardData(100,100);
+        endObj end = new endObj(gp, data);
 
         player.setWorldPosX(100);
         player.setWorldPosY(100);

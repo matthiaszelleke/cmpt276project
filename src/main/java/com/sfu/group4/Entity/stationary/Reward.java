@@ -36,10 +36,10 @@ public class Reward extends Entity {
      * @param worldY The y-coordinate of the reward's position.
      * @param imagePath The path to the image file for the reward's visual representation.
      */
-    public Reward(GamePanel gp, int worldX, int worldY, String imagePath){
+    public Reward(GamePanel gp, RewardData rewardData, String imagePath){
         super(gp);
-        setWorldPosY(worldY);
-        setWorldPosX(worldX);
+        setWorldPosY(rewardData.getWorldY());
+        setWorldPosX(rewardData.getWorldX());
         this.imagePath = imagePath;
         setDefaultValues();
     }
