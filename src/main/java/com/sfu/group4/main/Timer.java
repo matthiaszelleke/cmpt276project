@@ -19,12 +19,20 @@ public class Timer{
     double playTime;
     public DecimalFormat dFormat = new DecimalFormat("#0.00");
 
+    /**
+     * Constructor for Timer
+     * @param gp = allows access to update function
+     */
     public Timer(GamePanel gp){
         this.gp = gp;
         Arial_20 = new Font("Arial",Font.PLAIN,20);
         playTime = 0;
     }
 
+    /**
+     * Draws the timer on the screen
+     * @param g2 = graphics object
+     */
     public void draw(Graphics2D g2){
         g2.setFont(Arial_20);
         g2.setColor(Color.white);
@@ -40,6 +48,10 @@ public class Timer{
     
     }
 
+    /**
+     * Getter for playTime
+     * @return playTime
+     */
     public double getPlayTime() {
         return playTime;
     }
