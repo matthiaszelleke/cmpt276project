@@ -5,7 +5,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.awt.Image;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
@@ -18,7 +17,6 @@ import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.main.CollisionChecker;
 import com.sfu.group4.main.GamePanel;
-import com.sfu.group4.resLoader.ImageLoader;
 import com.sfu.group4.tile.tilemanager;
 import com.sfu.group4.tile.tile;
 
@@ -93,7 +91,6 @@ public class CollisionCheckerTest {
         botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
 
         int leftWorldXCol = leftWorldX/gp.tileSize;
-        int rightWorldXCol = rightWorldX/gp.tileSize;
         int topWorldYRow = topWorldY/gp.tileSize;
         int botWorldYRow = botWorldY/gp.tileSize;
 
@@ -118,7 +115,6 @@ public class CollisionCheckerTest {
         botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
 
         int leftWorldXCol = leftWorldX/gp.tileSize;
-        int rightWorldXCol = rightWorldX/gp.tileSize;
         int topWorldYRow = topWorldY/gp.tileSize;
         int botWorldYRow = botWorldY/gp.tileSize;
 
@@ -143,7 +139,6 @@ public class CollisionCheckerTest {
         botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
 
         int leftWorldXCol = leftWorldX/gp.tileSize;
-        int rightWorldXCol = rightWorldX/gp.tileSize;
         int topWorldYRow = topWorldY/gp.tileSize;
         int botWorldYRow = botWorldY/gp.tileSize;
 
@@ -168,7 +163,6 @@ public class CollisionCheckerTest {
         botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
 
         int leftWorldXCol = leftWorldX/gp.tileSize;
-        int rightWorldXCol = rightWorldX/gp.tileSize;
         int topWorldYRow = topWorldY/gp.tileSize;
         int botWorldYRow = botWorldY/gp.tileSize;
 

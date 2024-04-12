@@ -42,6 +42,7 @@ public class EndScreenTest {
     DecimalFormat dFormat = new DecimalFormat("#0.00");
     private EndScreen endScreen;
 
+    @SuppressWarnings("unchecked")
     @BeforeEach
     public void setUp() {
 

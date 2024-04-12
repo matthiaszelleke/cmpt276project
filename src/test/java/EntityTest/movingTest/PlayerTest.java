@@ -2,13 +2,11 @@
 package EntityTest.movingTest;
 import com.sfu.group4.Entity.Direction;
 import com.sfu.group4.Entity.moving.Player;
-import com.sfu.group4.Entity.stationary.BonusReward;
 import com.sfu.group4.Entity.stationary.BonusRewardData;
 import com.sfu.group4.Entity.stationary.Diamond;
 import com.sfu.group4.Entity.stationary.GoldCoin;
 import com.sfu.group4.Entity.stationary.Pithole;
 import com.sfu.group4.Entity.stationary.Puddle;
-import com.sfu.group4.Entity.stationary.Reward;
 import com.sfu.group4.Entity.stationary.RewardData;
 import com.sfu.group4.Entity.stationary.endObj;
 import com.sfu.group4.main.CollisionChecker;
