@@ -16,6 +16,11 @@ import java.awt.image.BufferedImage;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+/** 
+ * Abstract test suite for any punishment (puddles and pitholes)
+ * Tests: Player interactions and drawing conditions.
+ */
+
 public class PunishmentTest {
 
     @Mock

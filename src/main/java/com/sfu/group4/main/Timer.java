@@ -5,6 +5,14 @@ import java.awt.Font;
 import java.awt.Graphics2D;
 import java.text.DecimalFormat;
 
+/**
+ * Class to display a timer on the play screen
+ * Uses the fact that the game updates 60 times a second (60fps) by addding 1/60th of a second every update.
+ * @param gp = allows access to update function
+ * @param Arial_20 = font of style Arial in size 20
+ * @param playTime = time that is displayed on the screen
+ */
+
 public class Timer{
     GamePanel gp;
     Font Arial_20;

@@ -29,6 +29,14 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
+/**
+ * Test suite for player class
+ * Tests interactions for movement both in X and Y directions
+ * Tests interactions between every entity except thief (done in the thief test suite)
+ * Also Tests that inititialization of players are correct.
+ * Uses Mockito to mock classes so tests run faster.
+ */
+
 public class PlayerTest {
 
 
@@ -85,6 +93,7 @@ public class PlayerTest {
         mockCoin = new GoldCoin(gp, 0, 0);
 
     }
+
 
     @Test
     void testDefaultValues(){

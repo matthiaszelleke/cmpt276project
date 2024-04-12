@@ -16,6 +16,11 @@ import java.awt.image.BufferedImage;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+/** 
+ * Abstract test suite for any Reward (GoldCoins,Diamonds,EndObj)
+ * Tests: Player interactions and drawing conditions.
+ */
+
 public class RewardTest {
 
     @Mock

@@ -24,6 +24,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Test suite for the Thief class
+ * Uses Mockito for ease of testing and better test performance
+ * Tests Thief movement logic both with and without collison with impassable tile
+ * Tests thief interactions with players
+ * Tests thief sprite animation updates aswell
+ */
+
 public class ThiefTest {
 
     @Mock

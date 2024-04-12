@@ -10,12 +10,23 @@ import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This Class serves as a way to manage all the different entities of the game.
+ * @param gp allows the class access to main game logic file
+ * @param entities list of ALL {@link Entity} present in the game 
+ * @param rewards list of  ALL {@link Reward} present in the game
+ * Class allows this logic to be moved out of the main gamepanel class.
+ */
+
+
 public class EntityManager {
     private List<Entity> entities = new ArrayList<>();
     private GamePanel gp;
 
     private List<Reward> rewards = new ArrayList<>();
 
+    
+    
     public EntityManager(GamePanel gp) {
         this.gp = gp;
     }

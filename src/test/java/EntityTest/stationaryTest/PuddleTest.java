@@ -10,6 +10,13 @@ import org.mockito.MockitoAnnotations;
 
 import static org.mockito.Mockito.when;
 
+/**
+ * Test suite for Puddles (smaller punishment)
+ * Uses mockito for ease of writing and better performance
+ * Tests: puddle initialization
+ */
+
+
 public class PuddleTest {
 
     @Mock

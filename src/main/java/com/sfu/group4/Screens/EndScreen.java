@@ -8,6 +8,13 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
 
+/**
+ * Class that handles all drawing logic for end game screen
+ * Checks for which way the game was terminated and displays the correct screen.
+ * @param gp allows class to access both gamestate
+ * @param g2 = graphics variable that allows drawing
+ */
+
 public class EndScreen extends Screen {
 
     public EndScreen(GamePanel gp, Graphics2D g2) {

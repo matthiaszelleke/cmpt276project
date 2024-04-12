@@ -16,6 +16,12 @@ import java.awt.image.BufferedImage;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Test suite for non spawning/despawning properties of bonus rewards (diamonds)
+ * Uses mockito for ease of writing and better performance
+ * Tests: interacitons with players and making sure.isCollected prevents drawing of collected objects
+ */
+
 
 public class DiamondTest {
 

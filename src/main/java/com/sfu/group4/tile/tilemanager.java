@@ -10,6 +10,11 @@ import com.sfu.group4.resLoader.ImageLoader;
 
 import java.io.InputStreamReader;
 
+/**
+ * Class that handles all tile/map loading for the game.
+ * @param tile = array of {@link tile} that stores the different types of tiles in the game
+ */
+
 public class tilemanager {
     GamePanel gp;
     public tile[] tile;
@@ -53,6 +58,12 @@ public class tilemanager {
             
         
     }
+
+    /**
+     * Reads text files containing tile array numbers and Letters P,H,G,D for rewards/punishments
+     * Then loads all the tiles/objects into an array
+     * @param MapTileNumber[][] = 2d  array that holds information on where tiles/objects are placed on the map.
+     */
 
     public void loadMap() {
         try {
@@ -103,6 +114,13 @@ public class tilemanager {
             e.printStackTrace();
         }
     }
+
+    /**
+     * Function responsible for drawing tiles/objects within a certain area of the player
+     * Makes it so that not every object is being loaded/updated at once
+     * Iterates through columns and when the next index is out of bounds iterates row.
+     * @param g2 = drawing library variable
+     */
 
 
     public void draw(Graphics2D g2){

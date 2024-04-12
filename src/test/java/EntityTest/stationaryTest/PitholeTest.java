@@ -10,6 +10,12 @@ import org.mockito.MockitoAnnotations;
 
 import static org.mockito.Mockito.when;
 
+/**
+ * Test suite for Pitholes (larger punishment)
+ * Uses mockito for ease of writing and better performance
+ * Tests: puddle initialization
+ */
+
 public class PitholeTest {
 
     @Mock

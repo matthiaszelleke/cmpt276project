@@ -4,6 +4,10 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.Objects;
+/**
+ * Class that handles all image loading
+ * Prevents copy pasting the same code over and over again
+ */
 
 public class FileImageLoader implements ImageLoader {
     @Override

@@ -16,6 +16,10 @@ import java.awt.image.BufferedImage;
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Test Suite for Bonus Rewards spawning/despawning property
+ */
+
 public class BonusRewardTest {
     @Mock
     private GamePanel mockGamePanel;
