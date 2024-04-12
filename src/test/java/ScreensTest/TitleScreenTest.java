@@ -22,6 +22,12 @@ import static org.mockito.ArgumentMatchers.eq;
 
 import org.junit.jupiter.api.BeforeEach;
 
+/**
+ * Test Suite for TitleScreen
+ * Tests: basic draw function of the class
+ */
+
+
 public class TitleScreenTest {
 
     @Mock

@@ -20,6 +20,11 @@ import org.mockito.MockitoAnnotations;
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.BeforeEach;
 
+/**
+ * Test Suite for PlayScreen
+ * Tests: basic draw function of the class
+ */
+
 public class PlayScreenTest {
 
     @Mock

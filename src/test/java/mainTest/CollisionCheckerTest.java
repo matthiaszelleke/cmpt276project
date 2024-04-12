@@ -5,7 +5,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.awt.Image;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
@@ -18,9 +17,13 @@ import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.moving.Thief;
 import com.sfu.group4.main.CollisionChecker;
 import com.sfu.group4.main.GamePanel;
-import com.sfu.group4.resLoader.ImageLoader;
 import com.sfu.group4.tile.tilemanager;
 import com.sfu.group4.tile.tile;
+
+/** 
+ * Test suite for Collision Checker
+ * Tests: Checktile function for player in every direction where tile.collsion = true
+ */
 
 public class CollisionCheckerTest {
     CollisionChecker cc;

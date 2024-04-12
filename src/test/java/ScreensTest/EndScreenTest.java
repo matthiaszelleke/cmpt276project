@@ -21,6 +21,12 @@ import org.mockito.Mock;
 import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.BeforeEach;
 
+/**
+ * Test Suite for EndScreen
+ * Tests for correct end screen depending on termination state.
+ * Also tests for loading scores from csv file
+ */
+
 public class EndScreenTest {
     @Mock
     private GamePanel gamePanel;

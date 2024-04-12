@@ -18,6 +18,11 @@ import com.sfu.group4.resLoader.ImageLoader;
 import com.sfu.group4.tile.tilemanager;
 import com.sfu.group4.resLoader.FileImageLoader;
 
+/**
+ * Test suite for TileManager
+ * Tests: tile drawing, tile loading from img files
+ */
+
 public class TilemanagerTest {
 
     @Mock

@@ -13,6 +13,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Test suite for ScoreboardManager
+ * Uses Integration tests for csv file loading/reading
+ * Tests: Loading and saving scores to and from CSV files.
+ */
+
 public class ScoreboardManagerTest {
 
     private String scoresFile;

@@ -16,6 +16,11 @@ import com.sfu.group4.main.EntityManager;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.resLoader.ImageLoader;
 
+/**
+ * Test suire for EntityManager
+ * Tests: Setters and Getters, Entity Initializaition, Entity List Functions, Entity Drawing, Entity Updates
+ */
+
 public class EntityManagerTest {
     
     @Mock

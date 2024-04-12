@@ -13,6 +13,11 @@ import static org.mockito.Mockito.*;
 import org.mockito.MockitoAnnotations;
 import java.awt.event.KeyEvent;
 
+/**
+ * Test suite for KeyHandler
+ * Tests: Initialization, Key input in play state, Key input in start state, Key input in end state, Key input in pause state
+ */
+
 public class KeyHandlerTest {
 
     @Mock

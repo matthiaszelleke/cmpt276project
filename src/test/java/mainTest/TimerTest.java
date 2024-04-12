@@ -15,6 +15,11 @@ import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.Timer;
 import com.sfu.group4.main.GameState;
 
+/**
+ * Test suite for Timer
+ * Tests: Basic timer functionality, Timer functionality in different game states, Getter
+ */
+
 public class TimerTest {
 
     @Mock

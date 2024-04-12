@@ -9,6 +9,12 @@ import org.junit.jupiter.api.Test;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.GameState;
 
+/**
+ * Test suite for GamePanel
+ * Tests: initialization, setup functions, gamethread initialization
+ * IMPORTANT NOTE: unable to test paint component and repaint due to Jframe Library
+ */
+
 public class GamePanelTest {
 
     GamePanel gp;

@@ -4,6 +4,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.sfu.group4.main.Sound;
+
+/**
+ * Test suite for Sound
+ * Tests: basic functions of Sound class and Sound array
+ */
 public class SoundTest {
 
     Sound sound;

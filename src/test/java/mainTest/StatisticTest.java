@@ -4,6 +4,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Test suite for Statistic
+ * Tests: Setters and Getters for Statistic, Different values and scores (valid and invalid)
+ */
+
 public class StatisticTest {
 
     Statistic statistic;
