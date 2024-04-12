@@ -10,8 +10,8 @@ import com.sfu.group4.main.Sound;
  */
 public class endObj extends Reward implements Interacts{
 
-    public endObj(GamePanel gp, int worldX, int worldY ){
-        super(gp,worldX,worldY,"/EndObj/endObj.png");
+    public endObj(GamePanel gp, RewardData data){
+        super(gp,data,"/EndObj/endObj.png");
     }
     @Override
     public void interact(Player player, Sound sound) {

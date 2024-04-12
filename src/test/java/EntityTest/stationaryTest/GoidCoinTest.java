@@ -2,6 +2,7 @@ package EntityTest.stationaryTest;
 
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.stationary.GoldCoin;
+import com.sfu.group4.Entity.stationary.RewardData;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.Sound;
 import com.sfu.group4.resLoader.ImageLoader;
@@ -46,7 +47,8 @@ public class GoidCoinTest {
         when(mockPlayer.getWorldPosY()).thenReturn(10);
         when(mockGamePanel.getLoader()).thenReturn(mockImageLoader);
         when(mockGamePanel.getPlayer()).thenReturn(mockPlayer);
-        goldCoin = new GoldCoin(mockGamePanel, 100, 100);
+        RewardData data = new RewardData(100, 100);
+        goldCoin = new GoldCoin(mockGamePanel, data);
         goldCoin.up1 = mockImage;
     }
 

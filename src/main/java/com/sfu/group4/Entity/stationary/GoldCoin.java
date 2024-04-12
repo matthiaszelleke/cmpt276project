@@ -17,8 +17,8 @@ public class GoldCoin extends Reward implements Interacts {
      * @param worldX The x-coordinate of the gold coin's position in the game world.
      * @param worldY The y-coordinate of the gold coin's position in the game world.
      */
-    public GoldCoin(GamePanel gp, int worldX, int worldY){
-        super(gp, worldX, worldY, "/rewards/gold_coin.png");
+    public GoldCoin(GamePanel gp, RewardData data){
+        super(gp, data, "/rewards/gold_coin.png");
         //Set the score value for collecting a gold coin.
         this.setScore(100);
     }

@@ -5,10 +5,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.image.BufferedImage;
 
-import javax.swing.JFrame;
-
 import com.sfu.group4.Entity.moving.Player;
-import com.sfu.group4.Entity.stationary.GoldCoin;
 import com.sfu.group4.Screens.*;
 import com.sfu.group4.main.EntityManager;
 import com.sfu.group4.main.GamePanel;

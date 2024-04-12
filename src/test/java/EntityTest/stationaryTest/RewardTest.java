@@ -2,6 +2,7 @@ package EntityTest.stationaryTest;
 
 import com.sfu.group4.Entity.moving.Player;
 import com.sfu.group4.Entity.stationary.Reward;
+import com.sfu.group4.Entity.stationary.RewardData;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.Sound;
 import com.sfu.group4.resLoader.ImageLoader;
@@ -45,7 +46,8 @@ public class RewardTest {
         when(mockPlayer.getWorldPosY()).thenReturn(100);
         when(mockGamePanel.getLoader()).thenReturn(mockImageLoader);
         when(mockGamePanel.getPlayer()).thenReturn(mockPlayer);
-        reward = new Reward(mockGamePanel, 100, 100, "/path/to/image");
+        RewardData data = new RewardData(100, 100);
+        reward = new Reward(mockGamePanel, data, "/path/to/image");
         reward.up1 = mockImage;
     }
 

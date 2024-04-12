@@ -22,8 +22,8 @@ public class Diamond extends BonusReward implements Interacts {
      * @param spawnTime The timestamp when the diamond appears in the game.
      * @param despawnTime The timestamp when the diamond disappears from the game.
      */
-    public Diamond(GamePanel gp, int worldX, int worldY, double spawnTime, double despawnTime){
-        super(gp, worldX, worldY, "/rewards/diamond.png", spawnTime, despawnTime);
+    public Diamond(GamePanel gp, BonusRewardData data){
+        super(gp, data,"/rewards/diamond.png");
         // Set a high score value for collecting a diamond as compared to regular gold coins.
         this.setScore(500);
     }

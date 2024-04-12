@@ -76,6 +76,7 @@ public class tilemanager {
                 String[] cells = line.split(" ");
                 for (int col = 0; col < cells.length; col++) {
                     char cellType = cells[col].charAt(0);
+                    RewardData rewardData;
                     switch (cellType) {
                         case 'P': // Puddle
                             gp.getEntityManager().addEntity(new Puddle(gp, col * gp.tileSize, row * gp.tileSize));
@@ -84,21 +85,23 @@ public class tilemanager {
                             gp.getEntityManager().addEntity(new Pithole(gp, col * gp.tileSize, row * gp.tileSize));
                             break;
                         case 'G'://gold coins
-                            gp.getEntityManager().addEntity(new GoldCoin(gp, col * gp.tileSize, row * gp.tileSize));
+                            rewardData = new RewardData(col * gp.tileSize, row * gp.tileSize);
+                            gp.getEntityManager().addEntity(new GoldCoin(gp, rewardData));
                             break;
                         case 'D':
                             spawnAndDespawnTime = br2.readLine();
-
                             if(spawnAndDespawnTime == null) {
                                 System.out.println("Error: Not enough spawn and despawn time for Diamond");
                                 break;
                             }
 
                             String[] spawnAndDespawnTimeArray = spawnAndDespawnTime.split(",");
-                            gp.getEntityManager().addEntity(new Diamond(gp, col * gp.tileSize, row * gp.tileSize, Double.parseDouble(spawnAndDespawnTimeArray[0]), Double.parseDouble(spawnAndDespawnTimeArray[1])));
+                            BonusRewardData bonusRewardData = new BonusRewardData(col * gp.tileSize, row * gp.tileSize, Double.parseDouble(spawnAndDespawnTimeArray[0]), Double.parseDouble(spawnAndDespawnTimeArray[1]));
+                            gp.getEntityManager().addEntity(new Diamond(gp, bonusRewardData));
                             break;
                         case 'E':
-                            gp.getEntityManager().addEntity(new endObj(gp, col * gp.tileSize, row * gp.tileSize));
+                            rewardData = new RewardData(col * gp.tileSize, row * gp.tileSize);
+                            gp.getEntityManager().addEntity(new endObj(gp, rewardData));
                             break;
                         default:
                             int tileNum = Integer.parseInt(cells[col]);

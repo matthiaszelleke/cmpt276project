@@ -96,7 +96,6 @@ public class CollisionCheckerTest {
         botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
 
         int leftWorldXCol = leftWorldX/gp.tileSize;
-        int rightWorldXCol = rightWorldX/gp.tileSize;
         int topWorldYRow = topWorldY/gp.tileSize;
         int botWorldYRow = botWorldY/gp.tileSize;
 
@@ -121,7 +120,6 @@ public class CollisionCheckerTest {
         botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
 
         int leftWorldXCol = leftWorldX/gp.tileSize;
-        int rightWorldXCol = rightWorldX/gp.tileSize;
         int topWorldYRow = topWorldY/gp.tileSize;
         int botWorldYRow = botWorldY/gp.tileSize;
 
@@ -146,7 +144,6 @@ public class CollisionCheckerTest {
         botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
 
         int leftWorldXCol = leftWorldX/gp.tileSize;
-        int rightWorldXCol = rightWorldX/gp.tileSize;
         int topWorldYRow = topWorldY/gp.tileSize;
         int botWorldYRow = botWorldY/gp.tileSize;
 
@@ -171,7 +168,6 @@ public class CollisionCheckerTest {
         botWorldY = player.getWorldPosY() + player.getSolidArea().x + player.getSolidArea().height;
 
         int leftWorldXCol = leftWorldX/gp.tileSize;
-        int rightWorldXCol = rightWorldX/gp.tileSize;
         int topWorldYRow = topWorldY/gp.tileSize;
         int botWorldYRow = botWorldY/gp.tileSize;
 

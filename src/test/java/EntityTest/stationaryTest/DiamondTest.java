@@ -1,6 +1,7 @@
 package EntityTest.stationaryTest;
 
 import com.sfu.group4.Entity.moving.Player;
+import com.sfu.group4.Entity.stationary.BonusRewardData;
 import com.sfu.group4.Entity.stationary.Diamond;
 import com.sfu.group4.main.GamePanel;
 import com.sfu.group4.main.Sound;
@@ -49,7 +50,8 @@ public class DiamondTest {
         when(mockGamePanel.getPlayer()).thenReturn(mockPlayer);
         mockGamePanel.timer = mock(com.sfu.group4.main.Timer.class);
         when(mockGamePanel.timer.getPlayTime()).thenReturn(3.0);
-        diamond = new Diamond(mockGamePanel, 100, 100, 0, 10);
+        BonusRewardData data = new BonusRewardData(100, 100, 0, 10);
+        diamond = new Diamond(mockGamePanel, data);
         diamond.up1 = mockImage;
     }
 

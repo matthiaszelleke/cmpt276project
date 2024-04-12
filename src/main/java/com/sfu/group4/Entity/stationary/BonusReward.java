@@ -28,10 +28,10 @@ public class BonusReward extends Reward{
      * @param spawnTime The timestamp when the bonus reward appears in the game.
      * @param despawnTime The timestamp when the bonus reward disappears from the game.
      */
-    public BonusReward(GamePanel gp, int worldX, int worldY, String imagePath, double spawnTime, double despawnTime){
-        super(gp, worldX, worldY, imagePath);
-        this.spawnTime = spawnTime;
-        this.despawnTime = despawnTime;
+    public BonusReward(GamePanel gp, BonusRewardData data, String imagePath){
+        super(gp, data, imagePath);
+        this.spawnTime = data.getSpawnTime();
+        this.despawnTime = data.getDespawnTime();
     }
 
     /**
