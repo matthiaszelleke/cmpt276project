@@ -29,11 +29,7 @@ public class PlayScreenTest {
     @Mock
     private Player mockPlayer;
     @Mock
-    private ImageLoader mockImageLoader;
-    @Mock
     private Graphics2D mockGraphics;
-    @Mock
-    private BufferedImage mockImage;
     @Mock
     private FontMetrics mockFontMetrics;
     @Mock
