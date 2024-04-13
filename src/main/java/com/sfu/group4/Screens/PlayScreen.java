@@ -27,8 +27,8 @@ public class PlayScreen extends Screen {
      * This method draws graphics on the screen, namely the score
      * and the number of coins remaining, when the player is on the
      * game map and the game is not paused.
-     * 
      */
+    @Override
     public void draw() {
         g2.setColor(Color.WHITE);
         g2.setFont(FontFactory.createFont(20));
