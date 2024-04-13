@@ -24,4 +24,6 @@ public abstract class Screen {
         x = gp.screenWidth/2 - length/2;
         return x;
     }
+
+    public abstract void draw();
 }
