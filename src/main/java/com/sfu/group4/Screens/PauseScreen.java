@@ -6,12 +6,28 @@ import java.awt.Graphics2D;
 
 import java.awt.Color;
 
+/**
+ * This class updates the game screen while the game is paused.
+ * This class extends {@link Screen}.
+ */
 public class PauseScreen extends Screen {
 
+    /**
+     * Constructs a new PauseScreen instance and
+     * calls the super class' constructor
+     * 
+     * @param gp The GamePanel instance, used to determine where to draw graphics.
+     * @param g2 The Graphics2D instance, used to draw graphics on the screen.
+     */
     public PauseScreen(GamePanel gp, Graphics2D g2) {
         super(gp, g2);
     }
 
+    /**
+     * This method draws graphics on the screen when
+     * the game is paused.
+     */
+    @Override
     public void draw() {
         g2.setFont(FontFactory.createFont(64));
         g2.setColor(Color.WHITE);
