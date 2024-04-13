@@ -21,6 +21,10 @@ public class EndScreen extends Screen {
         super(gp, g2);
     }
 
+    /**
+     * Draws graphics for the end screen
+     */
+    @Override
     public void draw() {
         if (gp.getThiefCaughtPlayer() || gp.getPlayer().getScore() <= 0) {
             drawGameLost();
@@ -29,6 +33,10 @@ public class EndScreen extends Screen {
         }
     }
 
+    /**
+     * Draws graphics for the end screen when
+     * the player loses
+     */
     public void drawGameLost() {
         drawYouLostMessage();
         
@@ -42,6 +50,10 @@ public class EndScreen extends Screen {
         drawFinalTime();
     }
 
+    /**
+     * Draws graphics for the end screen when
+     * the player wins
+     */
     public void drawGameWon() {
 
         drawYouWonMessage();
@@ -51,6 +63,10 @@ public class EndScreen extends Screen {
         g2.drawString("Press Enter To Play Again", 260,550);
     }
 
+    /**
+     * Draws the message You Lost
+     * on the screen
+     */
     public void drawYouLostMessage() {
         g2.setFont(FontFactory.createFont(48));
 
@@ -68,6 +84,10 @@ public class EndScreen extends Screen {
         g2.setFont(FontFactory.createFont(20));
     }
 
+    /**
+     * Draws a message saying that
+     * the player got caught by a thief
+     */
     public void drawThiefCaughtPlayer() {
         String thiefCaughtPlayerM1 = "Unforunately you were unable to stay away from those thieves...";
         String thiefCaughtPlayerM2 = "Keep trying, practice makes perfect!";
@@ -82,6 +102,10 @@ public class EndScreen extends Screen {
         g2.drawString(thiefCaughtPlayerM2, thiefCaughtPlayerM2X, thiefCaughtPlayerM2Y);
     }
 
+    /**
+     * Draws a message saying that
+     * the player got a negative score
+     */
     public void drawGotNegativeScore() {
         String scoreBelowZeroM1 = "You're score dropped below zero...";
         String scoreBelowZeroM2 = "Watch out for those puddles and pitholes next time!";
@@ -96,6 +120,10 @@ public class EndScreen extends Screen {
         g2.drawString(scoreBelowZeroM2, scoreBelowZeroM2X, scoreBelowZeroM2Y);
     }
 
+    /**
+     * Draws the final score
+     * on the screen.
+     */
     public void drawFinalScore() {
 
         String finalScoreMessage = "Your Score: " + gp.getPlayer().getScore();
@@ -106,6 +134,10 @@ public class EndScreen extends Screen {
         g2.drawString(finalScoreMessage, finalScoreMessageX, finalScoreMessageY);
     }
 
+    /**
+     * Draws the final time
+     * on the screen.
+     */
     public void drawFinalTime() {
         double finalTime = gp.timer.getPlayTime();
         String finalTimeMessage = "Your Time: " + gp.timer.dFormat.format(finalTime);
@@ -116,6 +148,10 @@ public class EndScreen extends Screen {
         g2.drawString(finalTimeMessage, finalTimeMessageX, finalTimeMessageY);
     }
 
+    /**
+     * Draws the message You Won
+     * on the screen
+     */
     public void drawYouWonMessage() {
         g2.setFont(FontFactory.createFont(64));
         g2.setColor(Color.WHITE);
@@ -128,6 +164,9 @@ public class EndScreen extends Screen {
         g2.setFont(FontFactory.createFont(48));
     }
 
+    /**
+     * Draws the entire scoreboard.
+     */
     public void drawScoreboard() {
 
         drawScoreboardTitle();
@@ -164,6 +203,9 @@ public class EndScreen extends Screen {
         drawMostRecentScoresAndTimes(numOfStatistics);
     }
 
+    /**
+     * Draws the title for the scoreboard.
+     */
     public void drawScoreboardTitle() {
         String scoreboardTitle = "Scoreboard";
 
@@ -173,6 +215,11 @@ public class EndScreen extends Screen {
         g2.drawString(scoreboardTitle, scoreboardTitleX, scoreboardTitleY);
     }
 
+    /**
+     * Draws the background for the scoreboard.
+     *
+     * @param color The color for the scoreboard's background.
+     */
     public void drawScoreboardBackground(Color color) {
         g2.setColor(color);
 
@@ -183,14 +230,29 @@ public class EndScreen extends Screen {
         g2.fillRect(scoreboardX, scoreboardY, scoreboardWidth, scoreboardHeight);
     }
 
+    /**
+     * Saves a score to a csv file.
+     *
+     * @param score The score to save to the csv file
+     */
     public void saveScore(Statistic score) {
         ScoreboardManager.saveScore(score);
     }
 
+    /**
+     * Retrieves the score history from a csv file.
+     * 
+     * @return an ArrayList of scores read from a csv file
+     */
     public ArrayList<Statistic> getScores() {
         return ScoreboardManager.loadScores();
     }
 
+    /**
+     * Returns an integer representing the highest score achieved.
+     * 
+     * @return the highest score achieved
+     */
     public int getBestScore() {
         int bestScore = -1000000;
         for (int i = 0; i < gp.mostRecentStatistics.size(); i++) {
@@ -204,6 +266,12 @@ public class EndScreen extends Screen {
         return bestScore;
     }
 
+    /**
+     * Returns a double representing the shortest time taken 
+     * to beat the game.
+     * 
+     * @return the shortest time taken to beat the game
+     */
     public double getBestTime() {
         double bestTime = 1000000;
         for (int i = 0; i < gp.mostRecentStatistics.size(); i++) {
@@ -217,6 +285,11 @@ public class EndScreen extends Screen {
         return bestTime;
     }
 
+    /**
+     * Draws a message displaying the highest score achieved
+     * 
+     * @param bestScore the highest score achieved
+     */
     public void drawBestScoreMessage(int bestScore) {
         g2.setFont(FontFactory.createFont(20));
         g2.setColor(Color.BLACK);
@@ -228,6 +301,12 @@ public class EndScreen extends Screen {
         g2.drawString(bestScoreMessage, bestScoreMessageX, bestScoreMessageY);
     }
 
+    /**
+     * Draws a message displaying the shortest time taken to
+     * beat the game.
+     * 
+     * @param bestTime the shortest time taken to beat the game
+     */
     public void drawBestTimeMessage(double bestTime) {
         g2.setFont(FontFactory.createFont(20));
         g2.setColor(Color.BLACK);
@@ -251,6 +330,11 @@ public class EndScreen extends Screen {
         g2.drawString(yourStatisticMessage, yourStatisticMessageX, yourStatisticMessageY);
     }
 
+    /**
+     * Draws the numOfStatistics most recent scores achieved in the game.
+     * 
+     * @param numOfStatistics the amount of scores to draw
+     */
     public void drawMostRecentScoresAndTimes(int numOfStatistics) {
         g2.setFont(FontFactory.createFont(28));
         g2.setColor(Color.BLACK);
