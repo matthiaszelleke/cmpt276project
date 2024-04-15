@@ -6,6 +6,10 @@ Game is fully functional and built using maven project structure.
 
 Call 'mvn install' in terminal to get the correct JAR file.
 
+Call 'mvn test' in terminal to run all the tests.
+
+Call 'mvn jacoco:prepare-agent test install jacoco:report' in terminal to get line and branch coverage results for the tests.
+
 Key movements: WASD
 - Press ENTER to Start!
 - ESC to end!
