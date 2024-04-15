@@ -7,10 +7,10 @@ Game is fully functional and built using maven project structure.
 Call 'mvn install' in terminal to get the correct JAR file.
 
 Key movements: WASD
-Press ENTER to Start!
-ESC to end!
-P to pause the game or continue playing!
-ENTER to play again!
+- Press ENTER to Start!
+- ESC to end!
+- P to pause the game or continue playing!
+- ENTER to play again!
 
 Aim of the Game Player: 
 1. Collect all 20 gold coins and reach the end flag.
